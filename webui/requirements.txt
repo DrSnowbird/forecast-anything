@@ -5,3 +5,8 @@ numpy>=1.26.0
 plotly==5.17.0
 torch>=2.1.0
 huggingface_hub==0.33.1
+requests>=2.32
+pandas-market-calendars>=5.1,<6
+mcp>=1.30,<2
+openai>=2,<3
+pytest>=8,<10

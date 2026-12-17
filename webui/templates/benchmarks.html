@@ -1,0 +1,115 @@
+{% from "chart_box.html" import chart_box %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Time Series Benchmarks · Forecast Anything</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='research.css') }}">
+  <script defer src="{{ url_for('research.plotly_bundle') }}"></script>
+  <script defer src="{{ url_for('static', filename='chart_controls.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='research_nav.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='benchmarks.js') }}"></script>
+</head>
+<body data-job-id="{{ job_id or '' }}">
+  {% include "research_header.html" %}
+  <div class="research-shell">
+    {% include "research_nav.html" %}
+    <main class="workspace">
+      <h1>Time Series Benchmarks</h1>
+      <nav class="series-tabs" aria-label="Time Series Data">
+        <a href="/research/time-series">Forecast</a>
+        <a href="/research/time-series/finetune">Fine-tune</a>
+        <a href="/research/time-series/backtest">Backtest</a>
+        <a href="/research/time-series/benchmarks" aria-current="page">Benchmarks</a>
+      </nav>
+      <div class="benchmark-suites" role="group" aria-label="Benchmark suite">
+        <button type="button" value="gift-eval" aria-pressed="true">GIFT-Eval</button>
+        <button type="button" value="fev-bench" aria-pressed="false">FEV-Bench</button>
+        <button type="button" value="time" aria-pressed="false">TIME</button>
+      </div>
+      <p id="benchmark-loading" role="status">Loading benchmark catalog…</p>
+      <section id="benchmark-published" class="surface experiment-result" aria-labelledby="benchmark-published-title" hidden>
+        <h2 id="benchmark-published-title">Published results</h2>
+        <p id="benchmark-description"></p>
+        <div class="experiment-actions">
+          <a id="benchmark-leaderboard">Official leaderboard</a>
+          <a id="benchmark-source">Published score source</a>
+        </div>
+        <p id="benchmark-provenance" class="model-context"></p>
+        <details id="benchmark-leaderboard-panel" class="benchmark-leaderboard-panel" open hidden>
+          <summary id="benchmark-leaderboard-title">Compare with the leaderboard</summary>
+          <p id="benchmark-leaderboard-summary" class="model-context" role="status"></p>
+          <p id="benchmark-leaderboard-method"></p>
+          <div class="benchmark-filters">
+            <label>Find a leaderboard model<input type="search" id="benchmark-leaderboard-search"></label>
+            <label hidden>Evaluation metric<select id="benchmark-leaderboard-view"></select></label>
+            <label>Sort by<select id="benchmark-leaderboard-metric"></select></label>
+          </div>
+          <div id="benchmark-leaderboard-table" class="result-table benchmark-results"></div>
+        </details>
+        <div class="benchmark-filters" id="benchmark-filters">
+          <label>Find a task<input type="search" id="benchmark-search"></label>
+          <label id="frequency-label">Frequency<select id="benchmark-frequency"></select></label>
+          <label id="horizon-label">Horizon<select id="benchmark-horizon"></select></label>
+          <label>Metric<select id="benchmark-metric"></select></label>
+        </div>
+        <p id="benchmark-published-count" class="model-context" role="status"></p>
+        <section id="benchmark-score-panel" class="chart-box" aria-labelledby="benchmark-score-title" hidden>
+          <div class="chart-toolbar">
+            <h3 id="benchmark-score-title">Scores by task</h3>
+          </div>
+          <div id="benchmark-score-chart" aria-label="Published benchmark scores by task"></div>
+          <p id="benchmark-score-note" class="model-context benchmark-score-note"></p>
+        </section>
+        <div id="benchmark-published-table" class="result-table benchmark-results"></div>
+      </section>
+      <section id="benchmark-local" class="surface experiment-result" aria-labelledby="benchmark-local-title" hidden>
+        <h2 id="benchmark-local-title">Local runs</h2>
+        <p id="benchmark-availability" role="status"></p>
+        <form id="benchmark-form" class="experiment-form" hidden>
+          <fieldset id="benchmark-choices" disabled>
+            <legend>Evaluation</legend>
+            <label>Run scope<select id="benchmark-scope" name="scope">
+              <option value="selected">Selected tasks</option>
+              <option value="full">Full suite</option>
+            </select></label>
+            <label id="benchmark-mode-label">Mode<select name="mode"><option value="univariate">Univariate</option><option value="multivariate">Multivariate</option></select></label>
+            <div id="benchmark-models" class="wide-field model-options" role="group" aria-label="Models to evaluate"></div>
+            <p id="benchmark-scope-note" class="wide-field model-context" hidden></p>
+            <div id="benchmark-tasks" class="wide-field model-options" role="group" aria-label="Tasks to run"></div>
+          </fieldset>
+          <div class="experiment-actions">
+            <button type="submit" class="primary" id="benchmark-submit" disabled>Run selected tasks</button>
+            <button type="button" id="benchmark-cancel" hidden>Cancel run</button>
+            <button type="button" id="benchmark-resume" hidden>Resume stopped run</button>
+            <a id="benchmark-log" hidden>Download run log</a>
+          </div>
+          <p id="benchmark-status" class="status" role="status"></p>
+          <progress id="benchmark-progress" aria-label="Benchmark progress" hidden></progress>
+        </form>
+        <label id="benchmark-recent-label" class="saved-runs" hidden>Recent benchmark runs<select id="benchmark-recent"></select></label>
+      </section>
+      <section id="benchmark-result" class="surface experiment-result" aria-label="Local benchmark results" hidden>
+        <h2 id="benchmark-result-title">Selected task results</h2>
+        <div class="experiment-actions">
+          <a id="benchmark-download">Download metrics CSV</a>
+          <a id="benchmark-saved">Open saved run</a>
+        </div>
+        <section id="benchmark-full-ranking" aria-labelledby="benchmark-full-title" hidden>
+          <h3 id="benchmark-full-title">Local results vs. published leaderboard</h3>
+          <p id="benchmark-full-note" class="model-context"></p>
+          <div id="benchmark-full-table" class="result-table"></div>
+        </section>
+        <div id="benchmark-local-table" class="result-table"></div>
+        <details>
+          <summary>Run provenance</summary>
+          <dl class="benchmark-manifest" id="benchmark-manifest"></dl>
+        </details>
+        <label>Example forecast window<select id="benchmark-example"></select></label>
+        {{ chart_box('benchmark-chart', 'benchmark', 'Forecast example', 260, 720, 360) }}
+      </section>
+    </main>
+  </div>
+</body>
+</html>

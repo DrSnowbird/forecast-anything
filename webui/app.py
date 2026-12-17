@@ -5,7 +5,6 @@ import json
 import plotly.graph_objects as go
 import plotly.utils
 from flask import Flask, render_template, request, jsonify
-from flask_cors import CORS
 import sys
 import warnings
 import datetime
@@ -13,6 +12,8 @@ warnings.filterwarnings('ignore')
 
 # Add project root directory to path
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from webui.model_catalog import AVAILABLE_MODELS
+from webui.research_routes import research
 
 try:
     from model import Kronos, KronosTokenizer, KronosPredictor
@@ -22,40 +23,19 @@ except ImportError:
     print("Warning: Kronos model cannot be imported, will use simulated data for demonstration")
 
 app = Flask(__name__)
-CORS(app)
+app.register_blueprint(research)
+
+
+@app.before_request
+def require_local_browser():
+    host = request.host.split(":")[0].lower()
+    if host not in {"localhost", "127.0.0.1"} or request.headers.get("Sec-Fetch-Site") == "cross-site":
+        return jsonify({"error": "Forecast Anything WebUI is available on the local machine."}), 403
 
 # Global variables to store models
 tokenizer = None
 model = None
 predictor = None
-
-# Available model configurations
-AVAILABLE_MODELS = {
-    'kronos-mini': {
-        'name': 'Kronos-mini',
-        'model_id': 'NeoQuasar/Kronos-mini',
-        'tokenizer_id': 'NeoQuasar/Kronos-Tokenizer-2k',
-        'context_length': 2048,
-        'params': '4.1M',
-        'description': 'Lightweight model, suitable for fast prediction'
-    },
-    'kronos-small': {
-        'name': 'Kronos-small',
-        'model_id': 'NeoQuasar/Kronos-small',
-        'tokenizer_id': 'NeoQuasar/Kronos-Tokenizer-base',
-        'context_length': 512,
-        'params': '24.7M',
-        'description': 'Small model, balanced performance and speed'
-    },
-    'kronos-base': {
-        'name': 'Kronos-base',
-        'model_id': 'NeoQuasar/Kronos-base',
-        'tokenizer_id': 'NeoQuasar/Kronos-Tokenizer-base',
-        'context_length': 512,
-        'params': '102.3M',
-        'description': 'Base model, provides better prediction quality'
-    }
-}
 
 def load_data_files():
     """Scan data directory and return available data files"""
@@ -298,7 +278,7 @@ def create_prediction_chart(df, pred_df, lookback, pred_len, actual_df=None, his
     
     # Update layout
     fig.update_layout(
-        title='Kronos Financial Prediction Results - 400 Historical Points + 120 Prediction Points vs 120 Actual Points',
+        title='Forecast Anything Results - 400 Historical Points + 120 Prediction Points vs 120 Actual Points',
         xaxis_title='Time',
         yaxis_title='Price',
         template='plotly_white',
@@ -327,9 +307,9 @@ def create_prediction_chart(df, pred_df, lookback, pred_len, actual_df=None, his
     
     return json.dumps(fig, cls=plotly.utils.PlotlyJSONEncoder)
 
-@app.route('/')
+@app.route('/legacy')
 def index():
-    """Home page"""
+    """Original file-based interface."""
     return render_template('index.html')
 
 @app.route('/api/data-files')
@@ -641,6 +621,14 @@ def load_model():
         
         model_config = AVAILABLE_MODELS[model_key]
         
+        # Amazon Chronos models are not supported by the legacy Kronos UI.
+        # Use the research dashboard (http://127.0.0.1:7070/research) for Chronos forecasts.
+        if model_config.get("provider") == "chronos":
+            return jsonify({
+                'error': f'{model_config["name"]} is not available in the legacy UI. '
+                         f'Use the research dashboard at /research for Chronos forecasts.'
+            }), 400
+        
         # Load tokenizer and model
         tokenizer = KronosTokenizer.from_pretrained(model_config['tokenizer_id'])
         model = Kronos.from_pretrained(model_config['model_id'])
@@ -698,11 +686,11 @@ def get_model_status():
         })
 
 if __name__ == '__main__':
-    print("Starting Kronos Web UI...")
+    print("Starting Forecast Anything WebUI...")
     print(f"Model availability: {MODEL_AVAILABLE}")
     if MODEL_AVAILABLE:
         print("Tip: You can load Kronos model through /api/load-model endpoint")
     else:
         print("Tip: Will use simulated data for demonstration")
     
-    app.run(debug=True, host='0.0.0.0', port=7070)
+    app.run(host="127.0.0.1", port=7070)

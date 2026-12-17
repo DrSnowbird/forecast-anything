@@ -1,0 +1,44 @@
+{% macro chart_box(chart_id, height_id, title, minimum, maximum, initial, hidden=false, price_readout=false) -%}
+<section id="{{ chart_id }}-panel" class="chart-box" aria-label="{{ title }}" {% if hidden %}hidden{% endif %}>
+  <div class="chart-toolbar">
+    {% if chart_id != 'main-chart' %}<h3 id="{{ chart_id }}-title">{{ title }}</h3>{% endif %}
+    {% if chart_id == 'volume-chart' %}
+      <label class="volume-view">Volume view<select id="volume-view">
+        <option value="bars">Bars</option><option value="line">Line</option>
+      </select></label>
+    {% endif %}
+    <div class="chart-scales">
+      <div class="chart-zoom" role="group" aria-label="{{ title }} time scale">
+        <span>Time</span>
+        <button type="button" data-zoom-chart="{{ chart_id }}" data-zoom="out" aria-label="Zoom out on {{ title }}">−</button>
+        <button type="button" data-zoom-chart="{{ chart_id }}" data-zoom="in" aria-label="Zoom in on {{ title }}">+</button>
+      </div>
+      <div class="chart-zoom" role="group" aria-label="{{ title }} value scale">
+        <span>Value</span>
+        <button type="button" data-zoom-chart="{{ chart_id }}" data-zoom-axis="value" data-zoom="out" aria-label="Zoom values out on {{ title }}">−</button>
+        <button type="button" data-zoom-chart="{{ chart_id }}" data-zoom-axis="value" data-zoom="in" aria-label="Zoom values in on {{ title }}">+</button>
+        <button type="button" data-zoom-chart="{{ chart_id }}" data-zoom-axis="value" data-zoom="fit" aria-label="Fit visible values on {{ title }}">Fit</button>
+      </div>
+      <button type="button" data-zoom-chart="{{ chart_id }}" data-zoom="reset" aria-label="Reset {{ title }} zoom">Reset</button>
+    </div>
+    <details class="chart-size">
+      <summary>Height</summary>
+      <div class="chart-heights">
+        <div><label for="{{ height_id }}-height">{{ title }} height</label>
+          <output for="{{ height_id }}-height" aria-hidden="true"></output>
+          <input id="{{ height_id }}-height" type="range" min="{{ minimum }}" max="{{ maximum }}" step="10" value="{{ initial }}"></div>
+      </div>
+    </details>
+  </div>
+  <div class="chart-plot">
+    <div id="{{ chart_id }}" aria-label="{{ title }} plot"></div>
+    <span class="chart-cursor chart-cursor-vertical" aria-hidden="true" hidden></span>
+    {% if chart_id == 'main-chart' %}
+      <span id="price-cursor-horizontal" class="chart-cursor chart-cursor-horizontal" aria-hidden="true" hidden></span>
+    {% elif price_readout %}
+      <span class="chart-cursor chart-cursor-horizontal" aria-hidden="true" hidden></span>
+      <span class="chart-cursor chart-price-readout" aria-hidden="true" hidden></span>
+    {% endif %}
+  </div>
+</section>
+{%- endmacro %}

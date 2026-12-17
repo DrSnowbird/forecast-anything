@@ -1,0 +1,2 @@
+chronos-forecasting==3.0.0
+transformers==5.27.1

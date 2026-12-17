@@ -1,0 +1,1087 @@
+{
+  "tasks": {
+    "Australia_Solar__H__long": {
+      "dataset": "Australia_Solar/H",
+      "term": "long",
+      "name": "Australia_Solar/H/long",
+      "frequency": "H",
+      "horizon": 168
+    },
+    "Australia_Solar__H__medium": {
+      "dataset": "Australia_Solar/H",
+      "term": "medium",
+      "name": "Australia_Solar/H/medium",
+      "frequency": "H",
+      "horizon": 72
+    },
+    "Australia_Solar__H__short": {
+      "dataset": "Australia_Solar/H",
+      "term": "short",
+      "name": "Australia_Solar/H/short",
+      "frequency": "H",
+      "horizon": 24
+    },
+    "Auto_Production_SF__M__short": {
+      "dataset": "Auto_Production_SF/M",
+      "term": "short",
+      "name": "Auto_Production_SF/M/short",
+      "frequency": "M",
+      "horizon": 12
+    },
+    "CPHL__15T__long": {
+      "dataset": "CPHL/15T",
+      "term": "long",
+      "name": "CPHL/15T/long",
+      "frequency": "15T",
+      "horizon": 288
+    },
+    "CPHL__15T__medium": {
+      "dataset": "CPHL/15T",
+      "term": "medium",
+      "name": "CPHL/15T/medium",
+      "frequency": "15T",
+      "horizon": 96
+    },
+    "CPHL__15T__short": {
+      "dataset": "CPHL/15T",
+      "term": "short",
+      "name": "CPHL/15T/short",
+      "frequency": "15T",
+      "horizon": 12
+    },
+    "CPHL__30T__long": {
+      "dataset": "CPHL/30T",
+      "term": "long",
+      "name": "CPHL/30T/long",
+      "frequency": "30T",
+      "horizon": 144
+    },
+    "CPHL__30T__medium": {
+      "dataset": "CPHL/30T",
+      "term": "medium",
+      "name": "CPHL/30T/medium",
+      "frequency": "30T",
+      "horizon": 48
+    },
+    "CPHL__30T__short": {
+      "dataset": "CPHL/30T",
+      "term": "short",
+      "name": "CPHL/30T/short",
+      "frequency": "30T",
+      "horizon": 12
+    },
+    "CPHL__H__long": {
+      "dataset": "CPHL/H",
+      "term": "long",
+      "name": "CPHL/H/long",
+      "frequency": "H",
+      "horizon": 336
+    },
+    "CPHL__H__medium": {
+      "dataset": "CPHL/H",
+      "term": "medium",
+      "name": "CPHL/H/medium",
+      "frequency": "H",
+      "horizon": 168
+    },
+    "CPHL__H__short": {
+      "dataset": "CPHL/H",
+      "term": "short",
+      "name": "CPHL/H/short",
+      "frequency": "H",
+      "horizon": 24
+    },
+    "Coastal_T_S__15T__long": {
+      "dataset": "Coastal_T_S/15T",
+      "term": "long",
+      "name": "Coastal_T_S/15T/long",
+      "frequency": "15T",
+      "horizon": 288
+    },
+    "Coastal_T_S__15T__medium": {
+      "dataset": "Coastal_T_S/15T",
+      "term": "medium",
+      "name": "Coastal_T_S/15T/medium",
+      "frequency": "15T",
+      "horizon": 96
+    },
+    "Coastal_T_S__15T__short": {
+      "dataset": "Coastal_T_S/15T",
+      "term": "short",
+      "name": "Coastal_T_S/15T/short",
+      "frequency": "15T",
+      "horizon": 12
+    },
+    "Coastal_T_S__20T__long": {
+      "dataset": "Coastal_T_S/20T",
+      "term": "long",
+      "name": "Coastal_T_S/20T/long",
+      "frequency": "20T",
+      "horizon": 216
+    },
+    "Coastal_T_S__20T__medium": {
+      "dataset": "Coastal_T_S/20T",
+      "term": "medium",
+      "name": "Coastal_T_S/20T/medium",
+      "frequency": "20T",
+      "horizon": 72
+    },
+    "Coastal_T_S__20T__short": {
+      "dataset": "Coastal_T_S/20T",
+      "term": "short",
+      "name": "Coastal_T_S/20T/short",
+      "frequency": "20T",
+      "horizon": 9
+    },
+    "Coastal_T_S__5T__long": {
+      "dataset": "Coastal_T_S/5T",
+      "term": "long",
+      "name": "Coastal_T_S/5T/long",
+      "frequency": "5T",
+      "horizon": 864
+    },
+    "Coastal_T_S__5T__medium": {
+      "dataset": "Coastal_T_S/5T",
+      "term": "medium",
+      "name": "Coastal_T_S/5T/medium",
+      "frequency": "5T",
+      "horizon": 288
+    },
+    "Coastal_T_S__5T__short": {
+      "dataset": "Coastal_T_S/5T",
+      "term": "short",
+      "name": "Coastal_T_S/5T/short",
+      "frequency": "5T",
+      "horizon": 36
+    },
+    "Coastal_T_S__H__long": {
+      "dataset": "Coastal_T_S/H",
+      "term": "long",
+      "name": "Coastal_T_S/H/long",
+      "frequency": "H",
+      "horizon": 336
+    },
+    "Coastal_T_S__H__medium": {
+      "dataset": "Coastal_T_S/H",
+      "term": "medium",
+      "name": "Coastal_T_S/H/medium",
+      "frequency": "H",
+      "horizon": 168
+    },
+    "Coastal_T_S__H__short": {
+      "dataset": "Coastal_T_S/H",
+      "term": "short",
+      "name": "Coastal_T_S/H/short",
+      "frequency": "H",
+      "horizon": 24
+    },
+    "Commodity_Import__M__short": {
+      "dataset": "Commodity_Import/M",
+      "term": "short",
+      "name": "Commodity_Import/M/short",
+      "frequency": "M",
+      "horizon": 12
+    },
+    "Commodity_Production__M__short": {
+      "dataset": "Commodity_Production/M",
+      "term": "short",
+      "name": "Commodity_Production/M/short",
+      "frequency": "M",
+      "horizon": 12
+    },
+    "Crypto__D__short": {
+      "dataset": "Crypto/D",
+      "term": "short",
+      "name": "Crypto/D/short",
+      "frequency": "D",
+      "horizon": 30
+    },
+    "ECDC_COVID__D__short": {
+      "dataset": "ECDC_COVID/D",
+      "term": "short",
+      "name": "ECDC_COVID/D/short",
+      "frequency": "D",
+      "horizon": 30
+    },
+    "ECDC_COVID__W__short": {
+      "dataset": "ECDC_COVID/W",
+      "term": "short",
+      "name": "ECDC_COVID/W/short",
+      "frequency": "W",
+      "horizon": 13
+    },
+    "EWELD_Load__15T__long": {
+      "dataset": "EWELD_Load/15T",
+      "term": "long",
+      "name": "EWELD_Load/15T/long",
+      "frequency": "15T",
+      "horizon": 672
+    },
+    "EWELD_Load__15T__medium": {
+      "dataset": "EWELD_Load/15T",
+      "term": "medium",
+      "name": "EWELD_Load/15T/medium",
+      "frequency": "15T",
+      "horizon": 96
+    },
+    "EWELD_Load__15T__short": {
+      "dataset": "EWELD_Load/15T",
+      "term": "short",
+      "name": "EWELD_Load/15T/short",
+      "frequency": "15T",
+      "horizon": 24
+    },
+    "Finland_Traffic__15T__long": {
+      "dataset": "Finland_Traffic/15T",
+      "term": "long",
+      "name": "Finland_Traffic/15T/long",
+      "frequency": "15T",
+      "horizon": 672
+    },
+    "Finland_Traffic__15T__medium": {
+      "dataset": "Finland_Traffic/15T",
+      "term": "medium",
+      "name": "Finland_Traffic/15T/medium",
+      "frequency": "15T",
+      "horizon": 96
+    },
+    "Finland_Traffic__15T__short": {
+      "dataset": "Finland_Traffic/15T",
+      "term": "short",
+      "name": "Finland_Traffic/15T/short",
+      "frequency": "15T",
+      "horizon": 16
+    },
+    "Global_Influenza__W__short": {
+      "dataset": "Global_Influenza/W",
+      "term": "short",
+      "name": "Global_Influenza/W/short",
+      "frequency": "W",
+      "horizon": 13
+    },
+    "Global_Price__Q__short": {
+      "dataset": "Global_Price/Q",
+      "term": "short",
+      "name": "Global_Price/Q/short",
+      "frequency": "Q",
+      "horizon": 4
+    },
+    "Housing_Inventory__M__short": {
+      "dataset": "Housing_Inventory/M",
+      "term": "short",
+      "name": "Housing_Inventory/M/short",
+      "frequency": "M",
+      "horizon": 12
+    },
+    "JOLTS__M__short": {
+      "dataset": "JOLTS/M",
+      "term": "short",
+      "name": "JOLTS/M/short",
+      "frequency": "M",
+      "horizon": 12
+    },
+    "Job_Claims__W__short": {
+      "dataset": "Job_Claims/W",
+      "term": "short",
+      "name": "Job_Claims/W/short",
+      "frequency": "W",
+      "horizon": 13
+    },
+    "MetroPT-3__5T__long": {
+      "dataset": "MetroPT-3/5T",
+      "term": "long",
+      "name": "MetroPT-3/5T/long",
+      "frequency": "5T",
+      "horizon": 576
+    },
+    "MetroPT-3__5T__medium": {
+      "dataset": "MetroPT-3/5T",
+      "term": "medium",
+      "name": "MetroPT-3/5T/medium",
+      "frequency": "5T",
+      "horizon": 288
+    },
+    "MetroPT-3__5T__short": {
+      "dataset": "MetroPT-3/5T",
+      "term": "short",
+      "name": "MetroPT-3/5T/short",
+      "frequency": "5T",
+      "horizon": 48
+    },
+    "NE_China_Wind__H__long": {
+      "dataset": "NE_China_Wind/H",
+      "term": "long",
+      "name": "NE_China_Wind/H/long",
+      "frequency": "H",
+      "horizon": 168
+    },
+    "NE_China_Wind__H__medium": {
+      "dataset": "NE_China_Wind/H",
+      "term": "medium",
+      "name": "NE_China_Wind/H/medium",
+      "frequency": "H",
+      "horizon": 72
+    },
+    "NE_China_Wind__H__short": {
+      "dataset": "NE_China_Wind/H",
+      "term": "short",
+      "name": "NE_China_Wind/H/short",
+      "frequency": "H",
+      "horizon": 24
+    },
+    "Oil_Price__B__short": {
+      "dataset": "Oil_Price/B",
+      "term": "short",
+      "name": "Oil_Price/B/short",
+      "frequency": "B",
+      "horizon": 20
+    },
+    "Online_Retail_2_UCI__D__short": {
+      "dataset": "Online_Retail_2_UCI/D",
+      "term": "short",
+      "name": "Online_Retail_2_UCI/D/short",
+      "frequency": "D",
+      "horizon": 30
+    },
+    "OpenElectricity_NEM__5T__long": {
+      "dataset": "OpenElectricity_NEM/5T",
+      "term": "long",
+      "name": "OpenElectricity_NEM/5T/long",
+      "frequency": "5T",
+      "horizon": 288
+    },
+    "OpenElectricity_NEM__5T__medium": {
+      "dataset": "OpenElectricity_NEM/5T",
+      "term": "medium",
+      "name": "OpenElectricity_NEM/5T/medium",
+      "frequency": "5T",
+      "horizon": 96
+    },
+    "OpenElectricity_NEM__5T__short": {
+      "dataset": "OpenElectricity_NEM/5T",
+      "term": "short",
+      "name": "OpenElectricity_NEM/5T/short",
+      "frequency": "5T",
+      "horizon": 24
+    },
+    "Port_Activity__D__short": {
+      "dataset": "Port_Activity/D",
+      "term": "short",
+      "name": "Port_Activity/D/short",
+      "frequency": "D",
+      "horizon": 30
+    },
+    "Port_Activity__W__short": {
+      "dataset": "Port_Activity/W",
+      "term": "short",
+      "name": "Port_Activity/W/short",
+      "frequency": "W",
+      "horizon": 13
+    },
+    "SG_Carpark__15T__long": {
+      "dataset": "SG_Carpark/15T",
+      "term": "long",
+      "name": "SG_Carpark/15T/long",
+      "frequency": "15T",
+      "horizon": 672
+    },
+    "SG_Carpark__15T__medium": {
+      "dataset": "SG_Carpark/15T",
+      "term": "medium",
+      "name": "SG_Carpark/15T/medium",
+      "frequency": "15T",
+      "horizon": 96
+    },
+    "SG_Carpark__15T__short": {
+      "dataset": "SG_Carpark/15T",
+      "term": "short",
+      "name": "SG_Carpark/15T/short",
+      "frequency": "15T",
+      "horizon": 16
+    },
+    "SG_PM25__H__long": {
+      "dataset": "SG_PM25/H",
+      "term": "long",
+      "name": "SG_PM25/H/long",
+      "frequency": "H",
+      "horizon": 168
+    },
+    "SG_PM25__H__medium": {
+      "dataset": "SG_PM25/H",
+      "term": "medium",
+      "name": "SG_PM25/H/medium",
+      "frequency": "H",
+      "horizon": 72
+    },
+    "SG_PM25__H__short": {
+      "dataset": "SG_PM25/H",
+      "term": "short",
+      "name": "SG_PM25/H/short",
+      "frequency": "H",
+      "horizon": 24
+    },
+    "SG_Weather__D__long": {
+      "dataset": "SG_Weather/D",
+      "term": "long",
+      "name": "SG_Weather/D/long",
+      "frequency": "D",
+      "horizon": 14
+    },
+    "SG_Weather__D__medium": {
+      "dataset": "SG_Weather/D",
+      "term": "medium",
+      "name": "SG_Weather/D/medium",
+      "frequency": "D",
+      "horizon": 7
+    },
+    "SG_Weather__D__short": {
+      "dataset": "SG_Weather/D",
+      "term": "short",
+      "name": "SG_Weather/D/short",
+      "frequency": "D",
+      "horizon": 3
+    },
+    "Smart_Manufacturing__H__long": {
+      "dataset": "Smart_Manufacturing/H",
+      "term": "long",
+      "name": "Smart_Manufacturing/H/long",
+      "frequency": "H",
+      "horizon": 336
+    },
+    "Smart_Manufacturing__H__medium": {
+      "dataset": "Smart_Manufacturing/H",
+      "term": "medium",
+      "name": "Smart_Manufacturing/H/medium",
+      "frequency": "H",
+      "horizon": 168
+    },
+    "Smart_Manufacturing__H__short": {
+      "dataset": "Smart_Manufacturing/H",
+      "term": "short",
+      "name": "Smart_Manufacturing/H/short",
+      "frequency": "H",
+      "horizon": 24
+    },
+    "Supply_Chain_Customer__D__short": {
+      "dataset": "Supply_Chain_Customer/D",
+      "term": "short",
+      "name": "Supply_Chain_Customer/D/short",
+      "frequency": "D",
+      "horizon": 30
+    },
+    "Supply_Chain_Location__D__short": {
+      "dataset": "Supply_Chain_Location/D",
+      "term": "short",
+      "name": "Supply_Chain_Location/D/short",
+      "frequency": "D",
+      "horizon": 30
+    },
+    "US_Labor__M__short": {
+      "dataset": "US_Labor/M",
+      "term": "short",
+      "name": "US_Labor/M/short",
+      "frequency": "M",
+      "horizon": 12
+    },
+    "US_Term_Structure__B__short": {
+      "dataset": "US_Term_Structure/B",
+      "term": "short",
+      "name": "US_Term_Structure/B/short",
+      "frequency": "B",
+      "horizon": 20
+    },
+    "Uncertainty_1M__M__short": {
+      "dataset": "Uncertainty_1M/M",
+      "term": "short",
+      "name": "Uncertainty_1M/M/short",
+      "frequency": "M",
+      "horizon": 6
+    },
+    "Vehicle_Sales__M__short": {
+      "dataset": "Vehicle_Sales/M",
+      "term": "short",
+      "name": "Vehicle_Sales/M/short",
+      "frequency": "M",
+      "horizon": 12
+    },
+    "Vehicle_Supply__M__short": {
+      "dataset": "Vehicle_Supply/M",
+      "term": "short",
+      "name": "Vehicle_Supply/M/short",
+      "frequency": "M",
+      "horizon": 12
+    },
+    "WUI_Global__Q__short": {
+      "dataset": "WUI_Global/Q",
+      "term": "short",
+      "name": "WUI_Global/Q/short",
+      "frequency": "Q",
+      "horizon": 4
+    },
+    "Water_Quality_Darwin__15T__long": {
+      "dataset": "Water_Quality_Darwin/15T",
+      "term": "long",
+      "name": "Water_Quality_Darwin/15T/long",
+      "frequency": "15T",
+      "horizon": 288
+    },
+    "Water_Quality_Darwin__15T__medium": {
+      "dataset": "Water_Quality_Darwin/15T",
+      "term": "medium",
+      "name": "Water_Quality_Darwin/15T/medium",
+      "frequency": "15T",
+      "horizon": 96
+    },
+    "Water_Quality_Darwin__15T__short": {
+      "dataset": "Water_Quality_Darwin/15T",
+      "term": "short",
+      "name": "Water_Quality_Darwin/15T/short",
+      "frequency": "15T",
+      "horizon": 16
+    },
+    "azure2019_D__5T__short": {
+      "dataset": "azure2019_D/5T",
+      "term": "short",
+      "name": "azure2019_D/5T/short",
+      "frequency": "5T",
+      "horizon": 288
+    },
+    "azure2019_I__5T__short": {
+      "dataset": "azure2019_I/5T",
+      "term": "short",
+      "name": "azure2019_I/5T/short",
+      "frequency": "5T",
+      "horizon": 288
+    },
+    "azure2019_U__5T__short": {
+      "dataset": "azure2019_U/5T",
+      "term": "short",
+      "name": "azure2019_U/5T/short",
+      "frequency": "5T",
+      "horizon": 48
+    },
+    "current_velocity__10T__long": {
+      "dataset": "current_velocity/10T",
+      "term": "long",
+      "name": "current_velocity/10T/long",
+      "frequency": "10T",
+      "horizon": 432
+    },
+    "current_velocity__10T__medium": {
+      "dataset": "current_velocity/10T",
+      "term": "medium",
+      "name": "current_velocity/10T/medium",
+      "frequency": "10T",
+      "horizon": 144
+    },
+    "current_velocity__10T__short": {
+      "dataset": "current_velocity/10T",
+      "term": "short",
+      "name": "current_velocity/10T/short",
+      "frequency": "10T",
+      "horizon": 18
+    },
+    "current_velocity__15T__long": {
+      "dataset": "current_velocity/15T",
+      "term": "long",
+      "name": "current_velocity/15T/long",
+      "frequency": "15T",
+      "horizon": 288
+    },
+    "current_velocity__15T__medium": {
+      "dataset": "current_velocity/15T",
+      "term": "medium",
+      "name": "current_velocity/15T/medium",
+      "frequency": "15T",
+      "horizon": 96
+    },
+    "current_velocity__15T__short": {
+      "dataset": "current_velocity/15T",
+      "term": "short",
+      "name": "current_velocity/15T/short",
+      "frequency": "15T",
+      "horizon": 12
+    },
+    "current_velocity__20T__long": {
+      "dataset": "current_velocity/20T",
+      "term": "long",
+      "name": "current_velocity/20T/long",
+      "frequency": "20T",
+      "horizon": 216
+    },
+    "current_velocity__20T__medium": {
+      "dataset": "current_velocity/20T",
+      "term": "medium",
+      "name": "current_velocity/20T/medium",
+      "frequency": "20T",
+      "horizon": 72
+    },
+    "current_velocity__20T__short": {
+      "dataset": "current_velocity/20T",
+      "term": "short",
+      "name": "current_velocity/20T/short",
+      "frequency": "20T",
+      "horizon": 9
+    },
+    "current_velocity__5T__long": {
+      "dataset": "current_velocity/5T",
+      "term": "long",
+      "name": "current_velocity/5T/long",
+      "frequency": "5T",
+      "horizon": 864
+    },
+    "current_velocity__5T__medium": {
+      "dataset": "current_velocity/5T",
+      "term": "medium",
+      "name": "current_velocity/5T/medium",
+      "frequency": "5T",
+      "horizon": 288
+    },
+    "current_velocity__5T__short": {
+      "dataset": "current_velocity/5T",
+      "term": "short",
+      "name": "current_velocity/5T/short",
+      "frequency": "5T",
+      "horizon": 36
+    },
+    "current_velocity__H__long": {
+      "dataset": "current_velocity/H",
+      "term": "long",
+      "name": "current_velocity/H/long",
+      "frequency": "H",
+      "horizon": 336
+    },
+    "current_velocity__H__medium": {
+      "dataset": "current_velocity/H",
+      "term": "medium",
+      "name": "current_velocity/H/medium",
+      "frequency": "H",
+      "horizon": 168
+    },
+    "current_velocity__H__short": {
+      "dataset": "current_velocity/H",
+      "term": "short",
+      "name": "current_velocity/H/short",
+      "frequency": "H",
+      "horizon": 24
+    },
+    "epf_electricity_price__H__long": {
+      "dataset": "epf_electricity_price/H",
+      "term": "long",
+      "name": "epf_electricity_price/H/long",
+      "frequency": "H",
+      "horizon": 168
+    },
+    "epf_electricity_price__H__medium": {
+      "dataset": "epf_electricity_price/H",
+      "term": "medium",
+      "name": "epf_electricity_price/H/medium",
+      "frequency": "H",
+      "horizon": 72
+    },
+    "epf_electricity_price__H__short": {
+      "dataset": "epf_electricity_price/H",
+      "term": "short",
+      "name": "epf_electricity_price/H/short",
+      "frequency": "H",
+      "horizon": 24
+    }
+  },
+  "reference": {
+    "revision": "b5808777c0984b52e19c9c841d417bf1fafb51bc",
+    "baseline": {
+      "Australia_Solar/H/long": {
+        "mase": 0.6799651516183869,
+        "crps": 0.3093677736752417
+      },
+      "Australia_Solar/H/medium": {
+        "mase": 0.7543073106302655,
+        "crps": 0.3078652232179442
+      },
+      "Australia_Solar/H/short": {
+        "mase": 0.6966077060819641,
+        "crps": 0.3164510454764971
+      },
+      "Auto_Production_SF/M/short": {
+        "mase": 0.977221482631875,
+        "crps": 0.031800960373476926
+      },
+      "CPHL/15T/long": {
+        "mase": 1.5632520412249478,
+        "crps": 0.34880047791258295
+      },
+      "CPHL/15T/medium": {
+        "mase": 1.3724792957278622,
+        "crps": 0.30964362718345645
+      },
+      "CPHL/15T/short": {
+        "mase": 1.3920026617614616,
+        "crps": 0.35606518946443716
+      },
+      "CPHL/30T/long": {
+        "mase": 2.0687558533294763,
+        "crps": 0.37329419606159353
+      },
+      "CPHL/30T/medium": {
+        "mase": 1.6906705384673968,
+        "crps": 0.3424080970435143
+      },
+      "CPHL/30T/short": {
+        "mase": 1.7414882425655378,
+        "crps": 0.3596878101498882
+      },
+      "CPHL/H/long": {
+        "mase": 2.465174784023203,
+        "crps": 0.4411259716788424
+      },
+      "CPHL/H/medium": {
+        "mase": 2.190084389033895,
+        "crps": 0.39775350000876925
+      },
+      "CPHL/H/short": {
+        "mase": 1.5151437641284222,
+        "crps": 0.29740283600290723
+      },
+      "Coastal_T_S/15T/long": {
+        "mase": 1.6240005522592336,
+        "crps": 0.110788018959756
+      },
+      "Coastal_T_S/15T/medium": {
+        "mase": 1.4931611681532413,
+        "crps": 0.10701066296993984
+      },
+      "Coastal_T_S/15T/short": {
+        "mase": 1.486792847075776,
+        "crps": 0.10880969790101082
+      },
+      "Coastal_T_S/20T/long": {
+        "mase": 1.8180515700802744,
+        "crps": 0.007914651740110096
+      },
+      "Coastal_T_S/20T/medium": {
+        "mase": 1.2910994490270333,
+        "crps": 0.005468844758050755
+      },
+      "Coastal_T_S/20T/short": {
+        "mase": 1.270873201451952,
+        "crps": 0.005451858318258226
+      },
+      "Coastal_T_S/5T/long": {
+        "mase": 1.5473929157915876,
+        "crps": 0.09199241843856108
+      },
+      "Coastal_T_S/5T/medium": {
+        "mase": 1.2871949437162231,
+        "crps": 0.08167608501346135
+      },
+      "Coastal_T_S/5T/short": {
+        "mase": 1.2757414593343146,
+        "crps": 0.08283715123506455
+      },
+      "Coastal_T_S/H/long": {
+        "mase": 2.7461676211938584,
+        "crps": 0.06265422569084722
+      },
+      "Coastal_T_S/H/medium": {
+        "mase": 2.121073907527163,
+        "crps": 0.05280124069402554
+      },
+      "Coastal_T_S/H/short": {
+        "mase": 1.2444395848743397,
+        "crps": 0.03564928423529185
+      },
+      "Commodity_Import/M/short": {
+        "mase": 1.866751766074178,
+        "crps": 0.33271580939241
+      },
+      "Commodity_Production/M/short": {
+        "mase": 1.2460988308860295,
+        "crps": 0.1777932016921801
+      },
+      "Crypto/D/short": {
+        "mase": 6.299691296108334,
+        "crps": 0.08319199341598717
+      },
+      "ECDC_COVID/D/short": {
+        "mase": 3.5775833289982253,
+        "crps": 0.6199984789319984
+      },
+      "ECDC_COVID/W/short": {
+        "mase": 1.624622403319587,
+        "crps": 0.7955525926169933
+      },
+      "EWELD_Load/15T/long": {
+        "mase": 1.0387980045077339,
+        "crps": 0.3752873326349839
+      },
+      "EWELD_Load/15T/medium": {
+        "mase": 0.946050857924023,
+        "crps": 0.3261333688739633
+      },
+      "EWELD_Load/15T/short": {
+        "mase": 0.9696418375430754,
+        "crps": 2.2708062592940985
+      },
+      "Finland_Traffic/15T/long": {
+        "mase": 1.2219304045711639,
+        "crps": 0.3688619414773533
+      },
+      "Finland_Traffic/15T/medium": {
+        "mase": 0.7899321246773803,
+        "crps": 0.2426313677259669
+      },
+      "Finland_Traffic/15T/short": {
+        "mase": 0.831073451998675,
+        "crps": 0.5190304420163312
+      },
+      "Global_Influenza/W/short": {
+        "mase": 4.326502407633894,
+        "crps": 1.3337073250013447
+      },
+      "Global_Price/Q/short": {
+        "mase": 1.8238301725900739,
+        "crps": 0.1794111687923069
+      },
+      "Housing_Inventory/M/short": {
+        "mase": 0.7186913127542733,
+        "crps": 0.0665798563186104
+      },
+      "JOLTS/M/short": {
+        "mase": 1.633600374062145,
+        "crps": 0.10072316522205195
+      },
+      "Job_Claims/W/short": {
+        "mase": 2.845079840499296,
+        "crps": 0.019447086324874976
+      },
+      "MetroPT-3/5T/long": {
+        "mase": 0.8545103668350666,
+        "crps": 0.38544667902998536
+      },
+      "MetroPT-3/5T/medium": {
+        "mase": 0.8333397275589067,
+        "crps": 0.36930167750747755
+      },
+      "MetroPT-3/5T/short": {
+        "mase": 0.8450006323641208,
+        "crps": 0.37834817117371744
+      },
+      "NE_China_Wind/H/long": {
+        "mase": 1.4626812861088365,
+        "crps": 0.7264193737897133
+      },
+      "NE_China_Wind/H/medium": {
+        "mase": 1.1205075075975954,
+        "crps": 0.6438977838477045
+      },
+      "NE_China_Wind/H/short": {
+        "mase": 0.8637674135993827,
+        "crps": 0.620670741528828
+      },
+      "Oil_Price/B/short": {
+        "mase": 1.5005212057649062,
+        "crps": 0.053385782034238397
+      },
+      "Online_Retail_2_UCI/D/short": {
+        "mase": 2.140780928301401,
+        "crps": 0.999642567118059
+      },
+      "OpenElectricity_NEM/5T/long": {
+        "mase": 1.0447330270897144,
+        "crps": 0.26569570571267215
+      },
+      "OpenElectricity_NEM/5T/medium": {
+        "mase": 1.0517636814146012,
+        "crps": 0.34281670960204264
+      },
+      "OpenElectricity_NEM/5T/short": {
+        "mase": 1.0344248622662509,
+        "crps": 0.4122996004505975
+      },
+      "Port_Activity/D/short": {
+        "mase": 1.1471287042428393,
+        "crps": 3.361978570994329
+      },
+      "Port_Activity/W/short": {
+        "mase": 1.0297572925672263,
+        "crps": 0.4940322955479891
+      },
+      "SG_Carpark/15T/long": {
+        "mase": 1.3412298857390095,
+        "crps": 0.10256839424830191
+      },
+      "SG_Carpark/15T/medium": {
+        "mase": 0.9573854787444838,
+        "crps": 0.07004291432227401
+      },
+      "SG_Carpark/15T/short": {
+        "mase": 0.9522074667547793,
+        "crps": 0.07817833177103412
+      },
+      "SG_PM25/H/long": {
+        "mase": 1.3545130367993115,
+        "crps": 0.5191195690792656
+      },
+      "SG_PM25/H/medium": {
+        "mase": 1.210027230240395,
+        "crps": 0.4387095673373417
+      },
+      "SG_PM25/H/short": {
+        "mase": 1.1786627570510653,
+        "crps": 0.4301059762756827
+      },
+      "SG_Weather/D/long": {
+        "mase": 1.271157955343153,
+        "crps": 0.3508238380771969
+      },
+      "SG_Weather/D/medium": {
+        "mase": 1.2176871928440223,
+        "crps": 0.319348745939327
+      },
+      "SG_Weather/D/short": {
+        "mase": 1.093336152628154,
+        "crps": 0.2978323671428984
+      },
+      "Smart_Manufacturing/H/long": {
+        "mase": 1.0719038232576714,
+        "crps": 0.31738381102122837
+      },
+      "Smart_Manufacturing/H/medium": {
+        "mase": 1.044595285129953,
+        "crps": 0.27220983582984515
+      },
+      "Smart_Manufacturing/H/short": {
+        "mase": 1.0055067714974981,
+        "crps": 0.23542101313355804
+      },
+      "Supply_Chain_Customer/D/short": {
+        "mase": 1.6936774961938938,
+        "crps": 1.0689042573613643
+      },
+      "Supply_Chain_Location/D/short": {
+        "mase": 1.5971196207187819,
+        "crps": 1.0577564930502144
+      },
+      "US_Labor/M/short": {
+        "mase": 1.7849303193866493,
+        "crps": 0.11137483884199327
+      },
+      "US_Term_Structure/B/short": {
+        "mase": 1.7412022422181404,
+        "crps": 0.248434916420281
+      },
+      "Uncertainty_1M/M/short": {
+        "mase": 1.057881699564403,
+        "crps": 0.07935248774802403
+      },
+      "Vehicle_Sales/M/short": {
+        "mase": 1.4095663160270906,
+        "crps": 0.11473660792759578
+      },
+      "Vehicle_Supply/M/short": {
+        "mase": 1.1103281271782204,
+        "crps": 0.34748026529032994
+      },
+      "WUI_Global/Q/short": {
+        "mase": 1.3394226477728888,
+        "crps": 0.8246595045704057
+      },
+      "Water_Quality_Darwin/15T/long": {
+        "mase": 1.6291144133574038,
+        "crps": 0.13642779037572506
+      },
+      "Water_Quality_Darwin/15T/medium": {
+        "mase": 1.10762925383268,
+        "crps": 0.0994374783568173
+      },
+      "Water_Quality_Darwin/15T/short": {
+        "mase": 1.1069051360803819,
+        "crps": 0.10590079045606071
+      },
+      "azure2019_D/5T/short": {
+        "mase": 1.09388082352075,
+        "crps": 0.2926142028628922
+      },
+      "azure2019_I/5T/short": {
+        "mase": 1.0115609729058312,
+        "crps": 0.22805883596642443
+      },
+      "azure2019_U/5T/short": {
+        "mase": 1.1517131263146043,
+        "crps": 0.570542980609912
+      },
+      "current_velocity/10T/long": {
+        "mase": 1.4548317170000027,
+        "crps": 0.45246055181929196
+      },
+      "current_velocity/10T/medium": {
+        "mase": 1.0558433884087146,
+        "crps": 0.3821147924837241
+      },
+      "current_velocity/10T/short": {
+        "mase": 1.054976530934313,
+        "crps": 0.44623873889821497
+      },
+      "current_velocity/15T/long": {
+        "mase": 1.138543533191249,
+        "crps": 0.49196664824325503
+      },
+      "current_velocity/15T/medium": {
+        "mase": 1.0047960161367429,
+        "crps": 0.4812549512047332
+      },
+      "current_velocity/15T/short": {
+        "mase": 1.0051595530806665,
+        "crps": 0.5436424048213736
+      },
+      "current_velocity/20T/long": {
+        "mase": 1.3419727755627,
+        "crps": 0.4917035608531493
+      },
+      "current_velocity/20T/medium": {
+        "mase": 1.0316722379538157,
+        "crps": 0.42822881608829516
+      },
+      "current_velocity/20T/short": {
+        "mase": 1.0270921800260557,
+        "crps": 0.5368854185770512
+      },
+      "current_velocity/5T/long": {
+        "mase": 1.1509643237096372,
+        "crps": 0.4297710248993255
+      },
+      "current_velocity/5T/medium": {
+        "mase": 0.9184532526344081,
+        "crps": 0.39367661529413084
+      },
+      "current_velocity/5T/short": {
+        "mase": 0.9322325067949334,
+        "crps": 0.45899238052691593
+      },
+      "current_velocity/H/long": {
+        "mase": 2.0181256953738695,
+        "crps": 0.575336880615527
+      },
+      "current_velocity/H/medium": {
+        "mase": 1.8636420656550583,
+        "crps": 0.5224107098922609
+      },
+      "current_velocity/H/short": {
+        "mase": 1.044176545302804,
+        "crps": 0.37968425247374554
+      },
+      "epf_electricity_price/H/long": {
+        "mase": 2.0093576546971135,
+        "crps": 0.2617513494932196
+      },
+      "epf_electricity_price/H/medium": {
+        "mase": 1.8714812741253186,
+        "crps": 0.2429715270865831
+      },
+      "epf_electricity_price/H/short": {
+        "mase": 1.4417132029177866,
+        "crps": 0.19760442070876835
+      }
+    }
+  }
+}

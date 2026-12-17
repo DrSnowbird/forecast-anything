@@ -1,5 +1,5 @@
 {
-  "timestamp": "2025-10-01 01:53:45",
+  "timestamp": "2026-12-11 16:19:10",
   "stock_code": "600580",
   "market_analysis": {
     "overall_is_main_uptrend": false,
@@ -8,7 +8,7 @@
     "detailed_analysis": {}
   },
   "sector_analysis": {
-    "industry": "电机",
+    "industry": "未知",
     "matched_sectors": [
       {
         "sector": "机器人",

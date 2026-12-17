@@ -1,0 +1,18 @@
+{% set series_page = kind and kind.startswith('series') %}
+<aside id="research-nav" class="research-nav">
+  <nav aria-label="Research workspace">
+    <details data-nav-group="stock" {% if not series_page %}open{% endif %}>
+      <summary>Stock Market</summary>
+      <a href="/" {% if not kind %}aria-current="page"{% endif %}>Forecast</a>
+      <a href="/research/finetune" {% if kind == 'finetune' %}aria-current="page"{% endif %}>Fine-tune</a>
+      <a href="/research/backtest" {% if kind == 'backtest' %}aria-current="page"{% endif %}>Backtest</a>
+    </details>
+    <details data-nav-group="series" {% if series_page %}open{% endif %}>
+      <summary>Time Series Data</summary>
+      <a href="/research/time-series" {% if kind == 'series' %}aria-current="page"{% endif %}>Forecast</a>
+      <a href="/research/time-series/finetune" {% if kind == 'series-finetune' %}aria-current="page"{% endif %}>Fine-tune</a>
+      <a href="/research/time-series/backtest" {% if kind == 'series-backtest' %}aria-current="page"{% endif %}>Backtest</a>
+      <a href="/research/time-series/benchmarks" {% if kind == 'series-benchmark' %}aria-current="page"{% endif %}>Benchmarks</a>
+    </details>
+  </nav>
+</aside>

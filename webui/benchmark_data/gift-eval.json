@@ -1,0 +1,1169 @@
+{
+  "mode": "Google published multivariate protocol",
+  "results": [
+    {
+      "task": "m4_yearly/A/short",
+      "model": "TimesFM-3",
+      "frequency": "A",
+      "horizon": "short",
+      "metrics": {
+        "mase": 3.1462196950959753,
+        "mwql": 0.11366414766100968,
+        "mae": 857.8773059802353,
+        "rmse": 1871.814298039829
+      }
+    },
+    {
+      "task": "electricity/W/short",
+      "model": "TimesFM-3",
+      "frequency": "W",
+      "horizon": "short",
+      "metrics": {
+        "mase": 1.39425983955764,
+        "mwql": 0.04778762627979438,
+        "mae": 26403.2539000915,
+        "rmse": 197336.57231848303
+      }
+    },
+    {
+      "task": "ett1/W/short",
+      "model": "TimesFM-3",
+      "frequency": "W",
+      "horizon": "short",
+      "metrics": {
+        "mase": 1.4846606211635383,
+        "mwql": 0.24979519534641362,
+        "mae": 844.3853236607143,
+        "rmse": 1044.814850310126
+      }
+    },
+    {
+      "task": "ett2/W/short",
+      "model": "TimesFM-3",
+      "frequency": "W",
+      "horizon": "short",
+      "metrics": {
+        "mase": 0.7741010932191283,
+        "mwql": 0.08535297963907307,
+        "mae": 1161.9148995535713,
+        "rmse": 1713.417220477421
+      }
+    },
+    {
+      "task": "hierarchical_sales/W/short",
+      "model": "TimesFM-3",
+      "frequency": "W",
+      "horizon": "short",
+      "metrics": {
+        "mase": 0.7131178940893438,
+        "mwql": 0.3433919764748519,
+        "mae": 8.891986611535994,
+        "rmse": 21.348127166335086
+      }
+    },
+    {
+      "task": "m4_quarterly/Q/short",
+      "model": "TimesFM-3",
+      "frequency": "Q",
+      "horizon": "short",
+      "metrics": {
+        "mase": 1.1562914423647235,
+        "mwql": 0.07418001107864844,
+        "mae": 553.225922120889,
+        "rmse": 1332.1195079419397
+      }
+    },
+    {
+      "task": "solar/W/short",
+      "model": "TimesFM-3",
+      "frequency": "W",
+      "horizon": "short",
+      "metrics": {
+        "mase": 1.1114785077915383,
+        "mwql": 0.1494861356800883,
+        "mae": 1017.3024064781022,
+        "rmse": 1269.6292579153744
+      }
+    },
+    {
+      "task": "us_births/W/short",
+      "model": "TimesFM-3",
+      "frequency": "W",
+      "horizon": "short",
+      "metrics": {
+        "mase": 0.9952309050362876,
+        "mwql": 0.011643624937175677,
+        "mae": 1094.6884765625,
+        "rmse": 1433.1450305434648
+      }
+    },
+    {
+      "task": "hospital/M/short",
+      "model": "TimesFM-3",
+      "frequency": "M",
+      "horizon": "short",
+      "metrics": {
+        "mase": 0.7608739342940113,
+        "mwql": 0.05118667951040737,
+        "mae": 17.924524069350472,
+        "rmse": 52.55965979106028
+      }
+    },
+    {
+      "task": "us_births/M/short",
+      "model": "TimesFM-3",
+      "frequency": "M",
+      "horizon": "short",
+      "metrics": {
+        "mase": 0.5555901329098588,
+        "mwql": 0.011323897796977992,
+        "mae": 4921.490885416667,
+        "rmse": 5813.791877939904
+      }
+    },
+    {
+      "task": "m4_weekly/W/short",
+      "model": "TimesFM-3",
+      "frequency": "W",
+      "horizon": "short",
+      "metrics": {
+        "mase": 1.8651832392650565,
+        "mwql": 0.035528335737994785,
+        "mae": 245.1792741035378,
+        "rmse": 501.245519201157
+      }
+    },
+    {
+      "task": "m4_daily/D/short",
+      "model": "TimesFM-3",
+      "frequency": "D",
+      "horizon": "short",
+      "metrics": {
+        "mase": 3.2544187130989504,
+        "mwql": 0.021118082600152962,
+        "mae": 173.44943743197825,
+        "rmse": 594.4062457136233
+      }
+    },
+    {
+      "task": "m4_monthly/M/short",
+      "model": "TimesFM-3",
+      "frequency": "M",
+      "horizon": "short",
+      "metrics": {
+        "mase": 0.9291976533015147,
+        "mwql": 0.09247707698201296,
+        "mae": 556.7913113850487,
+        "rmse": 1358.7740251113598
+      }
+    },
+    {
+      "task": "covid_deaths/D/short",
+      "model": "TimesFM-3",
+      "frequency": "D",
+      "horizon": "short",
+      "metrics": {
+        "mase": 31.85853283121822,
+        "mwql": 0.02883785447065403,
+        "mae": 90.47187506526635,
+        "rmse": 460.60472239386615
+      }
+    },
+    {
+      "task": "electricity/D/short",
+      "model": "TimesFM-3",
+      "frequency": "D",
+      "horizon": "short",
+      "metrics": {
+        "mase": 1.3509524814118257,
+        "mwql": 0.05299952288164524,
+        "mae": 4086.3257786898225,
+        "rmse": 34325.09019063741
+      }
+    },
+    {
+      "task": "ett1/D/short",
+      "model": "TimesFM-3",
+      "frequency": "D",
+      "horizon": "short",
+      "metrics": {
+        "mase": 1.689289533515089,
+        "mwql": 0.27590857988208617,
+        "mae": 137.2592757936508,
+        "rmse": 204.47371081070156
+      }
+    },
+    {
+      "task": "ett2/D/short",
+      "model": "TimesFM-3",
+      "frequency": "D",
+      "horizon": "short",
+      "metrics": {
+        "mase": 1.305329261416103,
+        "mwql": 0.0918056263266395,
+        "mae": 196.26057787698412,
+        "rmse": 322.088462658596
+      }
+    },
+    {
+      "task": "hierarchical_sales/D/short",
+      "model": "TimesFM-3",
+      "frequency": "D",
+      "horizon": "short",
+      "metrics": {
+        "mase": 0.7431114095267414,
+        "mwql": 0.5683155583935959,
+        "mae": 2.299205381055172,
+        "rmse": 5.319620415782483
+      }
+    },
+    {
+      "task": "jena_weather/D/short",
+      "model": "TimesFM-3",
+      "frequency": "D",
+      "horizon": "short",
+      "metrics": {
+        "mase": 1.0317361379163161,
+        "mwql": 0.044840394250372416,
+        "mae": 9.516657366071428,
+        "rmse": 19.292549861506906
+      }
+    },
+    {
+      "task": "restaurant/D/short",
+      "model": "TimesFM-3",
+      "frequency": "D",
+      "horizon": "short",
+      "metrics": {
+        "mase": 0.6776819192027532,
+        "mwql": 0.25417158288819697,
+        "mae": 7.063962003480401,
+        "rmse": 11.751544206394454
+      }
+    },
+    {
+      "task": "solar/D/short",
+      "model": "TimesFM-3",
+      "frequency": "D",
+      "horizon": "short",
+      "metrics": {
+        "mase": 0.9756301682621439,
+        "mwql": 0.27196829383041693,
+        "mae": 250.00811758667882,
+        "rmse": 352.1676188291945
+      }
+    },
+    {
+      "task": "us_births/D/short",
+      "model": "TimesFM-3",
+      "frequency": "D",
+      "horizon": "short",
+      "metrics": {
+        "mase": 0.31376460732114686,
+        "mwql": 0.01624529399087357,
+        "mae": 213.07236002604168,
+        "rmse": 359.87775007632797
+      }
+    },
+    {
+      "task": "loop_seattle/5T/short",
+      "model": "TimesFM-3",
+      "frequency": "5T",
+      "horizon": "short",
+      "metrics": {
+        "mase": 0.5483982660892082,
+        "mwql": 0.04689477081727123,
+        "mae": 3.4693421040034025,
+        "rmse": 6.42411077682503
+      }
+    },
+    {
+      "task": "loop_seattle/5T/medium",
+      "model": "TimesFM-3",
+      "frequency": "5T",
+      "horizon": "medium",
+      "metrics": {
+        "mase": 0.7036179184040745,
+        "mwql": 0.06183185273450366,
+        "mae": 4.410223616687629,
+        "rmse": 7.770054153903872
+      }
+    },
+    {
+      "task": "loop_seattle/5T/long",
+      "model": "TimesFM-3",
+      "frequency": "5T",
+      "horizon": "long",
+      "metrics": {
+        "mase": 0.7503941787382133,
+        "mwql": 0.06635285068111146,
+        "mae": 4.718619735677532,
+        "rmse": 8.47284592548781
+      }
+    },
+    {
+      "task": "loop_seattle/D/short",
+      "model": "TimesFM-3",
+      "frequency": "D",
+      "horizon": "short",
+      "metrics": {
+        "mase": 0.8576733882346694,
+        "mwql": 0.04115013433990496,
+        "mae": 2.836119424447925,
+        "rmse": 4.2391313181085
+      }
+    },
+    {
+      "task": "loop_seattle/H/short",
+      "model": "TimesFM-3",
+      "frequency": "H",
+      "horizon": "short",
+      "metrics": {
+        "mase": 0.6425235968897001,
+        "mwql": 0.04409812958821329,
+        "mae": 3.1102117031131185,
+        "rmse": 5.830422570476058
+      }
+    },
+    {
+      "task": "loop_seattle/H/medium",
+      "model": "TimesFM-3",
+      "frequency": "H",
+      "horizon": "medium",
+      "metrics": {
+        "mase": 0.6801830045979114,
+        "mwql": 0.04614407293965944,
+        "mae": 3.2544890192147995,
+        "rmse": 6.095763530386858
+      }
+    },
+    {
+      "task": "loop_seattle/H/long",
+      "model": "TimesFM-3",
+      "frequency": "H",
+      "horizon": "long",
+      "metrics": {
+        "mase": 0.7324792019470878,
+        "mwql": 0.04978685265052924,
+        "mae": 3.4505188765130503,
+        "rmse": 6.545590714063873
+      }
+    },
+    {
+      "task": "m_dense/D/short",
+      "model": "TimesFM-3",
+      "frequency": "D",
+      "horizon": "short",
+      "metrics": {
+        "mase": 0.6180172561318447,
+        "mwql": 0.05818676041478806,
+        "mae": 40.507744502314814,
+        "rmse": 83.74621273913316
+      }
+    },
+    {
+      "task": "m_dense/H/short",
+      "model": "TimesFM-3",
+      "frequency": "H",
+      "horizon": "short",
+      "metrics": {
+        "mase": 0.6987144093547647,
+        "mwql": 0.11202173672991927,
+        "mae": 78.46986490885416,
+        "rmse": 186.56139107245338
+      }
+    },
+    {
+      "task": "m_dense/H/medium",
+      "model": "TimesFM-3",
+      "frequency": "H",
+      "horizon": "medium",
+      "metrics": {
+        "mase": 0.6042068117052526,
+        "mwql": 0.09851819179052357,
+        "mae": 69.42953993055555,
+        "rmse": 164.41149256937268
+      }
+    },
+    {
+      "task": "m_dense/H/long",
+      "model": "TimesFM-3",
+      "frequency": "H",
+      "horizon": "long",
+      "metrics": {
+        "mase": 0.5762837960772745,
+        "mwql": 0.09197107502070107,
+        "mae": 65.43032793209876,
+        "rmse": 145.82263198831654
+      }
+    },
+    {
+      "task": "sz_taxi/15T/short",
+      "model": "TimesFM-3",
+      "frequency": "15T",
+      "horizon": "short",
+      "metrics": {
+        "mase": 0.5411022618952311,
+        "mwql": 0.19917043380963734,
+        "mae": 2.71269959553403,
+        "rmse": 4.0729407125934864
+      }
+    },
+    {
+      "task": "sz_taxi/15T/medium",
+      "model": "TimesFM-3",
+      "frequency": "15T",
+      "horizon": "medium",
+      "metrics": {
+        "mase": 0.5336340180471625,
+        "mwql": 0.20073745468875334,
+        "mae": 2.7383427024906517,
+        "rmse": 4.024865175400899
+      }
+    },
+    {
+      "task": "sz_taxi/15T/long",
+      "model": "TimesFM-3",
+      "frequency": "15T",
+      "horizon": "long",
+      "metrics": {
+        "mase": 0.5027499372747223,
+        "mwql": 0.19526363985892253,
+        "mae": 2.6646693042200855,
+        "rmse": 3.913735385013491
+      }
+    },
+    {
+      "task": "sz_taxi/H/short",
+      "model": "TimesFM-3",
+      "frequency": "H",
+      "horizon": "short",
+      "metrics": {
+        "mase": 0.5562488792684378,
+        "mwql": 0.13384763648791528,
+        "mae": 1.8254588852580795,
+        "rmse": 2.6562971092714807
+      }
+    },
+    {
+      "task": "bitbrains_fast_storage/5T/short",
+      "model": "TimesFM-3",
+      "frequency": "5T",
+      "horizon": "short",
+      "metrics": {
+        "mase": 0.6520161564899772,
+        "mwql": 0.36692357155115396,
+        "mae": 147.06815167531613,
+        "rmse": 1280.0177045461942
+      }
+    },
+    {
+      "task": "bitbrains_fast_storage/5T/medium",
+      "model": "TimesFM-3",
+      "frequency": "5T",
+      "horizon": "medium",
+      "metrics": {
+        "mase": 0.9488882576816776,
+        "mwql": 0.6145719869301639,
+        "mae": 273.70979406509883,
+        "rmse": 1698.3699310889183
+      }
+    },
+    {
+      "task": "bitbrains_fast_storage/5T/long",
+      "model": "TimesFM-3",
+      "frequency": "5T",
+      "horizon": "long",
+      "metrics": {
+        "mase": 0.8659002418008438,
+        "mwql": 0.6867193020879996,
+        "mae": 392.47311155400007,
+        "rmse": 2142.0855172177266
+      }
+    },
+    {
+      "task": "bitbrains_fast_storage/H/short",
+      "model": "TimesFM-3",
+      "frequency": "H",
+      "horizon": "short",
+      "metrics": {
+        "mase": 0.9883050154380633,
+        "mwql": 0.6642044356532839,
+        "mae": 306.16427154001053,
+        "rmse": 1657.2599699809987
+      }
+    },
+    {
+      "task": "bitbrains_rnd/5T/short",
+      "model": "TimesFM-3",
+      "frequency": "5T",
+      "horizon": "short",
+      "metrics": {
+        "mase": 1.6009568320718934,
+        "mwql": 0.3664883621274993,
+        "mae": 112.80792076612212,
+        "rmse": 1246.5159141836941
+      }
+    },
+    {
+      "task": "bitbrains_rnd/5T/medium",
+      "model": "TimesFM-3",
+      "frequency": "5T",
+      "horizon": "medium",
+      "metrics": {
+        "mase": 4.341134346606765,
+        "mwql": 0.6223019750380947,
+        "mae": 146.3592515576208,
+        "rmse": 1512.3157058566856
+      }
+    },
+    {
+      "task": "bitbrains_rnd/5T/long",
+      "model": "TimesFM-3",
+      "frequency": "5T",
+      "horizon": "long",
+      "metrics": {
+        "mase": 3.267865521191836,
+        "mwql": 0.6273095340302693,
+        "mae": 172.8242158465286,
+        "rmse": 1557.1903424877303
+      }
+    },
+    {
+      "task": "bitbrains_rnd/H/short",
+      "model": "TimesFM-3",
+      "frequency": "H",
+      "horizon": "short",
+      "metrics": {
+        "mase": 5.824349713588624,
+        "mwql": 0.6198692490392946,
+        "mae": 144.62214842038173,
+        "rmse": 1355.8431765273203
+      }
+    },
+    {
+      "task": "bizitobs_l2c/5T/short",
+      "model": "TimesFM-3",
+      "frequency": "5T",
+      "horizon": "short",
+      "metrics": {
+        "mase": 0.23232801377154078,
+        "mwql": 0.06334709159659128,
+        "mae": 2.3184193929036456,
+        "rmse": 3.886265209689236
+      }
+    },
+    {
+      "task": "bizitobs_l2c/5T/medium",
+      "model": "TimesFM-3",
+      "frequency": "5T",
+      "horizon": "medium",
+      "metrics": {
+        "mase": 0.47746486226493967,
+        "mwql": 0.19747654589363914,
+        "mae": 4.927426126700681,
+        "rmse": 8.149036919850618
+      }
+    },
+    {
+      "task": "bizitobs_l2c/5T/long",
+      "model": "TimesFM-3",
+      "frequency": "5T",
+      "horizon": "long",
+      "metrics": {
+        "mase": 0.47137081792435886,
+        "mwql": 0.20844409403093223,
+        "mae": 4.856312934027778,
+        "rmse": 8.32075210991189
+      }
+    },
+    {
+      "task": "bizitobs_l2c/H/short",
+      "model": "TimesFM-3",
+      "frequency": "H",
+      "horizon": "short",
+      "metrics": {
+        "mase": 0.41386629224449833,
+        "mwql": 0.17459241975163092,
+        "mae": 4.194230336991567,
+        "rmse": 6.964946979061
+      }
+    },
+    {
+      "task": "bizitobs_l2c/H/medium",
+      "model": "TimesFM-3",
+      "frequency": "H",
+      "horizon": "medium",
+      "metrics": {
+        "mase": 0.47904082085405875,
+        "mwql": 0.2250151557406627,
+        "mae": 4.743311128162202,
+        "rmse": 8.417156360990163
+      }
+    },
+    {
+      "task": "bizitobs_l2c/H/long",
+      "model": "TimesFM-3",
+      "frequency": "H",
+      "horizon": "long",
+      "metrics": {
+        "mase": 0.5424932844351289,
+        "mwql": 0.2472533703042251,
+        "mae": 5.075651816716269,
+        "rmse": 8.818067868447129
+      }
+    },
+    {
+      "task": "bizitobs_application/10S/short",
+      "model": "TimesFM-3",
+      "frequency": "10S",
+      "horizon": "short",
+      "metrics": {
+        "mase": 0.8735500131505022,
+        "mwql": 0.009196783537910237,
+        "mae": 302.09125,
+        "rmse": 572.5077466724796
+      }
+    },
+    {
+      "task": "bizitobs_application/10S/medium",
+      "model": "TimesFM-3",
+      "frequency": "10S",
+      "horizon": "medium",
+      "metrics": {
+        "mase": 2.180368741137848,
+        "mwql": 0.0342501714931575,
+        "mae": 1022.5958333333333,
+        "rmse": 1860.3176216263
+      }
+    },
+    {
+      "task": "bizitobs_application/10S/long",
+      "model": "TimesFM-3",
+      "frequency": "10S",
+      "horizon": "long",
+      "metrics": {
+        "mase": 3.0616074462265117,
+        "mwql": 0.049126370901151614,
+        "mae": 1435.7747222222222,
+        "rmse": 2360.4625987293252
+      }
+    },
+    {
+      "task": "bizitobs_service/10S/short",
+      "model": "TimesFM-3",
+      "frequency": "10S",
+      "horizon": "short",
+      "metrics": {
+        "mase": 0.6710797539073208,
+        "mwql": 0.009963825193221821,
+        "mae": 17.384536959532078,
+        "rmse": 45.09431519306487
+      }
+    },
+    {
+      "task": "bizitobs_service/10S/medium",
+      "model": "TimesFM-3",
+      "frequency": "10S",
+      "horizon": "medium",
+      "metrics": {
+        "mase": 0.9375255968680418,
+        "mwql": 0.018319622840940006,
+        "mae": 30.620735677083335,
+        "rmse": 93.21421033263388
+      }
+    },
+    {
+      "task": "bizitobs_service/10S/long",
+      "model": "TimesFM-3",
+      "frequency": "10S",
+      "horizon": "long",
+      "metrics": {
+        "mase": 1.2583445988738904,
+        "mwql": 0.05070459855278813,
+        "mae": 74.37592013888889,
+        "rmse": 363.61312381365417
+      }
+    },
+    {
+      "task": "car_parts/M/short",
+      "model": "TimesFM-3",
+      "frequency": "M",
+      "horizon": "short",
+      "metrics": {
+        "mase": 0.8446227430811792,
+        "mwql": 0.9654154963348175,
+        "mae": 0.4690749286987621,
+        "rmse": 1.1552007958731958
+      }
+    },
+    {
+      "task": "electricity/15T/short",
+      "model": "TimesFM-3",
+      "frequency": "15T",
+      "horizon": "short",
+      "metrics": {
+        "mase": 0.9931514951835507,
+        "mwql": 0.0856792955447233,
+        "mae": 51.57059684684685,
+        "rmse": 370.37537866563997
+      }
+    },
+    {
+      "task": "electricity/15T/medium",
+      "model": "TimesFM-3",
+      "frequency": "15T",
+      "horizon": "medium",
+      "metrics": {
+        "mase": 0.8177550092428212,
+        "mwql": 0.07238512086255422,
+        "mae": 52.224811991923566,
+        "rmse": 486.5122101369682
+      }
+    },
+    {
+      "task": "electricity/15T/long",
+      "model": "TimesFM-3",
+      "frequency": "15T",
+      "horizon": "long",
+      "metrics": {
+        "mase": 0.8631885556721001,
+        "mwql": 0.07225353992923014,
+        "mae": 57.33660206397804,
+        "rmse": 557.6643550071642
+      }
+    },
+    {
+      "task": "electricity/H/short",
+      "model": "TimesFM-3",
+      "frequency": "H",
+      "horizon": "short",
+      "metrics": {
+        "mase": 0.8532741550328985,
+        "mwql": 0.05838074442151623,
+        "mae": 152.3083212225287,
+        "rmse": 1121.4271245949078
+      }
+    },
+    {
+      "task": "electricity/H/medium",
+      "model": "TimesFM-3",
+      "frequency": "H",
+      "horizon": "medium",
+      "metrics": {
+        "mase": 1.0030183595518274,
+        "mwql": 0.06950395040596309,
+        "mae": 223.80720813098256,
+        "rmse": 2193.562391654837
+      }
+    },
+    {
+      "task": "electricity/H/long",
+      "model": "TimesFM-3",
+      "frequency": "H",
+      "horizon": "long",
+      "metrics": {
+        "mase": 1.0755614837302285,
+        "mwql": 0.07426726759632361,
+        "mae": 237.47794463213214,
+        "rmse": 2381.2665367902932
+      }
+    },
+    {
+      "task": "ett1/15T/short",
+      "model": "TimesFM-3",
+      "frequency": "15T",
+      "horizon": "short",
+      "metrics": {
+        "mase": 0.6616434221749019,
+        "mwql": 0.15171042131834273,
+        "mae": 1.0426458631243025,
+        "rmse": 2.151494932850133
+      }
+    },
+    {
+      "task": "ett1/15T/medium",
+      "model": "TimesFM-3",
+      "frequency": "15T",
+      "horizon": "medium",
+      "metrics": {
+        "mase": 0.9734059724494041,
+        "mwql": 0.22553352150456746,
+        "mae": 1.5513099888392856,
+        "rmse": 2.954892260108515
+      }
+    },
+    {
+      "task": "ett1/15T/long",
+      "model": "TimesFM-3",
+      "frequency": "15T",
+      "horizon": "long",
+      "metrics": {
+        "mase": 0.9835498950041619,
+        "mwql": 0.22464377522746778,
+        "mae": 1.530777839781746,
+        "rmse": 2.8691765123684854
+      }
+    },
+    {
+      "task": "ett1/H/short",
+      "model": "TimesFM-3",
+      "frequency": "H",
+      "horizon": "short",
+      "metrics": {
+        "mase": 0.821850643033638,
+        "mwql": 0.17870330185104058,
+        "mae": 4.96475103469122,
+        "rmse": 9.890109266343988
+      }
+    },
+    {
+      "task": "ett1/H/medium",
+      "model": "TimesFM-3",
+      "frequency": "H",
+      "horizon": "medium",
+      "metrics": {
+        "mase": 1.2785211337015496,
+        "mwql": 0.2575966248248759,
+        "mae": 7.065569196428571,
+        "rmse": 11.84745944862884
+      }
+    },
+    {
+      "task": "ett1/H/long",
+      "model": "TimesFM-3",
+      "frequency": "H",
+      "horizon": "long",
+      "metrics": {
+        "mase": 1.4137977727669322,
+        "mwql": 0.2762128461176242,
+        "mae": 7.626437458664022,
+        "rmse": 12.62573273058348
+      }
+    },
+    {
+      "task": "ett2/15T/short",
+      "model": "TimesFM-3",
+      "frequency": "15T",
+      "horizon": "short",
+      "metrics": {
+        "mase": 0.7205959138747781,
+        "mwql": 0.06141963647010001,
+        "mae": 1.6664300464448474,
+        "rmse": 2.6806534760638607
+      }
+    },
+    {
+      "task": "ett2/15T/medium",
+      "model": "TimesFM-3",
+      "frequency": "15T",
+      "horizon": "medium",
+      "metrics": {
+        "mase": 0.84654335535473,
+        "mwql": 0.08668192099442744,
+        "mae": 2.049423053075397,
+        "rmse": 3.2787924470320298
+      }
+    },
+    {
+      "task": "ett2/15T/long",
+      "model": "TimesFM-3",
+      "frequency": "15T",
+      "horizon": "long",
+      "metrics": {
+        "mase": 0.859404402479913,
+        "mwql": 0.08892630845908067,
+        "mae": 2.0558107018849205,
+        "rmse": 3.2361669514563696
+      }
+    },
+    {
+      "task": "ett2/H/short",
+      "model": "TimesFM-3",
+      "frequency": "H",
+      "horizon": "short",
+      "metrics": {
+        "mase": 0.7285966379103683,
+        "mwql": 0.06287428977097356,
+        "mae": 6.265942237490699,
+        "rmse": 10.171978663249114
+      }
+    },
+    {
+      "task": "ett2/H/medium",
+      "model": "TimesFM-3",
+      "frequency": "H",
+      "horizon": "medium",
+      "metrics": {
+        "mase": 1.023853843535806,
+        "mwql": 0.10212520552912102,
+        "mae": 9.567189243861607,
+        "rmse": 15.518994577882077
+      }
+    },
+    {
+      "task": "ett2/H/long",
+      "model": "TimesFM-3",
+      "frequency": "H",
+      "horizon": "long",
+      "metrics": {
+        "mase": 0.9972570477490642,
+        "mwql": 0.09997313428925016,
+        "mae": 9.07358630952381,
+        "rmse": 14.945780535659749
+      }
+    },
+    {
+      "task": "jena_weather/10T/short",
+      "model": "TimesFM-3",
+      "frequency": "10T",
+      "horizon": "short",
+      "metrics": {
+        "mase": 0.2558105440858492,
+        "mwql": 0.02653720909383074,
+        "mae": 5.3248535640656005,
+        "rmse": 28.106924857593313
+      }
+    },
+    {
+      "task": "jena_weather/10T/medium",
+      "model": "TimesFM-3",
+      "frequency": "10T",
+      "horizon": "medium",
+      "metrics": {
+        "mase": 0.5589667704575992,
+        "mwql": 0.04474890581234838,
+        "mae": 8.969105677308802,
+        "rmse": 37.63345277378582
+      }
+    },
+    {
+      "task": "jena_weather/10T/long",
+      "model": "TimesFM-3",
+      "frequency": "10T",
+      "horizon": "long",
+      "metrics": {
+        "mase": 0.6085671927049355,
+        "mwql": 0.04634130235030703,
+        "mae": 9.35625103339947,
+        "rmse": 37.602809686196274
+      }
+    },
+    {
+      "task": "jena_weather/H/short",
+      "model": "TimesFM-3",
+      "frequency": "H",
+      "horizon": "short",
+      "metrics": {
+        "mase": 0.5161686221258845,
+        "mwql": 0.04067367480247306,
+        "mae": 8.219656910015924,
+        "rmse": 32.807059908266105
+      }
+    },
+    {
+      "task": "jena_weather/H/medium",
+      "model": "TimesFM-3",
+      "frequency": "H",
+      "horizon": "medium",
+      "metrics": {
+        "mase": 0.7715354979135327,
+        "mwql": 0.04897154941010042,
+        "mae": 9.933130270337301,
+        "rmse": 35.32776376813487
+      }
+    },
+    {
+      "task": "jena_weather/H/long",
+      "model": "TimesFM-3",
+      "frequency": "H",
+      "horizon": "long",
+      "metrics": {
+        "mase": 0.8200351895077553,
+        "mwql": 0.05107065689886933,
+        "mae": 10.507120122354497,
+        "rmse": 35.2811609426379
+      }
+    },
+    {
+      "task": "kdd_cup_2018/D/short",
+      "model": "TimesFM-3",
+      "frequency": "D",
+      "horizon": "short",
+      "metrics": {
+        "mase": 1.1936617459637027,
+        "mwql": 0.37711275167348596,
+        "mae": 21.201646032814683,
+        "rmse": 54.07575572899325
+      }
+    },
+    {
+      "task": "kdd_cup_2018/H/short",
+      "model": "TimesFM-3",
+      "frequency": "H",
+      "horizon": "short",
+      "metrics": {
+        "mase": 0.9259672249955985,
+        "mwql": 0.3693256182267981,
+        "mae": 22.057724004179043,
+        "rmse": 65.47963371854121
+      }
+    },
+    {
+      "task": "kdd_cup_2018/H/medium",
+      "model": "TimesFM-3",
+      "frequency": "H",
+      "horizon": "medium",
+      "metrics": {
+        "mase": 1.0431895192421787,
+        "mwql": 0.427740906595264,
+        "mae": 25.49504523504452,
+        "rmse": 73.10083776476417
+      }
+    },
+    {
+      "task": "kdd_cup_2018/H/long",
+      "model": "TimesFM-3",
+      "frequency": "H",
+      "horizon": "long",
+      "metrics": {
+        "mase": 0.9918069949808022,
+        "mwql": 0.43286848763851743,
+        "mae": 23.284416268506746,
+        "rmse": 63.484075583488696
+      }
+    },
+    {
+      "task": "m4_hourly/H/short",
+      "model": "TimesFM-3",
+      "frequency": "H",
+      "horizon": "short",
+      "metrics": {
+        "mase": 0.6937364295322749,
+        "mwql": 0.021194311919734015,
+        "mae": 197.7732605650037,
+        "rmse": 1141.707522236597
+      }
+    },
+    {
+      "task": "saugeen/D/short",
+      "model": "TimesFM-3",
+      "frequency": "D",
+      "horizon": "short",
+      "metrics": {
+        "mase": 2.7331118492478894,
+        "mwql": 0.32110692113730854,
+        "mae": 12.301183268229167,
+        "rmse": 33.2057114188709
+      }
+    },
+    {
+      "task": "saugeen/M/short",
+      "model": "TimesFM-3",
+      "frequency": "M",
+      "horizon": "short",
+      "metrics": {
+        "mase": 0.7096641962765166,
+        "mwql": 0.28452070674190133,
+        "mae": 12.111094156901041,
+        "rmse": 19.53865930890054
+      }
+    },
+    {
+      "task": "saugeen/W/short",
+      "model": "TimesFM-3",
+      "frequency": "W",
+      "horizon": "short",
+      "metrics": {
+        "mase": 1.1761591493091477,
+        "mwql": 0.35002236809028986,
+        "mae": 14.499453735351562,
+        "rmse": 30.50072040645106
+      }
+    },
+    {
+      "task": "solar/10T/short",
+      "model": "TimesFM-3",
+      "frequency": "10T",
+      "horizon": "short",
+      "metrics": {
+        "mase": 0.8940119860565149,
+        "mwql": 0.4391923309215235,
+        "mae": 2.0268126104869983,
+        "rmse": 4.7354548334466635
+      }
+    },
+    {
+      "task": "solar/10T/medium",
+      "model": "TimesFM-3",
+      "frequency": "10T",
+      "horizon": "medium",
+      "metrics": {
+        "mase": 0.8149286611370575,
+        "mwql": 0.31941202040447386,
+        "mae": 1.864665258956467,
+        "rmse": 4.85516085337226
+      }
+    },
+    {
+      "task": "solar/10T/long",
+      "model": "TimesFM-3",
+      "frequency": "10T",
+      "horizon": "long",
+      "metrics": {
+        "mase": 0.8113686611184681,
+        "mwql": 0.30997765193713234,
+        "mae": 1.8541096064682812,
+        "rmse": 4.794448036714854
+      }
+    },
+    {
+      "task": "solar/H/short",
+      "model": "TimesFM-3",
+      "frequency": "H",
+      "horizon": "short",
+      "metrics": {
+        "mase": 0.8655165620201437,
+        "mwql": 0.320115732073446,
+        "mae": 11.206749420615436,
+        "rmse": 26.51579832339969
+      }
+    },
+    {
+      "task": "solar/H/medium",
+      "model": "TimesFM-3",
+      "frequency": "H",
+      "horizon": "medium",
+      "metrics": {
+        "mase": 0.8657092560630664,
+        "mwql": 0.3244878808388486,
+        "mae": 11.327637253364507,
+        "rmse": 27.902120533966066
+      }
+    },
+    {
+      "task": "solar/H/long",
+      "model": "TimesFM-3",
+      "frequency": "H",
+      "horizon": "long",
+      "metrics": {
+        "mase": 0.912186199471791,
+        "mwql": 0.32220150069793496,
+        "mae": 11.985871287003244,
+        "rmse": 27.786637202356992
+      }
+    },
+    {
+      "task": "temperature_rain/D/short",
+      "model": "TimesFM-3",
+      "frequency": "D",
+      "horizon": "short",
+      "metrics": {
+        "mase": 1.3355575716936554,
+        "mwql": 0.5467092586702655,
+        "mae": 5.749642490916847,
+        "rmse": 13.604362680149933
+      }
+    }
+  ]
+}

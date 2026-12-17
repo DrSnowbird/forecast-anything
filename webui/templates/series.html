@@ -1,0 +1,148 @@
+{% from "chart_box.html" import chart_box %}
+{% set section = {'series':'Forecast','series-backtest':'Backtest','series-finetune':'Fine-tune'}[kind] %}
+{% set title = 'Time Series ' + section %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} · Forecast Anything</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='research.css') }}">
+  <script defer src="{{ url_for('research.plotly_bundle') }}"></script>
+  <script defer src="{{ url_for('static', filename='chart_controls.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='research_nav.js') }}"></script>
+  {% if kind != 'series' %}<script defer src="{{ url_for('static', filename='model_registry.js') }}"></script>{% endif %}
+  <script defer src="{{ url_for('static', filename='replay_summary.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='series.js') }}"></script>
+</head>
+<body data-job-id="{{ job_id or '' }}" data-kind="{{ kind }}" data-section="{{ section }}">
+  {% include "research_header.html" %}
+  <div class="research-shell">
+    {% include "research_nav.html" %}
+    <main class="workspace">
+      <h1>{{ title }}</h1>
+      <nav class="series-tabs" aria-label="Time Series Data">
+        {% for route, key, label in [('', 'series', 'Forecast'), ('/finetune', 'series-finetune', 'Fine-tune'), ('/backtest', 'series-backtest', 'Backtest'), ('/benchmarks', 'series-benchmark', 'Benchmarks')] %}
+          <a href="/research/time-series{{ route }}" {% if kind == key %}aria-current="page"{% endif %}>{{ label }}</a>
+        {% endfor %}
+      </nav>
+      {% if kind == 'series-finetune' %}
+        {% include "model_registry.html" %}
+      {% elif kind == 'series-backtest' %}
+        <p><a href="/research/time-series/finetune#model-registry">Manage fine-tuned models</a></p>
+      {% endif %}
+      <form id="series-form" class="surface experiment-form">
+        <p id="timesfm-availability" role="status">{{ "Checking Google TimesFM 3.0…" if kind == "series-finetune" else "Select a dataset to see available models." }}</p>
+        <label>Upload CSV<input id="series-file" type="file" accept=".csv,text/csv"></label>
+        <fieldset id="series-fields" disabled>
+          <legend>Dataset</legend>
+          <label>Timestamp column<select name="timestamp_column" required></select></label>
+          <label>Numeric target<select name="value_column" required></select></label>
+          <label>Cadence<select name="cadence">
+            <option value="auto">Infer from timestamps</option>
+            <option value="us-trading-day">US trading days</option>
+            <option value="minute">1 minute</option><option value="5minute">5 minutes</option>
+            <option value="15minute">15 minutes</option><option value="hour">Hourly</option>
+            <option value="day">Daily</option><option value="week">Weekly</option>
+            <option value="month-start">Month start</option><option value="month-end">Month end</option>
+            <option value="quarter-end">Quarter end</option><option value="year-end">Year end</option>
+          </select></label>
+          <label>Missing values<select name="missing">
+            <option value="reject">Require complete input window</option>
+            <option value="forward-fill">Fill from preceding observation</option>
+          </select></label>
+          <p id="series-coverage" class="wide-field" role="status"></p>
+        </fieldset>
+        <details id="series-preview" hidden>
+          <summary>CSV preview</summary>
+          <div class="result-table" id="series-preview-table"></div>
+        </details>
+        <fieldset id="series-settings" disabled>
+          <legend>{{ section }}</legend>
+          {% if kind == 'series' %}
+          <label>Model<select name="model_key" id="series-models"><option value="timesfm-3.0">Google TimesFM 3.0</option></select></label>
+          <label>Mode<select name="mode">
+            <option value="latest">Latest observation</option><option value="replay">Historical replay</option>
+          </select></label>
+          <label id="series-cutoff" hidden>Cutoff (UTC)<input name="cutoff" type="datetime-local" step="1" disabled></label>
+          <details id="series-compare" class="wide-field">
+            <summary>Compare models</summary>
+            <div id="series-extra-models" class="model-options experiment-models" role="group" aria-label="Additional forecast models"></div>
+            <p id="series-model-selection" class="status" role="status"></p>
+            <a href="/research/time-series/finetune#model-registry">Manage published models</a>
+          </details>
+          {% elif kind == 'series-backtest' %}
+          <label class="wide-field">Models (choose up to six)<select name="model_keys" id="series-models" multiple required></select></label>
+          <label>Test start (UTC)<input name="start" type="datetime-local" step="1" required></label>
+          <label>Test end (UTC)<input name="end" type="datetime-local" step="1" required></label>
+          <label>Seasonal period (optional)<input name="seasonal_period" type="number" min="2" max="10000" placeholder="Steps per cycle"></label>
+          {% else %}
+          <label>Model label (optional)<input name="name" maxlength="70"></label>
+          <label>Source path (optional)<input name="source_path" maxlength="1024" placeholder="/path/to/dataset.csv"></label>
+          <label>Train start (UTC)<input name="train_start" type="datetime-local" step="1" required></label>
+          <label>Train end (UTC)<input name="train_end" type="datetime-local" step="1" required></label>
+          <label>Validation end (UTC)<input name="validation_end" type="datetime-local" step="1" required></label>
+          <label class="checkbox"><input name="link_backtest" type="checkbox"> Run a held-out backtest</label>
+          <label hidden>Test start (UTC)<input name="test_start" type="datetime-local" step="1" disabled></label>
+          <label hidden>Test end (UTC)<input name="test_end" type="datetime-local" step="1" disabled></label>
+          <label>Epochs<input name="epochs" type="number" min="1" max="100" value="8" required></label>
+          <label>Adapter batch size<input name="batch_size" type="number" min="1" max="64" value="8" required></label>
+          <label>Learning rate<input name="learning_rate" type="number" min="0.000001" max="0.1" step="any" value="0.01" required></label>
+          <label>Seed<input name="seed" type="number" min="0" max="4294967295" value="42" required></label>
+          <p class="wide-field">Fits a quantile output adapter with a frozen TimesFM 3.0 backbone. Validation follows training.</p>
+          {% endif %}
+          <label>Input steps<input name="lookback" type="number" min="32" max="2048" value="{{ 128 if kind == 'series' else 32 }}" required></label>
+          <label>Forecast steps<input name="horizon" type="number" min="1" max="120" value="{{ 12 if kind == 'series' else 5 }}" required></label>
+          {% if kind != 'series' %}
+          <label>Stride (steps between cutoffs)<input name="stride" type="number" min="1" max="100000" value="5" required></label>
+          {% endif %}
+          {% if kind == 'series-finetune' %}
+          <div class="wide-field experiment-actions">
+            <button id="series-reset-dates" type="button">Use suggested dates</button>
+            <p id="series-training-preview" class="status" role="status"></p>
+          </div>
+          {% endif %}
+        </fieldset>
+        <div class="experiment-actions">
+          <button id="run-series" type="submit" class="primary" disabled>{{ "Start fine-tuning" if kind == "series-finetune" else "Run " + section|lower }}</button>
+          <button id="cancel-series" type="button" hidden>Cancel job</button>
+          {% if kind == 'series' %}
+          <a id="series-download" hidden>Download forecast CSV</a>
+          <a id="series-download-history" hidden>Download history and forecast CSV</a>
+          <a id="series-download-wide" hidden>Download side-by-side CSV</a>
+          <a id="series-download-summary" hidden>Download replay summary CSV</a>
+          {% endif %}
+        </div>
+        <p class="status" id="series-status" role="status"></p>
+        <progress id="series-progress" aria-label="{{ section }} progress" hidden></progress>
+      </form>
+      <section id="series-result" class="surface experiment-result" aria-label="{{ section }} results" hidden>
+        <h2 id="series-result-title">{{ section }} results</h2>
+        <div class="experiment-actions">
+          {% if kind != 'series-finetune' %}
+          <label class="checkbox"><input id="prediction-band" type="checkbox" checked> P10–P90 prediction band</label>
+          {% if kind == 'series-backtest' %}
+          <a id="series-download">Download predictions CSV</a>
+          {% endif %}
+          {% endif %}
+          <a id="series-saved">Open saved result</a>
+          {% if kind == 'series-backtest' %}
+          <a id="series-report">Download report JSON</a>
+          <label>Forecast lead<select id="series-lead" aria-label="Forecast lead"></select></label>
+          {% elif kind == 'series-finetune' %}
+          <button id="series-tuned-manage" type="button" hidden>Manage model</button>
+          <a id="series-tuned-forecast" hidden>Use model in Forecast</a>
+          <a id="series-linked-backtest" hidden>Open held-out backtest</a>
+          {% endif %}
+        </div>
+        <dl class="statistics" id="series-metrics"></dl>
+        {% if kind == "series" %}<div id="replay-summary" hidden></div>{% endif %}
+        {% if kind == "series-backtest" %}<div id="series-summary" class="result-table" hidden></div>{% endif %}
+        {{ chart_box('series-chart', 'series', 'Time series chart', 280, 800, 390) }}
+        <details><summary>{{ {"series": "Forecast values", "series-backtest": "Metrics by lead", "series-finetune": "Loss by epoch"}[kind] }}</summary><div id="series-values" class="result-table"></div></details>
+      </section>
+      <label class="saved-runs">Recent runs<select id="series-recent"><option value="">Choose a run</option></select></label>
+    </main>
+  </div>
+</body>
+</html>

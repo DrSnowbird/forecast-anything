@@ -1,0 +1,979 @@
+{
+  "tasks": {
+    "m4_yearly__A__short": {
+      "dataset": "m4_yearly",
+      "term": "short",
+      "name": "m4_yearly/A/short",
+      "frequency": "A"
+    },
+    "electricity__W__short": {
+      "dataset": "electricity/W",
+      "term": "short",
+      "name": "electricity/W/short",
+      "frequency": "W"
+    },
+    "ett1__W__short": {
+      "dataset": "ett1/W",
+      "term": "short",
+      "name": "ett1/W/short",
+      "frequency": "W"
+    },
+    "ett2__W__short": {
+      "dataset": "ett2/W",
+      "term": "short",
+      "name": "ett2/W/short",
+      "frequency": "W"
+    },
+    "hierarchical_sales__W__short": {
+      "dataset": "hierarchical_sales/W",
+      "term": "short",
+      "name": "hierarchical_sales/W/short",
+      "frequency": "W"
+    },
+    "m4_quarterly__Q__short": {
+      "dataset": "m4_quarterly",
+      "term": "short",
+      "name": "m4_quarterly/Q/short",
+      "frequency": "Q"
+    },
+    "solar__W__short": {
+      "dataset": "solar/W",
+      "term": "short",
+      "name": "solar/W/short",
+      "frequency": "W"
+    },
+    "us_births__W__short": {
+      "dataset": "us_births/W",
+      "term": "short",
+      "name": "us_births/W/short",
+      "frequency": "W"
+    },
+    "hospital__M__short": {
+      "dataset": "hospital",
+      "term": "short",
+      "name": "hospital/M/short",
+      "frequency": "M"
+    },
+    "us_births__M__short": {
+      "dataset": "us_births/M",
+      "term": "short",
+      "name": "us_births/M/short",
+      "frequency": "M"
+    },
+    "m4_weekly__W__short": {
+      "dataset": "m4_weekly",
+      "term": "short",
+      "name": "m4_weekly/W/short",
+      "frequency": "W"
+    },
+    "m4_daily__D__short": {
+      "dataset": "m4_daily",
+      "term": "short",
+      "name": "m4_daily/D/short",
+      "frequency": "D"
+    },
+    "m4_monthly__M__short": {
+      "dataset": "m4_monthly",
+      "term": "short",
+      "name": "m4_monthly/M/short",
+      "frequency": "M"
+    },
+    "covid_deaths__D__short": {
+      "dataset": "covid_deaths",
+      "term": "short",
+      "name": "covid_deaths/D/short",
+      "frequency": "D"
+    },
+    "electricity__D__short": {
+      "dataset": "electricity/D",
+      "term": "short",
+      "name": "electricity/D/short",
+      "frequency": "D"
+    },
+    "ett1__D__short": {
+      "dataset": "ett1/D",
+      "term": "short",
+      "name": "ett1/D/short",
+      "frequency": "D"
+    },
+    "ett2__D__short": {
+      "dataset": "ett2/D",
+      "term": "short",
+      "name": "ett2/D/short",
+      "frequency": "D"
+    },
+    "hierarchical_sales__D__short": {
+      "dataset": "hierarchical_sales/D",
+      "term": "short",
+      "name": "hierarchical_sales/D/short",
+      "frequency": "D"
+    },
+    "jena_weather__D__short": {
+      "dataset": "jena_weather/D",
+      "term": "short",
+      "name": "jena_weather/D/short",
+      "frequency": "D"
+    },
+    "restaurant__D__short": {
+      "dataset": "restaurant",
+      "term": "short",
+      "name": "restaurant/D/short",
+      "frequency": "D"
+    },
+    "solar__D__short": {
+      "dataset": "solar/D",
+      "term": "short",
+      "name": "solar/D/short",
+      "frequency": "D"
+    },
+    "us_births__D__short": {
+      "dataset": "us_births/D",
+      "term": "short",
+      "name": "us_births/D/short",
+      "frequency": "D"
+    },
+    "loop_seattle__5T__short": {
+      "dataset": "LOOP_SEATTLE/5T",
+      "term": "short",
+      "name": "loop_seattle/5T/short",
+      "frequency": "5T"
+    },
+    "loop_seattle__5T__medium": {
+      "dataset": "LOOP_SEATTLE/5T",
+      "term": "medium",
+      "name": "loop_seattle/5T/medium",
+      "frequency": "5T"
+    },
+    "loop_seattle__5T__long": {
+      "dataset": "LOOP_SEATTLE/5T",
+      "term": "long",
+      "name": "loop_seattle/5T/long",
+      "frequency": "5T"
+    },
+    "loop_seattle__D__short": {
+      "dataset": "LOOP_SEATTLE/D",
+      "term": "short",
+      "name": "loop_seattle/D/short",
+      "frequency": "D"
+    },
+    "loop_seattle__H__short": {
+      "dataset": "LOOP_SEATTLE/H",
+      "term": "short",
+      "name": "loop_seattle/H/short",
+      "frequency": "H"
+    },
+    "loop_seattle__H__medium": {
+      "dataset": "LOOP_SEATTLE/H",
+      "term": "medium",
+      "name": "loop_seattle/H/medium",
+      "frequency": "H"
+    },
+    "loop_seattle__H__long": {
+      "dataset": "LOOP_SEATTLE/H",
+      "term": "long",
+      "name": "loop_seattle/H/long",
+      "frequency": "H"
+    },
+    "m_dense__D__short": {
+      "dataset": "M_DENSE/D",
+      "term": "short",
+      "name": "m_dense/D/short",
+      "frequency": "D"
+    },
+    "m_dense__H__short": {
+      "dataset": "M_DENSE/H",
+      "term": "short",
+      "name": "m_dense/H/short",
+      "frequency": "H"
+    },
+    "m_dense__H__medium": {
+      "dataset": "M_DENSE/H",
+      "term": "medium",
+      "name": "m_dense/H/medium",
+      "frequency": "H"
+    },
+    "m_dense__H__long": {
+      "dataset": "M_DENSE/H",
+      "term": "long",
+      "name": "m_dense/H/long",
+      "frequency": "H"
+    },
+    "sz_taxi__15T__short": {
+      "dataset": "SZ_TAXI/15T",
+      "term": "short",
+      "name": "sz_taxi/15T/short",
+      "frequency": "15T"
+    },
+    "sz_taxi__15T__medium": {
+      "dataset": "SZ_TAXI/15T",
+      "term": "medium",
+      "name": "sz_taxi/15T/medium",
+      "frequency": "15T"
+    },
+    "sz_taxi__15T__long": {
+      "dataset": "SZ_TAXI/15T",
+      "term": "long",
+      "name": "sz_taxi/15T/long",
+      "frequency": "15T"
+    },
+    "sz_taxi__H__short": {
+      "dataset": "SZ_TAXI/H",
+      "term": "short",
+      "name": "sz_taxi/H/short",
+      "frequency": "H"
+    },
+    "bitbrains_fast_storage__5T__short": {
+      "dataset": "bitbrains_fast_storage/5T",
+      "term": "short",
+      "name": "bitbrains_fast_storage/5T/short",
+      "frequency": "5T"
+    },
+    "bitbrains_fast_storage__5T__medium": {
+      "dataset": "bitbrains_fast_storage/5T",
+      "term": "medium",
+      "name": "bitbrains_fast_storage/5T/medium",
+      "frequency": "5T"
+    },
+    "bitbrains_fast_storage__5T__long": {
+      "dataset": "bitbrains_fast_storage/5T",
+      "term": "long",
+      "name": "bitbrains_fast_storage/5T/long",
+      "frequency": "5T"
+    },
+    "bitbrains_fast_storage__H__short": {
+      "dataset": "bitbrains_fast_storage/H",
+      "term": "short",
+      "name": "bitbrains_fast_storage/H/short",
+      "frequency": "H"
+    },
+    "bitbrains_rnd__5T__short": {
+      "dataset": "bitbrains_rnd/5T",
+      "term": "short",
+      "name": "bitbrains_rnd/5T/short",
+      "frequency": "5T"
+    },
+    "bitbrains_rnd__5T__medium": {
+      "dataset": "bitbrains_rnd/5T",
+      "term": "medium",
+      "name": "bitbrains_rnd/5T/medium",
+      "frequency": "5T"
+    },
+    "bitbrains_rnd__5T__long": {
+      "dataset": "bitbrains_rnd/5T",
+      "term": "long",
+      "name": "bitbrains_rnd/5T/long",
+      "frequency": "5T"
+    },
+    "bitbrains_rnd__H__short": {
+      "dataset": "bitbrains_rnd/H",
+      "term": "short",
+      "name": "bitbrains_rnd/H/short",
+      "frequency": "H"
+    },
+    "bizitobs_l2c__5T__short": {
+      "dataset": "bizitobs_l2c/5T",
+      "term": "short",
+      "name": "bizitobs_l2c/5T/short",
+      "frequency": "5T"
+    },
+    "bizitobs_l2c__5T__medium": {
+      "dataset": "bizitobs_l2c/5T",
+      "term": "medium",
+      "name": "bizitobs_l2c/5T/medium",
+      "frequency": "5T"
+    },
+    "bizitobs_l2c__5T__long": {
+      "dataset": "bizitobs_l2c/5T",
+      "term": "long",
+      "name": "bizitobs_l2c/5T/long",
+      "frequency": "5T"
+    },
+    "bizitobs_l2c__H__short": {
+      "dataset": "bizitobs_l2c/H",
+      "term": "short",
+      "name": "bizitobs_l2c/H/short",
+      "frequency": "H"
+    },
+    "bizitobs_l2c__H__medium": {
+      "dataset": "bizitobs_l2c/H",
+      "term": "medium",
+      "name": "bizitobs_l2c/H/medium",
+      "frequency": "H"
+    },
+    "bizitobs_l2c__H__long": {
+      "dataset": "bizitobs_l2c/H",
+      "term": "long",
+      "name": "bizitobs_l2c/H/long",
+      "frequency": "H"
+    },
+    "bizitobs_application__10S__short": {
+      "dataset": "bizitobs_application",
+      "term": "short",
+      "name": "bizitobs_application/10S/short",
+      "frequency": "10S"
+    },
+    "bizitobs_application__10S__medium": {
+      "dataset": "bizitobs_application",
+      "term": "medium",
+      "name": "bizitobs_application/10S/medium",
+      "frequency": "10S"
+    },
+    "bizitobs_application__10S__long": {
+      "dataset": "bizitobs_application",
+      "term": "long",
+      "name": "bizitobs_application/10S/long",
+      "frequency": "10S"
+    },
+    "bizitobs_service__10S__short": {
+      "dataset": "bizitobs_service",
+      "term": "short",
+      "name": "bizitobs_service/10S/short",
+      "frequency": "10S"
+    },
+    "bizitobs_service__10S__medium": {
+      "dataset": "bizitobs_service",
+      "term": "medium",
+      "name": "bizitobs_service/10S/medium",
+      "frequency": "10S"
+    },
+    "bizitobs_service__10S__long": {
+      "dataset": "bizitobs_service",
+      "term": "long",
+      "name": "bizitobs_service/10S/long",
+      "frequency": "10S"
+    },
+    "car_parts__M__short": {
+      "dataset": "car_parts_with_missing",
+      "term": "short",
+      "name": "car_parts/M/short",
+      "frequency": "M"
+    },
+    "electricity__15T__short": {
+      "dataset": "electricity/15T",
+      "term": "short",
+      "name": "electricity/15T/short",
+      "frequency": "15T"
+    },
+    "electricity__15T__medium": {
+      "dataset": "electricity/15T",
+      "term": "medium",
+      "name": "electricity/15T/medium",
+      "frequency": "15T"
+    },
+    "electricity__15T__long": {
+      "dataset": "electricity/15T",
+      "term": "long",
+      "name": "electricity/15T/long",
+      "frequency": "15T"
+    },
+    "electricity__H__short": {
+      "dataset": "electricity/H",
+      "term": "short",
+      "name": "electricity/H/short",
+      "frequency": "H"
+    },
+    "electricity__H__medium": {
+      "dataset": "electricity/H",
+      "term": "medium",
+      "name": "electricity/H/medium",
+      "frequency": "H"
+    },
+    "electricity__H__long": {
+      "dataset": "electricity/H",
+      "term": "long",
+      "name": "electricity/H/long",
+      "frequency": "H"
+    },
+    "ett1__15T__short": {
+      "dataset": "ett1/15T",
+      "term": "short",
+      "name": "ett1/15T/short",
+      "frequency": "15T"
+    },
+    "ett1__15T__medium": {
+      "dataset": "ett1/15T",
+      "term": "medium",
+      "name": "ett1/15T/medium",
+      "frequency": "15T"
+    },
+    "ett1__15T__long": {
+      "dataset": "ett1/15T",
+      "term": "long",
+      "name": "ett1/15T/long",
+      "frequency": "15T"
+    },
+    "ett1__H__short": {
+      "dataset": "ett1/H",
+      "term": "short",
+      "name": "ett1/H/short",
+      "frequency": "H"
+    },
+    "ett1__H__medium": {
+      "dataset": "ett1/H",
+      "term": "medium",
+      "name": "ett1/H/medium",
+      "frequency": "H"
+    },
+    "ett1__H__long": {
+      "dataset": "ett1/H",
+      "term": "long",
+      "name": "ett1/H/long",
+      "frequency": "H"
+    },
+    "ett2__15T__short": {
+      "dataset": "ett2/15T",
+      "term": "short",
+      "name": "ett2/15T/short",
+      "frequency": "15T"
+    },
+    "ett2__15T__medium": {
+      "dataset": "ett2/15T",
+      "term": "medium",
+      "name": "ett2/15T/medium",
+      "frequency": "15T"
+    },
+    "ett2__15T__long": {
+      "dataset": "ett2/15T",
+      "term": "long",
+      "name": "ett2/15T/long",
+      "frequency": "15T"
+    },
+    "ett2__H__short": {
+      "dataset": "ett2/H",
+      "term": "short",
+      "name": "ett2/H/short",
+      "frequency": "H"
+    },
+    "ett2__H__medium": {
+      "dataset": "ett2/H",
+      "term": "medium",
+      "name": "ett2/H/medium",
+      "frequency": "H"
+    },
+    "ett2__H__long": {
+      "dataset": "ett2/H",
+      "term": "long",
+      "name": "ett2/H/long",
+      "frequency": "H"
+    },
+    "jena_weather__10T__short": {
+      "dataset": "jena_weather/10T",
+      "term": "short",
+      "name": "jena_weather/10T/short",
+      "frequency": "10T"
+    },
+    "jena_weather__10T__medium": {
+      "dataset": "jena_weather/10T",
+      "term": "medium",
+      "name": "jena_weather/10T/medium",
+      "frequency": "10T"
+    },
+    "jena_weather__10T__long": {
+      "dataset": "jena_weather/10T",
+      "term": "long",
+      "name": "jena_weather/10T/long",
+      "frequency": "10T"
+    },
+    "jena_weather__H__short": {
+      "dataset": "jena_weather/H",
+      "term": "short",
+      "name": "jena_weather/H/short",
+      "frequency": "H"
+    },
+    "jena_weather__H__medium": {
+      "dataset": "jena_weather/H",
+      "term": "medium",
+      "name": "jena_weather/H/medium",
+      "frequency": "H"
+    },
+    "jena_weather__H__long": {
+      "dataset": "jena_weather/H",
+      "term": "long",
+      "name": "jena_weather/H/long",
+      "frequency": "H"
+    },
+    "kdd_cup_2018__D__short": {
+      "dataset": "kdd_cup_2018_with_missing/D",
+      "term": "short",
+      "name": "kdd_cup_2018/D/short",
+      "frequency": "D"
+    },
+    "kdd_cup_2018__H__short": {
+      "dataset": "kdd_cup_2018_with_missing/H",
+      "term": "short",
+      "name": "kdd_cup_2018/H/short",
+      "frequency": "H"
+    },
+    "kdd_cup_2018__H__medium": {
+      "dataset": "kdd_cup_2018_with_missing/H",
+      "term": "medium",
+      "name": "kdd_cup_2018/H/medium",
+      "frequency": "H"
+    },
+    "kdd_cup_2018__H__long": {
+      "dataset": "kdd_cup_2018_with_missing/H",
+      "term": "long",
+      "name": "kdd_cup_2018/H/long",
+      "frequency": "H"
+    },
+    "m4_hourly__H__short": {
+      "dataset": "m4_hourly",
+      "term": "short",
+      "name": "m4_hourly/H/short",
+      "frequency": "H"
+    },
+    "saugeen__D__short": {
+      "dataset": "saugeenday/D",
+      "term": "short",
+      "name": "saugeen/D/short",
+      "frequency": "D"
+    },
+    "saugeen__M__short": {
+      "dataset": "saugeenday/M",
+      "term": "short",
+      "name": "saugeen/M/short",
+      "frequency": "M"
+    },
+    "saugeen__W__short": {
+      "dataset": "saugeenday/W",
+      "term": "short",
+      "name": "saugeen/W/short",
+      "frequency": "W"
+    },
+    "solar__10T__short": {
+      "dataset": "solar/10T",
+      "term": "short",
+      "name": "solar/10T/short",
+      "frequency": "10T"
+    },
+    "solar__10T__medium": {
+      "dataset": "solar/10T",
+      "term": "medium",
+      "name": "solar/10T/medium",
+      "frequency": "10T"
+    },
+    "solar__10T__long": {
+      "dataset": "solar/10T",
+      "term": "long",
+      "name": "solar/10T/long",
+      "frequency": "10T"
+    },
+    "solar__H__short": {
+      "dataset": "solar/H",
+      "term": "short",
+      "name": "solar/H/short",
+      "frequency": "H"
+    },
+    "solar__H__medium": {
+      "dataset": "solar/H",
+      "term": "medium",
+      "name": "solar/H/medium",
+      "frequency": "H"
+    },
+    "solar__H__long": {
+      "dataset": "solar/H",
+      "term": "long",
+      "name": "solar/H/long",
+      "frequency": "H"
+    },
+    "temperature_rain__D__short": {
+      "dataset": "temperature_rain_with_missing",
+      "term": "short",
+      "name": "temperature_rain/D/short",
+      "frequency": "D"
+    }
+  },
+  "reference": {
+    "revision": "d0984c1a006683152555eda484c7262266eaf92a",
+    "baseline": {
+      "m4_yearly/A/short": {
+        "mase": 3.965954931783283,
+        "crps": 0.13714565740983498
+      },
+      "electricity/W/short": {
+        "mase": 2.0896995064573947,
+        "crps": 0.0993032024444414
+      },
+      "ett1/W/short": {
+        "mase": 1.7689207877683926,
+        "crps": 0.3118251468740881
+      },
+      "ett2/W/short": {
+        "mase": 0.7785209533197451,
+        "crps": 0.13367758870767996
+      },
+      "hierarchical_sales/W/short": {
+        "mase": 1.0250133777288337,
+        "crps": 0.8322267526416594
+      },
+      "m4_quarterly/Q/short": {
+        "mase": 1.602247174616002,
+        "crps": 0.09805397548466407
+      },
+      "solar/W/short": {
+        "mase": 1.4703506784640206,
+        "crps": 0.20974762813186765
+      },
+      "us_births/W/short": {
+        "mase": 1.5634204337929731,
+        "crps": 0.01929679613291714
+      },
+      "hospital/M/short": {
+        "mase": 0.9205278266364826,
+        "crps": 0.06248817651596496
+      },
+      "us_births/M/short": {
+        "mase": 0.7605310792868888,
+        "crps": 0.016825596814792485
+      },
+      "m4_weekly/W/short": {
+        "mase": 2.777295047362158,
+        "crps": 0.06087039452311706
+      },
+      "m4_daily/D/short": {
+        "mase": 3.278424296610481,
+        "crps": 0.024356147648337902
+      },
+      "m4_monthly/M/short": {
+        "mase": 1.259717038974429,
+        "crps": 0.12192063664829357
+      },
+      "covid_deaths/D/short": {
+        "mase": 46.91239825526407,
+        "crps": 0.12672327831223676
+      },
+      "electricity/D/short": {
+        "mase": 1.987041399842847,
+        "crps": 0.10405987098536745
+      },
+      "ett1/D/short": {
+        "mase": 1.7783697877928102,
+        "crps": 0.40843357791503654
+      },
+      "ett2/D/short": {
+        "mase": 1.3901143157307532,
+        "crps": 0.15331100213050436
+      },
+      "hierarchical_sales/D/short": {
+        "mase": 1.1348033996861053,
+        "crps": 1.7364572065613715
+      },
+      "jena_weather/D/short": {
+        "mase": 1.5734140297468562,
+        "crps": 0.2105908566035542
+      },
+      "restaurant/D/short": {
+        "mase": 1.0060757450046092,
+        "crps": 0.6770164746085788
+      },
+      "solar/D/short": {
+        "mase": 1.155861190610263,
+        "crps": 0.5590651164917229
+      },
+      "us_births/D/short": {
+        "mase": 1.8648391912491094,
+        "crps": 0.11952686561898423
+      },
+      "loop_seattle/5T/short": {
+        "mase": 0.7623397118337274,
+        "crps": 0.08083202568463041
+      },
+      "loop_seattle/5T/medium": {
+        "mase": 1.1532851467900647,
+        "crps": 0.11727937998585615
+      },
+      "loop_seattle/5T/long": {
+        "mase": 1.2506857542807588,
+        "crps": 0.12716656087996273
+      },
+      "loop_seattle/D/short": {
+        "mase": 1.7323957056549062,
+        "crps": 0.1032547596878987
+      },
+      "loop_seattle/H/short": {
+        "mase": 1.2928412613913995,
+        "crps": 0.10423508438727377
+      },
+      "loop_seattle/H/medium": {
+        "mase": 1.4805126192799751,
+        "crps": 0.16208090743299983
+      },
+      "loop_seattle/H/long": {
+        "mase": 1.5460268753677606,
+        "crps": 0.18709450197084374
+      },
+      "m_dense/D/short": {
+        "mase": 1.6693368812171987,
+        "crps": 0.22686565739428607
+      },
+      "m_dense/H/short": {
+        "mase": 1.4875444172240992,
+        "crps": 0.27479786933969136
+      },
+      "m_dense/H/medium": {
+        "mase": 1.569946511898904,
+        "crps": 0.3773835994986822
+      },
+      "m_dense/H/long": {
+        "mase": 1.4779178744488217,
+        "crps": 0.4189507904607682
+      },
+      "sz_taxi/15T/short": {
+        "mase": 0.7644167735543712,
+        "crps": 0.3087068505119876
+      },
+      "sz_taxi/15T/medium": {
+        "mase": 0.7134840540400068,
+        "crps": 0.379172158612487
+      },
+      "sz_taxi/15T/long": {
+        "mase": 0.6909431344941248,
+        "crps": 0.4279704063043717
+      },
+      "sz_taxi/H/short": {
+        "mase": 0.7381672994945998,
+        "crps": 0.21382494112013678
+      },
+      "bitbrains_fast_storage/5T/short": {
+        "mase": 1.1360241737534567,
+        "crps": 1.210386425305063
+      },
+      "bitbrains_fast_storage/5T/medium": {
+        "mase": 1.2202713595882653,
+        "crps": 1.1979128978088514
+      },
+      "bitbrains_fast_storage/5T/long": {
+        "mase": 1.1366422318753115,
+        "crps": 1.1773077032683998
+      },
+      "bitbrains_fast_storage/H/short": {
+        "mase": 1.2985124569638047,
+        "crps": 1.0222395520114795
+      },
+      "bitbrains_rnd/5T/short": {
+        "mase": 1.9708126376716957,
+        "crps": 1.1015904440824371
+      },
+      "bitbrains_rnd/5T/medium": {
+        "mase": 4.542392314855541,
+        "crps": 1.169291300089368
+      },
+      "bitbrains_rnd/5T/long": {
+        "mase": 3.501257904408163,
+        "crps": 1.175220506770106
+      },
+      "bitbrains_rnd/H/short": {
+        "mase": 6.0373618687533925,
+        "crps": 1.2432170953390527
+      },
+      "bizitobs_l2c/5T/short": {
+        "mase": 0.9860210805885202,
+        "crps": 0.26206838623738704
+      },
+      "bizitobs_l2c/5T/medium": {
+        "mase": 1.2435997989335994,
+        "crps": 0.5203917750796179
+      },
+      "bizitobs_l2c/5T/long": {
+        "mase": 1.4542830442631411,
+        "crps": 0.6484921267253538
+      },
+      "bizitobs_l2c/H/short": {
+        "mase": 1.2140641267600039,
+        "crps": 0.5211675771895117
+      },
+      "bizitobs_l2c/H/medium": {
+        "mase": 1.5102861226255864,
+        "crps": 0.9042051354742671
+      },
+      "bizitobs_l2c/H/long": {
+        "mase": 1.4260541525613812,
+        "crps": 0.9410651242377539
+      },
+      "bizitobs_application/10S/short": {
+        "mase": 2.2423302386755415,
+        "crps": 0.03483868247005456
+      },
+      "bizitobs_application/10S/medium": {
+        "mase": 2.6914183385868085,
+        "crps": 0.04268912394422428
+      },
+      "bizitobs_application/10S/long": {
+        "mase": 3.2063450561622804,
+        "crps": 0.04573090228155046
+      },
+      "bizitobs_service/10S/short": {
+        "mase": 1.225305042620374,
+        "crps": 0.03998233993351736
+      },
+      "bizitobs_service/10S/medium": {
+        "mase": 1.3205790727650968,
+        "crps": 0.04755831292581585
+      },
+      "bizitobs_service/10S/long": {
+        "mase": 1.367193469742303,
+        "crps": 0.05345299584740217
+      },
+      "car_parts/M/short": {
+        "mase": 1.2014638390969912,
+        "crps": 1.7217438941460104
+      },
+      "electricity/15T/short": {
+        "mase": 1.7170601412372184,
+        "crps": 0.16489261500071847
+      },
+      "electricity/15T/medium": {
+        "mase": 1.1507882041044137,
+        "crps": 0.11275485280084273
+      },
+      "electricity/15T/long": {
+        "mase": 1.1635317075319347,
+        "crps": 0.11255332426055248
+      },
+      "electricity/H/short": {
+        "mase": 1.3577726051465433,
+        "crps": 0.10566499518474065
+      },
+      "electricity/H/medium": {
+        "mase": 1.3924537851702354,
+        "crps": 0.12738701179892217
+      },
+      "electricity/H/long": {
+        "mase": 1.5240786163496851,
+        "crps": 0.15341839756227935
+      },
+      "ett1/15T/short": {
+        "mase": 0.9341549587802876,
+        "crps": 0.24136394938567346
+      },
+      "ett1/15T/medium": {
+        "mase": 1.188305978388322,
+        "crps": 0.32155116949786394
+      },
+      "ett1/15T/long": {
+        "mase": 1.190885705867336,
+        "crps": 0.3401793468576481
+      },
+      "ett1/H/short": {
+        "mase": 0.9773176243434534,
+        "crps": 0.24036844107833774
+      },
+      "ett1/H/medium": {
+        "mase": 1.5678007461285395,
+        "crps": 0.4349118298516912
+      },
+      "ett1/H/long": {
+        "mase": 1.4787012870437326,
+        "crps": 0.47106248989542887
+      },
+      "ett2/15T/short": {
+        "mase": 1.067314800011479,
+        "crps": 0.09638438775638664
+      },
+      "ett2/15T/medium": {
+        "mase": 1.0512391501712754,
+        "crps": 0.12412877798161984
+      },
+      "ett2/15T/long": {
+        "mase": 1.0126577751121104,
+        "crps": 0.13282444765695306
+      },
+      "ett2/H/short": {
+        "mase": 0.9231678277377344,
+        "crps": 0.08895289185095483
+      },
+      "ett2/H/medium": {
+        "mase": 1.2384249730532626,
+        "crps": 0.1862050814081793
+      },
+      "ett2/H/long": {
+        "mase": 1.1284016697207502,
+        "crps": 0.20790633225768584
+      },
+      "jena_weather/10T/short": {
+        "mase": 0.7428874675800381,
+        "crps": 0.15520092375681044
+      },
+      "jena_weather/10T/medium": {
+        "mase": 0.7160100391723763,
+        "crps": 0.21183609008512827
+      },
+      "jena_weather/10T/long": {
+        "mase": 0.7614923703210493,
+        "crps": 0.2371949131202996
+      },
+      "jena_weather/H/short": {
+        "mase": 0.7229102185557323,
+        "crps": 0.15420788787522166
+      },
+      "jena_weather/H/medium": {
+        "mase": 0.8886133410507664,
+        "crps": 0.3428055217231077
+      },
+      "jena_weather/H/long": {
+        "mase": 1.2677178473920059,
+        "crps": 0.41914340130808575
+      },
+      "kdd_cup_2018/D/short": {
+        "mase": 1.4970343738270926,
+        "crps": 0.674506129145155
+      },
+      "kdd_cup_2018/H/short": {
+        "mase": 1.340425278558367,
+        "crps": 0.547536580422314
+      },
+      "kdd_cup_2018/H/medium": {
+        "mase": 1.4289997072062277,
+        "crps": 0.7587892026846513
+      },
+      "kdd_cup_2018/H/long": {
+        "mase": 1.3355336658089667,
+        "crps": 0.9362833347539716
+      },
+      "m4_hourly/H/short": {
+        "mase": 1.1932101877276544,
+        "crps": 0.03757255147212195
+      },
+      "saugeen/D/short": {
+        "mase": 3.413049305768806,
+        "crps": 0.5850141736335629
+      },
+      "saugeen/M/short": {
+        "mase": 0.9763741730697157,
+        "crps": 0.4450846286544009
+      },
+      "saugeen/W/short": {
+        "mase": 1.990658004828632,
+        "crps": 0.7340352210434381
+      },
+      "solar/10T/short": {
+        "mase": 1.1057028063509833,
+        "crps": 0.8595386998005952
+      },
+      "solar/10T/medium": {
+        "mase": 0.9270005404761702,
+        "crps": 0.6550635536405177
+      },
+      "solar/10T/long": {
+        "mase": 0.8709317964102903,
+        "crps": 0.6738494837655387
+      },
+      "solar/H/short": {
+        "mase": 0.9519362458316395,
+        "crps": 0.5916559631947232
+      },
+      "solar/H/medium": {
+        "mase": 0.9349685908749716,
+        "crps": 0.9459874672135314
+      },
+      "solar/H/long": {
+        "mase": 1.0711966477927781,
+        "crps": 1.0779764182077312
+      },
+      "temperature_rain/D/short": {
+        "mase": 2.0115357653222166,
+        "crps": 1.2679455200160903
+      }
+    }
+  }
+}

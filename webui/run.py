@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Kronos Web UI startup script
+Forecast Anything WebUI startup script
 """
 
 import os
@@ -37,7 +37,7 @@ def install_dependencies():
 
 def main():
     """Main function"""
-    print("🚀 Starting Kronos Web UI...")
+    print("🚀 Starting Forecast Anything WebUI...")
     print("=" * 50)
     
     # Check dependencies
@@ -79,7 +79,7 @@ def main():
         webbrowser.open('http://localhost:7070')
         
         # Start Flask application
-        app.run(debug=True, host='0.0.0.0', port=7070)
+        app.run(host='127.0.0.1', port=7070)
         
     except Exception as e:
         print(f"❌ Startup failed: {e}")

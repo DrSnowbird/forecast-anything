@@ -1,0 +1,210 @@
+{% from "chart_box.html" import chart_box %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forecast Anything</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='research.css') }}">
+  <script defer src="{{ url_for('research.plotly_bundle') }}"></script>
+  <script defer src="{{ url_for('static', filename='chart_controls.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='stock_signals.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='research_nav.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='replay_summary.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='research.js') }}"></script>
+</head>
+<body data-run-id="{{ run_id or '' }}" data-comparison-id="{{ comparison_id or '' }}">
+  {% include "research_header.html" %}
+  <div class="research-shell">
+  {% include "research_nav.html" %}
+  <main id="research-workspace" class="workspace">
+    <section class="market-header" aria-labelledby="heading">
+      <div><h1 id="heading">Market research</h1><p id="coverage" aria-live="polite"></p></div>
+      <div class="watchlist">
+        <button id="watch-symbol" type="button" class="secondary" aria-pressed="false">Watch symbol</button>
+        <label class="sr-only" for="watchlist">Watchlist</label>
+        <select id="watchlist"><option value="">Watchlist</option></select>
+      </div>
+    </section>
+    <form id="history-form" class="query surface">
+      <div class="symbol-field">
+        <label>Symbol<input id="symbol" name="symbol" value="AAPL" list="symbol-options" maxlength="15" required></label>
+        <datalist id="symbol-options"></datalist>
+        <label class="sr-only" for="recent-symbols">Recent symbols</label>
+        <select id="recent-symbols" hidden><option value="">Recent symbols</option></select>
+      </div>
+      <label>Start date<input name="start" type="date" required></label>
+      <label>End date<input name="end" type="date" required></label>
+      <label>Bar interval<select name="interval">
+        <option value="1m">1 minute</option><option value="5m">5 minutes</option>
+        <option value="15m">15 minutes</option><option value="1h">1 hour</option>
+        <option value="1d" selected>1 day</option>
+      </select></label>
+      <label>Total intervals<input name="total_intervals" type="number" min="1" max="8000" value="1200" placeholder="Optional"></label>
+      <label>Data source<select name="source">
+        <option value="alpaca">Alpaca · delayed SIP</option><option value="demo">Demo · synthetic</option>
+        <option value="csv">Uploaded CSV</option>
+      </select></label>
+      <label>Price basis<select name="adjustment">
+        <option value="split">Split adjusted</option><option value="raw">Raw</option>
+      </select></label>
+      <label id="csv-label" hidden>CSV file<input id="csv-file" type="file" accept=".csv,text/csv"></label>
+      <button type="submit" class="primary">Load history</button>
+    </form>
+    <p id="history-status" class="status" role="status"></p>
+    <section class="surface forecast-panel" aria-label="Forecast">
+      <form id="forecast-form">
+        <details id="forecast-settings">
+          <summary>Forecast settings</summary>
+          <div class="forecast-settings-fields">
+            <div>
+              <label>Mode<select name="mode">
+                <option value="latest" selected>Latest complete bar</option><option value="replay">Historical replay</option>
+              </select></label>
+              <p id="latest-cutoff" class="model-context" hidden>Cutoff <time id="latest-cutoff-time"></time></p>
+            </div>
+            <label id="cutoff-label" hidden>Cutoff date<input name="cutoff" type="date" disabled></label>
+            <label>Input bars<input name="lookback" type="number" min="32" max="2048" value="400" required></label>
+            <label>Forecast bars<input name="horizon" type="number" min="1" max="120" value="5" required></label>
+            <label>Monte Carlo samples<input name="sample_count" type="number" min="1" max="20" value="1" required></label>
+            <label class="checkbox"><input name="allow_short_lookback" type="checkbox"> Use available bars when history is short (minimum 32)</label>
+            <label>Buy threshold (bps)<input name="buy_threshold_bps" type="number" value="100" min="0" max="10000" step="any" required></label>
+            <label>Sell threshold (bps)<input name="sell_threshold_bps" type="number" value="100" min="0" max="10000" step="any" required></label>
+            <p class="model-context">Signals compare the final predicted close with the cutoff close. 100 bps = 1%.</p>
+          </div>
+        </details>
+        <div class="forecast-model">
+          <label class="sr-only" for="forecast-model">Forecast model</label>
+          <select id="forecast-model" name="model_key" aria-describedby="model-context">
+            <option value="kronos-mini">Kronos-mini</option>
+          </select>
+          <p id="model-context" class="model-context"></p>
+          <details id="model-comparison">
+            <summary>Compare models</summary>
+            <div id="additional-models" class="model-options" role="group" aria-label="Additional forecast models"></div>
+          </details>
+        </div>
+        <button class="primary" type="submit">Run forecast</button>
+        <div class="forecast-availability">
+          <p id="forecast-availability-status" role="status"></p>
+          <label class="checkbox"><input type="checkbox" id="forecast-auto-adjust-cutoff" checked> Auto-adjust cutoff when fewer than 32 bars are available</label>
+          <button id="forecast-move-cutoff" type="button" hidden></button>
+          <p id="forecast-cutoff-adjustment" role="status" hidden></p>
+        </div>
+      </form>
+      <p id="forecast-status" class="status" role="status"></p>
+      <div id="forecast-progress" role="progressbar" aria-label="Forecast progress"
+           aria-describedby="forecast-status" hidden></div>
+      <dl id="forecast-facts" class="scores" aria-label="Forecast details" hidden></dl>
+      <div id="forecast-signals" class="experiment-actions" hidden>
+        <label id="forecast-signal-picker" hidden>Signal model<select id="forecast-signal-model"></select></label>
+        <p id="forecast-signal-status" class="model-context" role="status"></p>
+      </div>
+      <div class="comparison-container">
+        <div id="comparison-results" class="result-table" hidden></div>
+        <div id="comparison-bar-chart" class="bar-chart-panel" hidden>
+          <div class="panel-heading">
+            <h3>Final Predicted Close by Model</h3>
+            <p class="model-context">Bar height = final predicted close · dashed line = mean</p>
+          </div>
+          <div id="comparison-bar-chart-graph"></div>
+        </div>
+      </div>
+      <div id="replay-summary" hidden></div>
+      <button id="retry-comparison" type="button" hidden>Retry failed models</button>
+      <p id="forecast-scoring" class="model-context" hidden></p>
+      <div class="experiment-actions">
+        <button id="show-forecast-chart" type="button" aria-controls="main-chart" disabled>View forecast on chart</button>
+        <a id="download-forecast" hidden>Download forecast CSV</a>
+        <a id="download-forecast-history" hidden>Download history and forecast CSV</a>
+        <a id="download-forecast-wide" hidden>Download side-by-side CSV</a>
+        <a id="download-forecast-summary" hidden>Download replay summary CSV</a>
+      </div>
+      <details id="forecast-values" hidden>
+        <summary>Forecast values</summary>
+        <table>
+          <thead><tr><th scope="col">Bar close (ET)</th><th scope="col">Predicted close</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </details>
+      <a id="run-link" hidden>Open saved run</a>
+      <label class="saved-runs">Recent forecasts<select id="recent-runs">
+        <option value="">Choose a run</option>
+      </select></label>
+    </section>
+    <section class="surface chart-panel" aria-labelledby="chart-title">
+      <div class="panel-heading">
+        <div><h2 id="chart-title">Price history</h2><p id="chart-subtitle"></p></div>
+        <div class="panel-actions">
+          <button id="download-history" class="secondary" type="button" disabled>Download CSV</button>
+          <button id="expand-charts" class="secondary" type="button" aria-pressed="false">Expand charts</button>
+        </div>
+      </div>
+      <dl id="statistics" class="statistics" aria-label="Range statistics"></dl>
+      <div class="chart-options">
+        <label>Time axis<select id="time-axis">
+          <option value="trading" selected>Trading bars · hide gaps</option>
+          <option value="elapsed">Elapsed time</option>
+        </select></label>
+        <label>Price view<select id="price-view">
+          <option value="candles">Candlesticks</option>
+          <option value="heikin-ashi">Heikin Ashi</option>
+          <option value="close">Close line</option>
+          <option value="average">Close + 20-bar moving average</option>
+        </select></label>
+        <label class="smooth-lines"><input id="smooth-lines" type="checkbox" checked> Smooth lines</label>
+      </div>
+      <div class="indicator-options" role="group" aria-label="Chart indicators">
+        <label><input type="checkbox" id="volume" checked> Volume</label>
+        <label><input type="checkbox" id="macd"> MACD</label>
+        <label><input type="checkbox" id="bands"> Bollinger Bands</label>
+        <label><input type="checkbox" id="events"> Earnings &amp; actions</label>
+        <label><input type="checkbox" id="compare"> Compare</label>
+        <label><input type="checkbox" id="link-time-zoom" checked> Link time zoom</label>
+        <label><input type="checkbox" id="link-value-zoom"> Link value zoom</label>
+        <label><input type="checkbox" id="auto-fit-values" checked> Auto-fit values</label>
+      </div>
+      <details class="indicator-settings">
+        <summary>Indicator settings</summary>
+        <form id="indicator-form">
+          <fieldset>
+            <legend>Bollinger Bands</legend>
+            <label>Period (bars)<input name="bollinger_period" type="number" min="2" max="200" value="20" required></label>
+            <label>Standard deviations<input name="bollinger_deviations" type="number" min="0.1" max="10" step="0.1" value="2" required></label>
+          </fieldset>
+          <fieldset>
+            <legend>MACD</legend>
+            <label>Fast EMA (bars)<input name="macd_fast" type="number" min="1" max="200" value="12" required></label>
+            <label>Slow EMA (bars)<input name="macd_slow" type="number" min="2" max="200" value="26" required></label>
+            <label>Signal EMA (bars)<input name="macd_signal" type="number" min="1" max="200" value="9" required></label>
+          </fieldset>
+          <div class="indicator-actions">
+            <button type="submit" class="secondary">Apply settings</button>
+            <button type="reset" class="secondary">Restore defaults</button>
+          </div>
+        </form>
+        <p id="indicator-status" class="status" role="status"></p>
+      </details>
+      <form id="compare-form" class="compare-settings" hidden>
+        <div class="compare-field">
+          <label for="compare-symbol">Comparison symbol</label>
+          <select id="compare-symbol"></select>
+        </div>
+        <div id="new-compare-symbol" class="new-compare-symbol" hidden>
+          <div class="compare-field">
+            <label for="compare-ticker">New symbol</label>
+            <input id="compare-ticker" type="text" maxlength="15" list="symbol-options" autocomplete="off">
+          </div>
+          <button type="submit" class="secondary">Apply</button>
+        </div>
+        <p id="compare-status" class="status" role="status"></p>
+      </form>
+      {{ chart_box('main-chart', 'price', 'Price chart', 280, 800, 420) }}
+      {{ chart_box('volume-chart', 'volume', 'Volume', 140, 360, 180, true) }}
+      {{ chart_box('macd-chart', 'macd', 'MACD', 150, 420, 200, true) }}
+      {{ chart_box('benchmark', 'benchmark', 'Comparison chart', 180, 600, 250, true) }}
+    </section>
+  </main>
+  </div>
+</body>
+</html>

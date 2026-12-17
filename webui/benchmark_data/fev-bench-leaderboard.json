@@ -1,0 +1,1615 @@
+{
+  "retrieved_on": "2026-12-13",
+  "source_revision": "34611b2eca06541dd823888093f68e354ef1ced1",
+  "reference_model": "TimesFM-3",
+  "views": {
+    "SQL": [
+      {
+        "model": "Chronos-3 (Large)",
+        "organization": "Amazon",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 92.71428571428572,
+        "skill_score": 53.50305373162083,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Chronos-3 (Base)",
+        "organization": "Amazon",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 90.53061224489795,
+        "skill_score": 53.126567111880085,
+        "num_failures": 0.0
+      },
+      {
+        "model": "ChakraTS",
+        "organization": "YHat Labs",
+        "tags": "Closed API, Zero-shot",
+        "win_rate": 86.16326530612245,
+        "skill_score": 51.448427201733935,
+        "num_failures": 0.0
+      },
+      {
+        "model": "D-wabi",
+        "organization": "RabbitHawk",
+        "tags": "System, Non-commercial",
+        "win_rate": 84.53061224489795,
+        "skill_score": 51.5850976895762,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TimeRSI-1.5",
+        "organization": "GaTech & SamayLabs",
+        "tags": "Closed API, Non-commercial",
+        "win_rate": 82.91836734693877,
+        "skill_score": 51.82176308614147,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Zitra-Titan-3.5",
+        "organization": "Zitra",
+        "tags": "System, Zero-shot",
+        "win_rate": 79.65306122448979,
+        "skill_score": 50.541632934639956,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TSFM-1-224M",
+        "organization": "Predict.ai (by CelMind)",
+        "tags": "Pretrained, Zero-shot, Non-commercial",
+        "win_rate": 79.46938775510205,
+        "skill_score": 51.365065879129034,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TimeH2O-v1",
+        "organization": "H2O.ai",
+        "tags": "Pretrained, Zero-shot, Non-commercial",
+        "win_rate": 79.40816326530613,
+        "skill_score": 50.8334377688299,
+        "num_failures": 0.0
+      },
+      {
+        "model": "ci-proto",
+        "organization": "Continuous Intelligence",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 79.24489795918367,
+        "skill_score": 51.508586028893646,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Timestral-209M",
+        "organization": "Mistral AI",
+        "tags": "Pretrained, Zero-shot, Non-commercial",
+        "win_rate": 75.83673469387756,
+        "skill_score": 50.39015605325473,
+        "num_failures": 0.0
+      },
+      {
+        "model": "PDM-Nano",
+        "organization": "Flashmind UAE",
+        "tags": "Closed API, Zero-shot",
+        "win_rate": 75.3469387755102,
+        "skill_score": 50.32963944996863,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TimeRSI-1.0",
+        "organization": "GaTech & SamayLabs",
+        "tags": "Closed API, Non-commercial",
+        "win_rate": 75.10204081632654,
+        "skill_score": 51.242727706361144,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Zitra-Core-3.5",
+        "organization": "Zitra",
+        "tags": "System, Zero-shot",
+        "win_rate": 72.85714285714285,
+        "skill_score": 49.637869109731824,
+        "num_failures": 0.0
+      },
+      {
+        "model": "ChakraTS-OS-10M",
+        "organization": "YHat Labs",
+        "tags": "Pretrained, Zero-shot, Non-commercial",
+        "win_rate": 72.67346938775509,
+        "skill_score": 49.92135532855333,
+        "num_failures": 0.0
+      },
+      {
+        "model": "t0-gamma",
+        "organization": "The Forecasting Company",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 71.91836734693877,
+        "skill_score": 49.416651826485406,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Simons-297M",
+        "organization": "Abel AI Lab",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 68.71428571428572,
+        "skill_score": 48.41411383177476,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TimesFM-3",
+        "organization": "Google",
+        "tags": "Pretrained, Zero-shot, Non-commercial",
+        "win_rate": 66.28571428571428,
+        "skill_score": 48.99382452662644,
+        "num_failures": 0.0
+      },
+      {
+        "model": "iAmTime-base-forecast",
+        "organization": "Walmart Labs",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 61.06122448979592,
+        "skill_score": 46.77578478463107,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Lingjiang2.0",
+        "organization": "Alibaba",
+        "tags": "Closed API, Zero-shot",
+        "win_rate": 60.57142857142856,
+        "skill_score": 47.02000986360735,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Tafsut-FEV",
+        "organization": "Tafsut-FM",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 60.00000000000001,
+        "skill_score": 47.64459563361717,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Chronos-2",
+        "organization": "AWS",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 57.63265306122448,
+        "skill_score": 47.28056092394618,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Toto-2.0-2.5B",
+        "organization": "Datadog",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 56.57142857142857,
+        "skill_score": 44.42079033843436,
+        "num_failures": 0.0
+      },
+      {
+        "model": "t0-beta",
+        "organization": "The Forecasting Company",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 55.18367346938775,
+        "skill_score": 46.65268130472351,
+        "num_failures": 0.0
+      },
+      {
+        "model": "PathFM-300M",
+        "organization": "Caltech / AWS",
+        "tags": "Pretrained, Zero-shot, Non-commercial",
+        "win_rate": 54.57142857142857,
+        "skill_score": 47.353312244099676,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TiRex-2",
+        "organization": "NX-AI",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 53.6530612244898,
+        "skill_score": 45.49902087737485,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Zip-5M-v0.1",
+        "organization": "University of Birmingham",
+        "tags": "Closed API, Zero-shot, Non-commercial",
+        "win_rate": 48.6734693877551,
+        "skill_score": 44.86468219754348,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Toto-2.0-22m",
+        "organization": "Datadog",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 48.265306122448976,
+        "skill_score": 42.906973730643784,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TiRex",
+        "organization": "NX-AI",
+        "tags": "Pretrained, Zero-shot, Non-commercial",
+        "win_rate": 47.38775510204081,
+        "skill_score": 42.57610771086985,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TimesFM-2.5",
+        "organization": "Google",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 44.51020408163265,
+        "skill_score": 42.20062123896394,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TabPFN-TS-3",
+        "organization": "Prior Labs",
+        "tags": "Pretrained, Zero-shot, Non-commercial",
+        "win_rate": 42.734693877551024,
+        "skill_score": 43.149929774684914,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TS-ICL",
+        "organization": "EDF-Lab",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 41.69387755102041,
+        "skill_score": 43.114760468834376,
+        "num_failures": 0.0
+      },
+      {
+        "model": "FlowState",
+        "organization": "IBM",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 39.48979591836735,
+        "skill_score": 39.910953970691175,
+        "num_failures": 0.0
+      },
+      {
+        "model": "CITRAS-FM",
+        "organization": "Hitachi",
+        "tags": "Pretrained, Zero-shot, Non-commercial",
+        "win_rate": 39.48979591836734,
+        "skill_score": 41.17755897470511,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Toto-1.0",
+        "organization": "Datadog",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 38.959183673469376,
+        "skill_score": 40.75545607156532,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TabPFN-TS",
+        "organization": "Prior Labs",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 38.31632653061225,
+        "skill_score": 41.48655788811914,
+        "num_failures": 1.0
+      },
+      {
+        "model": "Moirai-2.0",
+        "organization": "Salesforce",
+        "tags": "Pretrained, Zero-shot, Non-commercial",
+        "win_rate": 34.16326530612245,
+        "skill_score": 39.313740835585605,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Chronos-Bolt",
+        "organization": "AWS",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 33.36734693877551,
+        "skill_score": 38.892961552387625,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TFT",
+        "organization": "—",
+        "tags": "Task-specific",
+        "win_rate": 25.632653061224488,
+        "skill_score": 32.179160778195325,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Stat. Ensemble",
+        "organization": "—",
+        "tags": "Statistical",
+        "win_rate": 22.510204081632658,
+        "skill_score": 20.65501241734048,
+        "num_failures": 4.0
+      },
+      {
+        "model": "Sundial-Base",
+        "organization": "Tsinghua University",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 22.183673469387756,
+        "skill_score": 33.42287700575166,
+        "num_failures": 0.0
+      },
+      {
+        "model": "PatchTST",
+        "organization": "—",
+        "tags": "Task-specific",
+        "win_rate": 21.775510204081634,
+        "skill_score": 30.088945840133853,
+        "num_failures": 0.0
+      },
+      {
+        "model": "DeepAR",
+        "organization": "—",
+        "tags": "Task-specific",
+        "win_rate": 21.01020408163265,
+        "skill_score": 29.083502888132706,
+        "num_failures": 3.0
+      },
+      {
+        "model": "AutoARIMA",
+        "organization": "—",
+        "tags": "Statistical",
+        "win_rate": 19.061224489795915,
+        "skill_score": 21.304134592954238,
+        "num_failures": 4.0
+      },
+      {
+        "model": "AutoETS",
+        "organization": "—",
+        "tags": "Statistical",
+        "win_rate": 16.70408163265306,
+        "skill_score": -26.81852698010143,
+        "num_failures": 3.0
+      },
+      {
+        "model": "CatBoost",
+        "organization": "—",
+        "tags": "Task-specific",
+        "win_rate": 15.42857142857143,
+        "skill_score": 22.997503309584744,
+        "num_failures": 0.0
+      },
+      {
+        "model": "LightGBM",
+        "organization": "—",
+        "tags": "Task-specific",
+        "win_rate": 14.326530612244898,
+        "skill_score": 20.97912784353272,
+        "num_failures": 0.0
+      },
+      {
+        "model": "AutoTheta",
+        "organization": "—",
+        "tags": "Statistical",
+        "win_rate": 12.714285714285714,
+        "skill_score": 5.457380346204543,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Seasonal Naive",
+        "organization": "—",
+        "tags": "Statistical",
+        "win_rate": 8.346938775510203,
+        "skill_score": 0.0,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Naive",
+        "organization": "—",
+        "tags": "Statistical",
+        "win_rate": 5.438775510204081,
+        "skill_score": -45.39898892506442,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Drift",
+        "organization": "—",
+        "tags": "Statistical",
+        "win_rate": 5.204081632653061,
+        "skill_score": -45.775853822755906,
+        "num_failures": 0.0
+      }
+    ],
+    "MASE": [
+      {
+        "model": "Chronos-3 (Large)",
+        "organization": "Amazon",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 91.20408163265306,
+        "skill_score": 43.030031014205925,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Chronos-3 (Base)",
+        "organization": "Amazon",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 90.0,
+        "skill_score": 42.6405252294016,
+        "num_failures": 0.0
+      },
+      {
+        "model": "ChakraTS",
+        "organization": "YHat Labs",
+        "tags": "Closed API, Zero-shot",
+        "win_rate": 84.79591836734693,
+        "skill_score": 40.67858451027304,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TimeRSI-1.5",
+        "organization": "GaTech & SamayLabs",
+        "tags": "Closed API, Non-commercial",
+        "win_rate": 80.97959183673467,
+        "skill_score": 41.44018544992274,
+        "num_failures": 0.0
+      },
+      {
+        "model": "D-wabi",
+        "organization": "RabbitHawk",
+        "tags": "System, Non-commercial",
+        "win_rate": 80.3877551020408,
+        "skill_score": 39.90659894443903,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TSFM-1-224M",
+        "organization": "Predict.ai (by CelMind)",
+        "tags": "Pretrained, Zero-shot, Non-commercial",
+        "win_rate": 80.3877551020408,
+        "skill_score": 40.88157405398971,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Zitra-Titan-3.5",
+        "organization": "Zitra",
+        "tags": "System, Zero-shot",
+        "win_rate": 78.89795918367345,
+        "skill_score": 39.54168573872877,
+        "num_failures": 0.0
+      },
+      {
+        "model": "ci-proto",
+        "organization": "Continuous Intelligence",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 78.63265306122449,
+        "skill_score": 40.803607843194825,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TimeH2O-v1",
+        "organization": "H2O.ai",
+        "tags": "Pretrained, Zero-shot, Non-commercial",
+        "win_rate": 78.28571428571426,
+        "skill_score": 39.95096065316576,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Timestral-209M",
+        "organization": "Mistral AI",
+        "tags": "Pretrained, Zero-shot, Non-commercial",
+        "win_rate": 75.12244897959184,
+        "skill_score": 39.490011948594386,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TimeRSI-1.0",
+        "organization": "GaTech & SamayLabs",
+        "tags": "Closed API, Non-commercial",
+        "win_rate": 75.06122448979593,
+        "skill_score": 40.5793912266538,
+        "num_failures": 0.0
+      },
+      {
+        "model": "PDM-Nano",
+        "organization": "Flashmind UAE",
+        "tags": "Closed API, Zero-shot",
+        "win_rate": 73.26530612244896,
+        "skill_score": 39.20944946503789,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Zitra-Core-3.5",
+        "organization": "Zitra",
+        "tags": "System, Zero-shot",
+        "win_rate": 71.61224489795919,
+        "skill_score": 38.33092641857277,
+        "num_failures": 0.0
+      },
+      {
+        "model": "ChakraTS-OS-10M",
+        "organization": "YHat Labs",
+        "tags": "Pretrained, Zero-shot, Non-commercial",
+        "win_rate": 71.06122448979593,
+        "skill_score": 38.71902322648892,
+        "num_failures": 0.0
+      },
+      {
+        "model": "t0-gamma",
+        "organization": "The Forecasting Company",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 69.6530612244898,
+        "skill_score": 37.99158183445037,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Simons-297M",
+        "organization": "Abel AI Lab",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 68.53061224489795,
+        "skill_score": 37.849584085750486,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TimesFM-3",
+        "organization": "Google",
+        "tags": "Pretrained, Zero-shot, Non-commercial",
+        "win_rate": 65.53061224489795,
+        "skill_score": 37.81550816829762,
+        "num_failures": 0.0
+      },
+      {
+        "model": "iAmTime-base-forecast",
+        "organization": "Walmart Labs",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 61.081632653061234,
+        "skill_score": 35.3625855865631,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Tafsut-FEV",
+        "organization": "Tafsut-FM",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 60.469387755102034,
+        "skill_score": 36.326156711169475,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Lingjiang2.0",
+        "organization": "Alibaba",
+        "tags": "Closed API, Zero-shot",
+        "win_rate": 58.93877551020408,
+        "skill_score": 35.376507324796336,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Chronos-2",
+        "organization": "AWS",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 56.428571428571416,
+        "skill_score": 35.49604805949068,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Toto-2.0-2.5B",
+        "organization": "Datadog",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 55.85714285714286,
+        "skill_score": 32.5393249088468,
+        "num_failures": 0.0
+      },
+      {
+        "model": "PathFM-300M",
+        "organization": "Caltech / AWS",
+        "tags": "Pretrained, Zero-shot, Non-commercial",
+        "win_rate": 54.14285714285714,
+        "skill_score": 36.00231867166471,
+        "num_failures": 0.0
+      },
+      {
+        "model": "t0-beta",
+        "organization": "The Forecasting Company",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 52.959183673469376,
+        "skill_score": 34.863109533807936,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TiRex-2",
+        "organization": "NX-AI",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 51.9591836734694,
+        "skill_score": 33.74349114336882,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Zip-5M-v0.1",
+        "organization": "University of Birmingham",
+        "tags": "Closed API, Zero-shot, Non-commercial",
+        "win_rate": 47.265306122448976,
+        "skill_score": 32.97381485918578,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Toto-2.0-22m",
+        "organization": "Datadog",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 47.08163265306122,
+        "skill_score": 30.608733044317503,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TiRex",
+        "organization": "NX-AI",
+        "tags": "Pretrained, Zero-shot, Non-commercial",
+        "win_rate": 44.673469387755105,
+        "skill_score": 30.012261653781223,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TimesFM-2.5",
+        "organization": "Google",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 43.6938775510204,
+        "skill_score": 30.19759066683738,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TabPFN-TS-3",
+        "organization": "Prior Labs",
+        "tags": "Pretrained, Zero-shot, Non-commercial",
+        "win_rate": 41.57142857142858,
+        "skill_score": 30.56231268455708,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TS-ICL",
+        "organization": "EDF-Lab",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 41.04081632653061,
+        "skill_score": 31.11280532430739,
+        "num_failures": 0.0
+      },
+      {
+        "model": "FlowState",
+        "organization": "IBM",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 41.0204081632653,
+        "skill_score": 27.82962523446034,
+        "num_failures": 0.0
+      },
+      {
+        "model": "CITRAS-FM",
+        "organization": "Hitachi",
+        "tags": "Pretrained, Zero-shot, Non-commercial",
+        "win_rate": 38.16326530612245,
+        "skill_score": 29.329473045675424,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Toto-1.0",
+        "organization": "Datadog",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 37.46938775510205,
+        "skill_score": 28.232968102451405,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TabPFN-TS",
+        "organization": "Prior Labs",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 37.09183673469388,
+        "skill_score": 29.834438056726743,
+        "num_failures": 1.0
+      },
+      {
+        "model": "Moirai-2.0",
+        "organization": "Salesforce",
+        "tags": "Pretrained, Zero-shot, Non-commercial",
+        "win_rate": 33.265306122448976,
+        "skill_score": 27.22464946284655,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Chronos-Bolt",
+        "organization": "AWS",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 31.816326530612244,
+        "skill_score": 26.515147822937145,
+        "num_failures": 0.0
+      },
+      {
+        "model": "CatBoost",
+        "organization": "—",
+        "tags": "Task-specific",
+        "win_rate": 28.285714285714285,
+        "skill_score": 23.692356407414938,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Sundial-Base",
+        "organization": "Tsinghua University",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 27.59183673469388,
+        "skill_score": 24.74621402790721,
+        "num_failures": 0.0
+      },
+      {
+        "model": "LightGBM",
+        "organization": "—",
+        "tags": "Task-specific",
+        "win_rate": 27.142857142857146,
+        "skill_score": 21.69219430463617,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Stat. Ensemble",
+        "organization": "—",
+        "tags": "Statistical",
+        "win_rate": 25.346938775510207,
+        "skill_score": 16.442674540572565,
+        "num_failures": 4.0
+      },
+      {
+        "model": "TFT",
+        "organization": "—",
+        "tags": "Task-specific",
+        "win_rate": 23.78571428571429,
+        "skill_score": 20.478801720010843,
+        "num_failures": 0.0
+      },
+      {
+        "model": "PatchTST",
+        "organization": "—",
+        "tags": "Task-specific",
+        "win_rate": 20.510204081632654,
+        "skill_score": 18.365235176937922,
+        "num_failures": 0.0
+      },
+      {
+        "model": "DeepAR",
+        "organization": "—",
+        "tags": "Task-specific",
+        "win_rate": 18.887755102040817,
+        "skill_score": 17.520543454298576,
+        "num_failures": 3.0
+      },
+      {
+        "model": "AutoETS",
+        "organization": "—",
+        "tags": "Statistical",
+        "win_rate": 18.459183673469386,
+        "skill_score": 2.258981624201861,
+        "num_failures": 3.0
+      },
+      {
+        "model": "AutoARIMA",
+        "organization": "—",
+        "tags": "Statistical",
+        "win_rate": 17.632653061224495,
+        "skill_score": 11.626047486251256,
+        "num_failures": 4.0
+      },
+      {
+        "model": "AutoTheta",
+        "organization": "—",
+        "tags": "Statistical",
+        "win_rate": 16.04081632653061,
+        "skill_score": 10.988470150572827,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Seasonal Naive",
+        "organization": "—",
+        "tags": "Statistical",
+        "win_rate": 9.571428571428571,
+        "skill_score": 0.0,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Naive",
+        "organization": "—",
+        "tags": "Statistical",
+        "win_rate": 9.020408163265307,
+        "skill_score": -16.673948829260542,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Drift",
+        "organization": "—",
+        "tags": "Statistical",
+        "win_rate": 8.326530612244898,
+        "skill_score": -18.139203863942367,
+        "num_failures": 0.0
+      }
+    ],
+    "WQL": [
+      {
+        "model": "Chronos-3 (Large)",
+        "organization": "Amazon",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 90.9591836734694,
+        "skill_score": 57.55411620857564,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Chronos-3 (Base)",
+        "organization": "Amazon",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 89.40816326530613,
+        "skill_score": 57.26916104853657,
+        "num_failures": 0.0
+      },
+      {
+        "model": "ChakraTS",
+        "organization": "YHat Labs",
+        "tags": "Closed API, Zero-shot",
+        "win_rate": 84.26530612244896,
+        "skill_score": 55.63348322854343,
+        "num_failures": 0.0
+      },
+      {
+        "model": "D-wabi",
+        "organization": "RabbitHawk",
+        "tags": "System, Non-commercial",
+        "win_rate": 83.65306122448979,
+        "skill_score": 55.66841548309285,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TimeRSI-1.5",
+        "organization": "GaTech & SamayLabs",
+        "tags": "Closed API, Non-commercial",
+        "win_rate": 82.26530612244896,
+        "skill_score": 56.0590816502549,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TSFM-1-224M",
+        "organization": "Predict.ai (by CelMind)",
+        "tags": "Pretrained, Zero-shot, Non-commercial",
+        "win_rate": 79.30612244897958,
+        "skill_score": 55.79819181269854,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Zitra-Titan-3.5",
+        "organization": "Zitra",
+        "tags": "System, Zero-shot",
+        "win_rate": 79.08163265306123,
+        "skill_score": 54.794661746349846,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TimeH2O-v1",
+        "organization": "H2O.ai",
+        "tags": "Pretrained, Zero-shot, Non-commercial",
+        "win_rate": 78.24489795918367,
+        "skill_score": 55.15054228825207,
+        "num_failures": 0.0
+      },
+      {
+        "model": "ci-proto",
+        "organization": "Continuous Intelligence",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 76.16326530612243,
+        "skill_score": 55.35571467582441,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TimeRSI-1.0",
+        "organization": "GaTech & SamayLabs",
+        "tags": "Closed API, Non-commercial",
+        "win_rate": 75.36734693877551,
+        "skill_score": 55.75915275698664,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Timestral-209M",
+        "organization": "Mistral AI",
+        "tags": "Pretrained, Zero-shot, Non-commercial",
+        "win_rate": 75.12244897959184,
+        "skill_score": 54.62561538969142,
+        "num_failures": 0.0
+      },
+      {
+        "model": "PDM-Nano",
+        "organization": "Flashmind UAE",
+        "tags": "Closed API, Zero-shot",
+        "win_rate": 74.77551020408163,
+        "skill_score": 54.6934539296626,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Zitra-Core-3.5",
+        "organization": "Zitra",
+        "tags": "System, Zero-shot",
+        "win_rate": 71.6938775510204,
+        "skill_score": 53.72395722648899,
+        "num_failures": 0.0
+      },
+      {
+        "model": "ChakraTS-OS-10M",
+        "organization": "YHat Labs",
+        "tags": "Pretrained, Zero-shot, Non-commercial",
+        "win_rate": 71.30612244897961,
+        "skill_score": 54.21895564396119,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Simons-297M",
+        "organization": "Abel AI Lab",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 70.51020408163265,
+        "skill_score": 53.57222938183563,
+        "num_failures": 0.0
+      },
+      {
+        "model": "t0-gamma",
+        "organization": "The Forecasting Company",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 69.4081632653061,
+        "skill_score": 53.40458764662546,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TimesFM-3",
+        "organization": "Google",
+        "tags": "Pretrained, Zero-shot, Non-commercial",
+        "win_rate": 66.22448979591837,
+        "skill_score": 53.27760961637462,
+        "num_failures": 0.0
+      },
+      {
+        "model": "iAmTime-base-forecast",
+        "organization": "Walmart Labs",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 62.142857142857146,
+        "skill_score": 51.56188219101213,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Lingjiang2.0",
+        "organization": "Alibaba",
+        "tags": "Closed API, Zero-shot",
+        "win_rate": 59.30612244897959,
+        "skill_score": 51.45655916769526,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Toto-2.0-2.5B",
+        "organization": "Datadog",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 58.77551020408164,
+        "skill_score": 49.21668002139532,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Tafsut-FEV",
+        "organization": "Tafsut-FM",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 57.85714285714286,
+        "skill_score": 51.952096503925475,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Chronos-2",
+        "organization": "AWS",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 57.57142857142856,
+        "skill_score": 51.51952214825128,
+        "num_failures": 0.0
+      },
+      {
+        "model": "PathFM-300M",
+        "organization": "Caltech / AWS",
+        "tags": "Pretrained, Zero-shot, Non-commercial",
+        "win_rate": 54.83673469387755,
+        "skill_score": 51.65832853427021,
+        "num_failures": 0.0
+      },
+      {
+        "model": "t0-beta",
+        "organization": "The Forecasting Company",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 54.79591836734693,
+        "skill_score": 50.82695033493021,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TiRex-2",
+        "organization": "NX-AI",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 51.9795918367347,
+        "skill_score": 49.541871830300046,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Toto-2.0-22m",
+        "organization": "Datadog",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 50.775510204081634,
+        "skill_score": 47.667686183186916,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Zip-5M-v0.1",
+        "organization": "University of Birmingham",
+        "tags": "Closed API, Zero-shot, Non-commercial",
+        "win_rate": 47.448979591836725,
+        "skill_score": 48.97829181358527,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TiRex",
+        "organization": "NX-AI",
+        "tags": "Pretrained, Zero-shot, Non-commercial",
+        "win_rate": 46.6530612244898,
+        "skill_score": 46.66550397197716,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TabPFN-TS-3",
+        "organization": "Prior Labs",
+        "tags": "Pretrained, Zero-shot, Non-commercial",
+        "win_rate": 46.08163265306122,
+        "skill_score": 48.82397605780688,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TimesFM-2.5",
+        "organization": "Google",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 45.16326530612244,
+        "skill_score": 46.72558172872857,
+        "num_failures": 0.0
+      },
+      {
+        "model": "FlowState",
+        "organization": "IBM",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 42.061224489795926,
+        "skill_score": 46.00575783181616,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TS-ICL",
+        "organization": "EDF-Lab",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 42.06122448979592,
+        "skill_score": 47.233442882071586,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TabPFN-TS",
+        "organization": "Prior Labs",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 40.62244897959184,
+        "skill_score": 46.646272671075636,
+        "num_failures": 1.0
+      },
+      {
+        "model": "Toto-1.0",
+        "organization": "Datadog",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 40.46938775510204,
+        "skill_score": 45.02065043097518,
+        "num_failures": 0.0
+      },
+      {
+        "model": "CITRAS-FM",
+        "organization": "Hitachi",
+        "tags": "Pretrained, Zero-shot, Non-commercial",
+        "win_rate": 40.408163265306115,
+        "skill_score": 45.99680309301583,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Moirai-2.0",
+        "organization": "Salesforce",
+        "tags": "Pretrained, Zero-shot, Non-commercial",
+        "win_rate": 36.06122448979591,
+        "skill_score": 43.85203108990482,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Chronos-Bolt",
+        "organization": "AWS",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 33.55102040816326,
+        "skill_score": 43.187343942010905,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TFT",
+        "organization": "—",
+        "tags": "Task-specific",
+        "win_rate": 25.693877551020407,
+        "skill_score": 34.96909756614173,
+        "num_failures": 0.0
+      },
+      {
+        "model": "PatchTST",
+        "organization": "—",
+        "tags": "Task-specific",
+        "win_rate": 23.081632653061227,
+        "skill_score": 34.333137688827605,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Sundial-Base",
+        "organization": "Tsinghua University",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 23.000000000000004,
+        "skill_score": 37.43731641740621,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Stat. Ensemble",
+        "organization": "—",
+        "tags": "Statistical",
+        "win_rate": 21.91836734693878,
+        "skill_score": 22.373149282241844,
+        "num_failures": 4.0
+      },
+      {
+        "model": "DeepAR",
+        "organization": "—",
+        "tags": "Task-specific",
+        "win_rate": 20.43877551020408,
+        "skill_score": 32.579975817070576,
+        "num_failures": 3.0
+      },
+      {
+        "model": "AutoARIMA",
+        "organization": "—",
+        "tags": "Statistical",
+        "win_rate": 18.653061224489797,
+        "skill_score": 24.478385201079057,
+        "num_failures": 4.0
+      },
+      {
+        "model": "CatBoost",
+        "organization": "—",
+        "tags": "Task-specific",
+        "win_rate": 16.3265306122449,
+        "skill_score": 26.618319920348675,
+        "num_failures": 0.0
+      },
+      {
+        "model": "LightGBM",
+        "organization": "—",
+        "tags": "Task-specific",
+        "win_rate": 16.26530612244898,
+        "skill_score": 24.359769443081024,
+        "num_failures": 0.0
+      },
+      {
+        "model": "AutoETS",
+        "organization": "—",
+        "tags": "Statistical",
+        "win_rate": 15.98979591836735,
+        "skill_score": -27.02677793164787,
+        "num_failures": 3.0
+      },
+      {
+        "model": "AutoTheta",
+        "organization": "—",
+        "tags": "Statistical",
+        "win_rate": 12.53061224489796,
+        "skill_score": 7.846425954475189,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Seasonal Naive",
+        "organization": "—",
+        "tags": "Statistical",
+        "win_rate": 8.53061224489796,
+        "skill_score": 0.0,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Naive",
+        "organization": "—",
+        "tags": "Statistical",
+        "win_rate": 5.908163265306122,
+        "skill_score": -39.12143349013901,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Drift",
+        "organization": "—",
+        "tags": "Statistical",
+        "win_rate": 5.285714285714285,
+        "skill_score": -40.058509992498315,
+        "num_failures": 0.0
+      }
+    ],
+    "WAPE": [
+      {
+        "model": "Chronos-3 (Large)",
+        "organization": "Amazon",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 91.46938775510203,
+        "skill_score": 46.74483970367701,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Chronos-3 (Base)",
+        "organization": "Amazon",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 89.51020408163265,
+        "skill_score": 46.35230114291248,
+        "num_failures": 0.0
+      },
+      {
+        "model": "ChakraTS",
+        "organization": "YHat Labs",
+        "tags": "Closed API, Zero-shot",
+        "win_rate": 84.02040816326532,
+        "skill_score": 44.27079445360188,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TimeRSI-1.5",
+        "organization": "GaTech & SamayLabs",
+        "tags": "Closed API, Non-commercial",
+        "win_rate": 82.18367346938776,
+        "skill_score": 45.400042558837825,
+        "num_failures": 0.0
+      },
+      {
+        "model": "D-wabi",
+        "organization": "RabbitHawk",
+        "tags": "System, Non-commercial",
+        "win_rate": 81.71428571428572,
+        "skill_score": 43.581450842621436,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TSFM-1-224M",
+        "organization": "Predict.ai (by CelMind)",
+        "tags": "Pretrained, Zero-shot, Non-commercial",
+        "win_rate": 79.9591836734694,
+        "skill_score": 44.58412494842092,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TimeH2O-v1",
+        "organization": "H2O.ai",
+        "tags": "Pretrained, Zero-shot, Non-commercial",
+        "win_rate": 78.44897959183675,
+        "skill_score": 43.73178828320703,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Timestral-209M",
+        "organization": "Mistral AI",
+        "tags": "Pretrained, Zero-shot, Non-commercial",
+        "win_rate": 77.3469387755102,
+        "skill_score": 43.27548496438243,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TimeRSI-1.0",
+        "organization": "GaTech & SamayLabs",
+        "tags": "Closed API, Non-commercial",
+        "win_rate": 76.95918367346938,
+        "skill_score": 44.78846101755006,
+        "num_failures": 0.0
+      },
+      {
+        "model": "ci-proto",
+        "organization": "Continuous Intelligence",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 76.61224489795919,
+        "skill_score": 44.09929224443157,
+        "num_failures": 0.0
+      },
+      {
+        "model": "PDM-Nano",
+        "organization": "Flashmind UAE",
+        "tags": "Closed API, Zero-shot",
+        "win_rate": 75.48979591836734,
+        "skill_score": 43.1090217528886,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Simons-297M",
+        "organization": "Abel AI Lab",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 72.9387755102041,
+        "skill_score": 42.02746450772009,
+        "num_failures": 0.0
+      },
+      {
+        "model": "ChakraTS-OS-10M",
+        "organization": "YHat Labs",
+        "tags": "Pretrained, Zero-shot, Non-commercial",
+        "win_rate": 71.38775510204081,
+        "skill_score": 42.53685935298477,
+        "num_failures": 0.0
+      },
+      {
+        "model": "t0-gamma",
+        "organization": "The Forecasting Company",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 70.6734693877551,
+        "skill_score": 41.47324681480522,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TimesFM-3",
+        "organization": "Google",
+        "tags": "Pretrained, Zero-shot, Non-commercial",
+        "win_rate": 68.46938775510205,
+        "skill_score": 41.65622930452769,
+        "num_failures": 0.0
+      },
+      {
+        "model": "iAmTime-base-forecast",
+        "organization": "Walmart Labs",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 64.06122448979593,
+        "skill_score": 39.516597195399804,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Tafsut-FEV",
+        "organization": "Tafsut-FM",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 62.93877551020408,
+        "skill_score": 40.570211400129196,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Toto-2.0-2.5B",
+        "organization": "Datadog",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 61.204081632653065,
+        "skill_score": 36.65547659949219,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Lingjiang2.0",
+        "organization": "Alibaba",
+        "tags": "Closed API, Zero-shot",
+        "win_rate": 60.91836734693877,
+        "skill_score": 39.22897130731848,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Chronos-2",
+        "organization": "AWS",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 59.24489795918368,
+        "skill_score": 39.40980583707396,
+        "num_failures": 0.0
+      },
+      {
+        "model": "PathFM-300M",
+        "organization": "Caltech / AWS",
+        "tags": "Pretrained, Zero-shot, Non-commercial",
+        "win_rate": 58.183673469387756,
+        "skill_score": 39.942889427524086,
+        "num_failures": 0.0
+      },
+      {
+        "model": "t0-beta",
+        "organization": "The Forecasting Company",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 56.28571428571429,
+        "skill_score": 38.31819495036841,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TiRex-2",
+        "organization": "NX-AI",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 53.714285714285715,
+        "skill_score": 37.013893240142274,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Toto-2.0-22m",
+        "organization": "Datadog",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 52.18367346938775,
+        "skill_score": 34.552959974412325,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Zip-5M-v0.1",
+        "organization": "University of Birmingham",
+        "tags": "Closed API, Zero-shot, Non-commercial",
+        "win_rate": 49.91836734693877,
+        "skill_score": 36.59119734060931,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TiRex",
+        "organization": "NX-AI",
+        "tags": "Pretrained, Zero-shot, Non-commercial",
+        "win_rate": 48.142857142857146,
+        "skill_score": 33.56017085610355,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TimesFM-2.5",
+        "organization": "Google",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 47.673469387755105,
+        "skill_score": 33.71926320465137,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TabPFN-TS-3",
+        "organization": "Prior Labs",
+        "tags": "Pretrained, Zero-shot, Non-commercial",
+        "win_rate": 47.204081632653065,
+        "skill_score": 35.887029117676036,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TS-ICL",
+        "organization": "EDF-Lab",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 44.75510204081632,
+        "skill_score": 34.311830542228016,
+        "num_failures": 0.0
+      },
+      {
+        "model": "FlowState",
+        "organization": "IBM",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 43.95918367346939,
+        "skill_score": 33.12206767654866,
+        "num_failures": 0.0
+      },
+      {
+        "model": "TabPFN-TS",
+        "organization": "Prior Labs",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 43.54081632653061,
+        "skill_score": 34.85338837192188,
+        "num_failures": 1.0
+      },
+      {
+        "model": "Toto-1.0",
+        "organization": "Datadog",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 42.57142857142857,
+        "skill_score": 31.52134757926661,
+        "num_failures": 0.0
+      },
+      {
+        "model": "CITRAS-FM",
+        "organization": "Hitachi",
+        "tags": "Pretrained, Zero-shot, Non-commercial",
+        "win_rate": 41.6734693877551,
+        "skill_score": 33.228576848601165,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Moirai-2.0",
+        "organization": "Salesforce",
+        "tags": "Pretrained, Zero-shot, Non-commercial",
+        "win_rate": 37.67346938775511,
+        "skill_score": 30.623849383137724,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Chronos-Bolt",
+        "organization": "AWS",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 35.85714285714286,
+        "skill_score": 29.7700644245001,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Sundial-Base",
+        "organization": "Tsinghua University",
+        "tags": "Pretrained, Zero-shot",
+        "win_rate": 29.918367346938773,
+        "skill_score": 27.263435635951737,
+        "num_failures": 0.0
+      },
+      {
+        "model": "CatBoost",
+        "organization": "—",
+        "tags": "Task-specific",
+        "win_rate": 29.469387755102044,
+        "skill_score": 25.513623085529268,
+        "num_failures": 0.0
+      },
+      {
+        "model": "LightGBM",
+        "organization": "—",
+        "tags": "Task-specific",
+        "win_rate": 29.40816326530612,
+        "skill_score": 23.22107212878406,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Stat. Ensemble",
+        "organization": "—",
+        "tags": "Statistical",
+        "win_rate": 28.448979591836732,
+        "skill_score": 19.45356301921389,
+        "num_failures": 4.0
+      },
+      {
+        "model": "TFT",
+        "organization": "—",
+        "tags": "Task-specific",
+        "win_rate": 28.132653061224495,
+        "skill_score": 22.701418498964355,
+        "num_failures": 0.0
+      },
+      {
+        "model": "PatchTST",
+        "organization": "—",
+        "tags": "Task-specific",
+        "win_rate": 24.816326530612244,
+        "skill_score": 21.454006198599696,
+        "num_failures": 0.0
+      },
+      {
+        "model": "DeepAR",
+        "organization": "—",
+        "tags": "Task-specific",
+        "win_rate": 22.27551020408163,
+        "skill_score": 20.00208736844963,
+        "num_failures": 3.0
+      },
+      {
+        "model": "AutoETS",
+        "organization": "—",
+        "tags": "Statistical",
+        "win_rate": 21.561224489795915,
+        "skill_score": 4.328689696857202,
+        "num_failures": 3.0
+      },
+      {
+        "model": "AutoARIMA",
+        "organization": "—",
+        "tags": "Statistical",
+        "win_rate": 20.53061224489796,
+        "skill_score": 13.599233826684209,
+        "num_failures": 4.0
+      },
+      {
+        "model": "AutoTheta",
+        "organization": "—",
+        "tags": "Statistical",
+        "win_rate": 18.408163265306126,
+        "skill_score": 13.794755051782015,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Naive",
+        "organization": "—",
+        "tags": "Statistical",
+        "win_rate": 13.224489795918368,
+        "skill_score": -6.11148885263364,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Zitra-Titan-3.5",
+        "organization": "Zitra",
+        "tags": "System, Zero-shot",
+        "win_rate": 11.285714285714285,
+        "skill_score": 0.0,
+        "num_failures": 100.0
+      },
+      {
+        "model": "Seasonal Naive",
+        "organization": "—",
+        "tags": "Statistical",
+        "win_rate": 11.285714285714285,
+        "skill_score": 0.0,
+        "num_failures": 0.0
+      },
+      {
+        "model": "Zitra-Core-3.5",
+        "organization": "Zitra",
+        "tags": "System, Zero-shot",
+        "win_rate": 11.285714285714285,
+        "skill_score": 0.0,
+        "num_failures": 100.0
+      },
+      {
+        "model": "Drift",
+        "organization": "—",
+        "tags": "Statistical",
+        "win_rate": 11.061224489795919,
+        "skill_score": -8.604851831604243,
+        "num_failures": 0.0
+      }
+    ]
+  }
+}

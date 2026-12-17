@@ -1,0 +1,3 @@
+# The pinned TIME source force-includes config files that the wheel already includes.
+# Hatchling 1.26.3 builds it successfully despite the overlapping file selection.
+hatchling==1.26.3

@@ -4,6 +4,7 @@ import numpy as np
 import sys
 import os
 from datetime import datetime, timedelta
+from pathlib import Path
 import warnings
 import requests
 import json
@@ -14,18 +15,25 @@ from typing import Dict, List, Tuple, Optional
 import tkinter as tk
 from tkinter import ttk, messagebox, filedialog
 import threading
-from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 import matplotlib.dates as mdates
 import matplotlib.ticker as ticker
 
 warnings.filterwarnings('ignore')
 
+EXAMPLES_DIR = Path(__file__).resolve().parent
+DEFAULT_DATA_DIR = str(EXAMPLES_DIR / "data")
+DEFAULT_OUTPUT_DIR = str(EXAMPLES_DIR / "yuce")
+
 # 添加项目路径以便导入自定义模块
-sys.path.append("../")
+if not __package__:
+    sys.path.insert(0, str(EXAMPLES_DIR.parent))
 try:
     from model import Kronos, KronosTokenizer, KronosPredictor
 except ImportError:
     print("⚠️ 无法导入Kronos模型，预测功能将不可用")
+
+# 图表保存为图片，使用无窗口后端
+plt.switch_backend("Agg")
 
 # 设置中文字体
 plt.rcParams['font.sans-serif'] = ['SimHei']  # 用来正常显示中文标签
@@ -51,8 +59,8 @@ class StockPredictorGUI:
         self.default_config = {
             "stock_code": "600580",
             "stock_name": "卧龙电驱",
-            "data_dir": r"D:\lianghuajiaoyi\Kronos\examples\data",
-            "output_dir": r"D:\lianghuajiaoyi\Kronos\examples\yuce",
+            "data_dir": DEFAULT_DATA_DIR,
+            "output_dir": DEFAULT_OUTPUT_DIR,
             "pred_days": 60,
             "history_years": 1
         }
@@ -124,7 +132,7 @@ class StockPredictorGUI:
         # 数据目录
         tk.Label(dir_frame, text="数据目录:", bg='#f0f0f0', font=("Arial", 10)).grid(row=0, column=0, sticky=tk.W,
                                                                                      padx=5, pady=5)
-        self.data_dir_var = tk.StringVar(value=r"D:\lianghuajiaoyi\Kronos\examples\data")
+        self.data_dir_var = tk.StringVar(value=DEFAULT_DATA_DIR)
         data_dir_entry = tk.Entry(dir_frame, textvariable=self.data_dir_var, font=("Arial", 10), width=40)
         data_dir_entry.grid(row=0, column=1, padx=5, pady=5)
         tk.Button(dir_frame, text="浏览", command=self.browse_data_dir, font=("Arial", 9)).grid(row=0, column=2, padx=5,
@@ -133,7 +141,7 @@ class StockPredictorGUI:
         # 输出目录
         tk.Label(dir_frame, text="输出目录:", bg='#f0f0f0', font=("Arial", 10)).grid(row=1, column=0, sticky=tk.W,
                                                                                      padx=5, pady=5)
-        self.output_dir_var = tk.StringVar(value=r"D:\lianghuajiaoyi\Kronos\examples\yuce")
+        self.output_dir_var = tk.StringVar(value=DEFAULT_OUTPUT_DIR)
         output_dir_entry = tk.Entry(dir_frame, textvariable=self.output_dir_var, font=("Arial", 10), width=40)
         output_dir_entry.grid(row=1, column=1, padx=5, pady=5)
         tk.Button(dir_frame, text="浏览", command=self.browse_output_dir, font=("Arial", 9)).grid(row=1, column=2,
@@ -225,8 +233,8 @@ class StockPredictorGUI:
         self.stock_name_var.set("卧龙电驱")
         self.pred_days_var.set("60")
         self.history_years_var.set("1")
-        self.data_dir_var.set(r"D:\lianghuajiaoyi\Kronos\examples\data")
-        self.output_dir_var.set(r"D:\lianghuajiaoyi\Kronos\examples\yuce")
+        self.data_dir_var.set(DEFAULT_DATA_DIR)
+        self.output_dir_var.set(DEFAULT_OUTPUT_DIR)
         self.result_text.delete(1.0, tk.END)
         self.progress_var.set("等待开始预测...")
 
@@ -1172,6 +1180,8 @@ def run_comprehensive_prediction_gui(stock_code, stock_name, data_dir, pred_days
         try:
             tokenizer = KronosTokenizer.from_pretrained("NeoQuasar/Kronos-Tokenizer-base")
             model = Kronos.from_pretrained("NeoQuasar/Kronos-base")
+            tokenizer.eval()
+            model.eval()
             update_progress("✅ 模型加载完成 - 使用Kronos-base模型")
         except Exception as e:
             error_msg = f"❌ 模型加载失败: {e}"
@@ -1181,7 +1191,7 @@ def run_comprehensive_prediction_gui(stock_code, stock_name, data_dir, pred_days
 
         # 3. 实例化预测器
         update_progress("步骤3: 初始化预测器...")
-        predictor = KronosPredictor(model, tokenizer, device="cuda:0", max_context=512)
+        predictor = KronosPredictor(model, tokenizer, max_context=512)
         update_progress("✅ 预测器初始化完成")
 
         # 4. 准备数据

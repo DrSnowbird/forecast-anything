@@ -1,5 +1,6 @@
 <div align="center">
-  <h2><b>Kronos: A Foundation Model for the Language of Financial Markets </b></h2>
+  <h1>Forecast Anything</h1>
+  <p><a href="webui/README.md">Stock and general time-series forecasting WebUI</a> built on Kronos and Google TimesFM.</p>
 </div>
 
 

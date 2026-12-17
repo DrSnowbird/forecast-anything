@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forecast Anything Chat</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='research.css') }}">
+  {% if enabled %}<script defer src="{{ url_for('static', filename='research_chat.js') }}"></script>{% endif %}
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="wordmark" aria-hidden="true">F</span> Forecast Anything</a>
+    <nav aria-label="Dashboard navigation"><a href="/">Dashboard</a></nav>
+  </header>
+  <main class="workspace chat-workspace">
+    <section class="surface chat-panel" aria-labelledby="chat-title">
+      <h1 id="chat-title">Research chat</h1>
+      <p>Use synthetic market data to explore history or run a replay. Your messages are sent to OpenAI.</p>
+      {% if enabled %}
+      <div id="conversation" class="conversation" role="log" aria-label="Research conversation"></div>
+      <p id="chat-status" class="status" role="status"></p>
+      <form id="chat-form">
+        <label for="chat-message">Research question</label>
+        <textarea id="chat-message" rows="3" maxlength="4000" required></textarea>
+        <button class="primary" type="submit">Send</button>
+      </form>
+      {% else %}
+      <p class="status">Set <code>OPENAI_API_KEY</code> and <code>KRONOS_CHAT_MODEL</code> on the local server to enable chat.</p>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>

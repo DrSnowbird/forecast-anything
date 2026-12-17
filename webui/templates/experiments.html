@@ -1,0 +1,160 @@
+{% from "chart_box.html" import chart_box %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ 'Fine-tune' if kind == 'finetune' else 'Backtest' }} · Forecast Anything</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='research.css') }}">
+  <script defer src="{{ url_for('research.plotly_bundle') }}"></script>
+  {% if kind == 'backtest' %}
+  <script defer src="{{ url_for('static', filename='chart_controls.js') }}"></script>
+  {% if kind == 'backtest' %}<script defer src="{{ url_for('static', filename='stock_signals.js') }}"></script>{% endif %}
+  {% endif %}
+  <script defer src="{{ url_for('static', filename='research_nav.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='model_registry.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='experiments.js') }}"></script>
+</head>
+<body data-kind="{{ kind }}" data-job-id="{{ job_id or '' }}">
+  {% include "research_header.html" %}
+  <div class="research-shell">
+    {% include "research_nav.html" %}
+    <main class="workspace experiment-workspace">
+      <h1>{{ 'Fine-tune' if kind == 'finetune' else 'Backtest' }}</h1>
+      {% include "model_registry.html" %}
+      <form id="experiment-form" class="surface experiment-form">
+        <fieldset>
+          <legend>Market data</legend>
+          <label>Symbol<input name="symbol" value="AAPL" maxlength="15" required></label>
+          <label>Bar interval<select name="interval">
+            <option value="1m">1 minute</option><option value="5m">5 minutes</option>
+            <option value="15m">15 minutes</option><option value="1h">1 hour</option>
+            <option value="1d" selected>1 day</option>
+          </select></label>
+          <label>Data source<select name="source">
+            <option value="demo">Demo · synthetic</option><option value="alpaca">Alpaca · delayed SIP</option>
+            <option value="csv">Uploaded CSV</option>
+          </select></label>
+          <label>Price basis<select name="adjustment">
+            <option value="split">Split adjusted</option><option value="raw">Raw</option>
+          </select></label>
+          <label id="experiment-csv" hidden>CSV file<input type="file" accept=".csv,text/csv"></label>
+        </fieldset>
+        <fieldset>
+          <legend>{{ 'Training and validation' if kind == 'finetune' else 'Evaluation' }}</legend>
+          {% if kind == 'finetune' %}
+          <label>Model label (optional)<input name="name" maxlength="70"></label>
+          <label>Source path (optional)<input name="source_path" maxlength="1024" placeholder="/path/to/dataset.csv"></label>
+          <label>Base model<select name="model_key" required></select></label>
+          <label>Training start<input name="start" type="date" required></label>
+          <label>Training end<input name="train_end" type="date" required></label>
+          <label>Validation end<input name="validation_end" type="date" required></label>
+          {% else %}
+          <div class="wide-field">
+            <button type="button" id="select-all-models">Select all compatible models</button>
+            <div id="backtest-models" class="model-options experiment-models" role="group" aria-label="Models to backtest"></div>
+          </div>
+          <label>Test start<input name="start" type="date" required></label>
+          <label>Test end<input name="end" type="date" required></label>
+          {% endif %}
+          <label>Input bars<input name="lookback" type="number" value="64" min="32" max="2048" required></label>
+          <label>Forecast bars<input name="horizon" type="number" value="5" min="1" max="120" required></label>
+          {% if kind == 'backtest' %}
+          <label>Forecast every (bars)<input name="stride" type="number" value="5" min="1" max="8000" required></label>
+          <label>Buy threshold (bps)<input name="buy_threshold_bps" type="number" value="100" min="0" max="10000" step="any" required></label>
+          <label>Sell threshold (bps)<input name="sell_threshold_bps" type="number" value="100" min="0" max="10000" step="any" required></label>
+          <p class="wide-field">Signals compare the final predicted close with the cutoff close. 100 bps = 1%.</p>
+          {% endif %}
+        </fieldset>
+        {% if kind == 'finetune' %}
+        <details>
+          <summary>Training settings</summary>
+          <fieldset aria-label="Training settings">
+            <label>Epochs<input name="epochs" type="number" value="2" min="1" max="30" required></label>
+            <label>Batch size<input name="batch_size" type="number" value="4" min="1" max="64" required></label>
+            <label>Learning rate<input name="learning_rate" type="number" value="0.00001" min="0.00000001" max="0.01" step="any" required></label>
+            <label>Seed<input name="seed" type="number" value="42" min="0" max="4294967295" required></label>
+          </fieldset>
+        </details>
+        <label class="checkbox"><input id="chain-backtest" type="checkbox"> Run a backtest after training</label>
+        <fieldset id="chain-fields" hidden disabled>
+          <legend>Held-out test</legend>
+          <label>Test start<input name="test_start" type="date" required></label>
+          <label>Test end<input name="test_end" type="date" required></label>
+          <label>Forecast every (bars)<input name="stride" type="number" value="5" min="1" max="8000" required></label>
+          <p id="test-range-status" class="wide-field" role="status" hidden></p>
+        </fieldset>
+        {% else %}
+        <label class="checkbox"><input id="enable-strategy" type="checkbox"> Simulate a long-only strategy</label>
+        <fieldset id="strategy-fields" hidden disabled>
+          <legend>Execution assumptions</legend>
+          <label>Starting capital<input name="capital" type="number" value="10000" min="1" max="1000000000" step="any" required></label>
+          <label>Fee per fill (bps)<input name="fee_bps" type="number" value="1" min="0" max="1000" step="any" required></label>
+          <label>Slippage per fill (bps)<input name="slippage_bps" type="number" value="2" min="0" max="1000" step="any" required></label>
+          <p class="wide-field">Buy enters at the next bar’s open. Sell exits at the next bar’s open if a position is open. A position still open at the forecast horizon exits at that bar’s close.</p>
+        </fieldset>
+        {% endif %}
+        <div class="experiment-actions">
+          <button class="primary" id="submit-experiment" type="submit">{{ 'Start fine-tuning' if kind == 'finetune' else 'Run backtest' }}</button>
+          {% if kind == 'finetune' %}<button id="preview-training" type="button">Preview data</button>{% endif %}
+          <button id="cancel-experiment" type="button" hidden>Cancel job</button>
+        </div>
+        <p id="experiment-status" class="status" role="status"></p>
+        <progress id="experiment-progress" aria-label="Job progress" hidden></progress>
+        <p id="training-preview" hidden></p>
+      </form>
+      <section id="experiment-result" class="surface experiment-result" aria-label="Job results" hidden>
+        <div id="experiment-result-links" class="experiment-actions"></div>
+        {% if kind == 'backtest' %}
+        <p id="backtest-scope" class="model-context"></p>
+        <section aria-labelledby="signal-summary-title">
+          <div class="panel-heading">
+            <h3 id="signal-summary-title">Signal summary</h3>
+            <div class="experiment-actions">
+              <button id="signal-chart-download" type="button" disabled>Download chart PNG</button>
+              <a id="signal-summary-download">Download signal summary CSV</a>
+            </div>
+          </div>
+          <p id="signal-chart-status" class="status error" role="status" hidden></p>
+          <p class="model-context">The same Buy and Sell thresholds classify the actual move from cutoff to the final forecast bar. Match rates use windows with an observed final close.</p>
+          <div id="signal-match-chart" role="group" aria-label="Buy, Sell, and Hold match rates by model"></div>
+          <div id="signal-summary" class="result-table"></div>
+        </section>
+        <div class="experiment-actions">
+          <label id="lead-picker" hidden>Forecast horizon<select id="lead"></select></label>
+          <label>Compare metric<select id="metric">
+            <option value="rmse">RMSE</option>
+            <option value="mae">Mean absolute error</option>
+            <option value="mape">Mean absolute percentage error</option>
+            <option value="bias">Mean signed error</option>
+            <option value="direction_accuracy">Directional accuracy</option>
+          </select></label>
+        </div>
+        {% endif %}
+        <div id="experiment-metrics" class="result-table"></div>
+        {% if kind == 'backtest' %}
+        <div class="metric-charts">
+          <div id="metric-comparison" aria-label="Metric comparison at selected horizon"></div>
+          <div id="metric-horizons" aria-label="Metric comparison across horizons"></div>
+        </div>
+        <div class="experiment-actions">
+          <label>Signal model<select id="backtest-signal-model"></select></label>
+          <p id="backtest-signal-scope" class="model-context"></p>
+        </div>
+        {{ chart_box('experiment-plot', 'backtest-price', 'Backtest price', 280, 800, 350, price_readout=true) }}
+        {% else %}
+        <div class="chart-plot"><div id="experiment-plot"></div></div>
+        {% endif %}
+        <div id="strategy-summary" class="result-table" hidden></div>
+        {% if kind == 'backtest' %}
+        <div id="strategy-chart" class="chart-plot" hidden>
+          <div id="strategy-plot"></div>
+          <span class="chart-cursor chart-cursor-vertical" aria-hidden="true" hidden></span>
+        </div>
+        {% endif %}
+      </section>
+      <label class="saved-runs">Recent jobs<select id="recent-experiments"><option value="">Choose a job</option></select></label>
+    </main>
+  </div>
+</body>
+</html>

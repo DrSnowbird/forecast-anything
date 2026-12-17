@@ -1,0 +1,1967 @@
+{
+  "retrieved_on": "2026-12-13",
+  "source_revision": "d0984c1a006683152555eda484c7262266eaf92a",
+  "reference_model": "TimesFM-3",
+  "rows": [
+    {
+      "model": "RegLab-AH-3",
+      "organization": "RegLab",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.62,
+      "crps": 0.422,
+      "mase_rank": 20.536,
+      "crps_rank": 20.773
+    },
+    {
+      "model": "TS-Evolve-v2",
+      "organization": "Longshine BG-AI",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.619,
+      "crps": 0.419,
+      "mase_rank": 20.66,
+      "crps_rank": 21.082
+    },
+    {
+      "model": "Albert",
+      "organization": "Harbin Institute of Technology, Shenzhen",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.631,
+      "crps": 0.432,
+      "mase_rank": 24.041,
+      "crps_rank": 26.505
+    },
+    {
+      "model": "Taichu-TimeSeries-Agent-v2",
+      "organization": "zidongtaichu",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.629,
+      "crps": 0.428,
+      "mase_rank": 26.165,
+      "crps_rank": 28.082
+    },
+    {
+      "model": "TS-Evolve-v1",
+      "organization": "zyx research",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.63,
+      "crps": 0.428,
+      "mase_rank": 27.175,
+      "crps_rank": 28.546
+    },
+    {
+      "model": "PSK-Base",
+      "organization": "Dartmouth College",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.634,
+      "crps": 0.431,
+      "mase_rank": 29.227,
+      "crps_rank": 28.67
+    },
+    {
+      "model": "LLG",
+      "organization": "BST",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.627,
+      "crps": 0.425,
+      "mase_rank": 29.474,
+      "crps_rank": 28.608
+    },
+    {
+      "model": "PSK-Full",
+      "organization": "Dartmouth College",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.635,
+      "crps": 0.431,
+      "mase_rank": 30.536,
+      "crps_rank": 28.99
+    },
+    {
+      "model": "Chronos-3 (Large)",
+      "organization": "Amazon",
+      "tags": "pretrained",
+      "test_leakage": "No",
+      "mase": 0.637,
+      "crps": 0.43,
+      "mase_rank": 32.649,
+      "crps_rank": 30.227
+    },
+    {
+      "model": "ChakraTS",
+      "organization": "YHat Labs",
+      "tags": "pretrained",
+      "test_leakage": "No",
+      "mase": 0.64,
+      "crps": 0.436,
+      "mase_rank": 33.619,
+      "crps_rank": 34.794
+    },
+    {
+      "model": "STRIDE w/ Synapse",
+      "organization": "Google Cloud AI Research",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.625,
+      "crps": 0.423,
+      "mase_rank": 33.866,
+      "crps_rank": 31.959
+    },
+    {
+      "model": "Chronos-3 (Base)",
+      "organization": "Amazon",
+      "tags": "pretrained",
+      "test_leakage": "No",
+      "mase": 0.644,
+      "crps": 0.435,
+      "mase_rank": 34.742,
+      "crps_rank": 32.464
+    },
+    {
+      "model": "agent-brie-v1",
+      "organization": "SolvedBy.AI",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.649,
+      "crps": 0.439,
+      "mase_rank": 34.907,
+      "crps_rank": 32.309
+    },
+    {
+      "model": "Chronos-3 (Small)",
+      "organization": "Amazon",
+      "tags": "pretrained",
+      "test_leakage": "No",
+      "mase": 0.651,
+      "crps": 0.441,
+      "mase_rank": 36.577,
+      "crps_rank": 36.082
+    },
+    {
+      "model": "RegLab-AH-2",
+      "organization": "RegLab",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.657,
+      "crps": 0.445,
+      "mase_rank": 39.608,
+      "crps_rank": 37.041
+    },
+    {
+      "model": "EndForecast",
+      "organization": "",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.651,
+      "crps": 0.475,
+      "mase_rank": 40.588,
+      "crps_rank": 76.309
+    },
+    {
+      "model": "HCR",
+      "organization": "Hitsz iLearn-ML",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.646,
+      "crps": 0.441,
+      "mase_rank": 41.299,
+      "crps_rank": 41.258
+    },
+    {
+      "model": "MADI-ST-v1",
+      "organization": "MADI",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.65,
+      "crps": 0.441,
+      "mase_rank": 41.887,
+      "crps_rank": 38.155
+    },
+    {
+      "model": "EXAONE-Forecast-Agent",
+      "organization": "LG AI Research",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.61,
+      "crps": 0.419,
+      "mase_rank": 42.206,
+      "crps_rank": 42.979
+    },
+    {
+      "model": "TSRouter",
+      "organization": "Hitsz-iLearn",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.647,
+      "crps": 0.44,
+      "mase_rank": 42.371,
+      "crps_rank": 40.907
+    },
+    {
+      "model": "PDM-Nano",
+      "organization": "Flashmind UAE",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.637,
+      "crps": 0.433,
+      "mase_rank": 44.464,
+      "crps_rank": 43.887
+    },
+    {
+      "model": "limix_moe",
+      "organization": "",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.654,
+      "crps": 0.448,
+      "mase_rank": 44.485,
+      "crps_rank": 49.526
+    },
+    {
+      "model": "Timestral-209M",
+      "organization": "Mistral AI",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.658,
+      "crps": 0.446,
+      "mase_rank": 44.536,
+      "crps_rank": 40.619
+    },
+    {
+      "model": "OpenTSLM-TeeMoE",
+      "organization": "OpenTSLM",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.656,
+      "crps": 0.449,
+      "mase_rank": 45.041,
+      "crps_rank": 49.216
+    },
+    {
+      "model": "TW3Cast",
+      "organization": "TW3 Partners",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.651,
+      "crps": 0.451,
+      "mase_rank": 45.052,
+      "crps_rank": 53.021
+    },
+    {
+      "model": "Zitra-Titan-3.5",
+      "organization": "Zitra",
+      "tags": "pretrained",
+      "test_leakage": "No",
+      "mase": 0.653,
+      "crps": 0.443,
+      "mase_rank": 45.722,
+      "crps_rank": 41.515
+    },
+    {
+      "model": "TimeH2O-v1",
+      "organization": "H2O.ai",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.654,
+      "crps": 0.441,
+      "mase_rank": 45.814,
+      "crps_rank": 42.938
+    },
+    {
+      "model": "LS-MoE",
+      "organization": "LongShine AI Research",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.65,
+      "crps": 0.445,
+      "mase_rank": 45.907,
+      "crps_rank": 47.773
+    },
+    {
+      "model": "PERSONA-AI-T4",
+      "organization": "PERSONA AI",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.651,
+      "crps": 0.444,
+      "mase_rank": 46.753,
+      "crps_rank": 47.093
+    },
+    {
+      "model": "Falcon-Agent",
+      "organization": "ant-intl",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.666,
+      "crps": 0.454,
+      "mase_rank": 46.938,
+      "crps_rank": 49.773
+    },
+    {
+      "model": "Chronos-3 (Mini)",
+      "organization": "Amazon",
+      "tags": "pretrained",
+      "test_leakage": "No",
+      "mase": 0.665,
+      "crps": 0.45,
+      "mase_rank": 48.68,
+      "crps_rank": 43.536
+    },
+    {
+      "model": "Timestral-123M",
+      "organization": "Mistral AI",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.659,
+      "crps": 0.448,
+      "mase_rank": 48.794,
+      "crps_rank": 44.351
+    },
+    {
+      "model": "IK-QuadTSFM",
+      "organization": "Independent Research",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.663,
+      "crps": 0.454,
+      "mase_rank": 49.351,
+      "crps_rank": 51.784
+    },
+    {
+      "model": "LS-Agent",
+      "organization": "LongShine AI Research",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.655,
+      "crps": 0.448,
+      "mase_rank": 49.835,
+      "crps_rank": 51.979
+    },
+    {
+      "model": "CastStar",
+      "organization": "USTC-AGI",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.655,
+      "crps": 0.445,
+      "mase_rank": 50.454,
+      "crps_rank": 49.041
+    },
+    {
+      "model": "Zitra-Core-v3",
+      "organization": "Zitra",
+      "tags": "pretrained",
+      "test_leakage": "No",
+      "mase": 0.655,
+      "crps": 0.447,
+      "mase_rank": 52.485,
+      "crps_rank": 49.619
+    },
+    {
+      "model": "TIMEHEDGE",
+      "organization": "Neurogica Inc.",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.65,
+      "crps": 0.444,
+      "mase_rank": 53.144,
+      "crps_rank": 51.99
+    },
+    {
+      "model": "Zitra-Core-3.5",
+      "organization": "Zitra",
+      "tags": "pretrained",
+      "test_leakage": "No",
+      "mase": 0.657,
+      "crps": 0.448,
+      "mase_rank": 53.804,
+      "crps_rank": 49.258
+    },
+    {
+      "model": "PDM-Pico",
+      "organization": "Flashmind UAE",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.655,
+      "crps": 0.446,
+      "mase_rank": 53.856,
+      "crps_rank": 51.443
+    },
+    {
+      "model": "RegLab-AH-1",
+      "organization": "RegLab",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.665,
+      "crps": 0.454,
+      "mase_rank": 55.299,
+      "crps_rank": 57.433
+    },
+    {
+      "model": "Prism",
+      "organization": "Birla AI Labs",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.668,
+      "crps": 0.456,
+      "mase_rank": 56.629,
+      "crps_rank": 56.041
+    },
+    {
+      "model": "RacineCast-1-NC",
+      "organization": "Racine.ai",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.672,
+      "crps": 0.46,
+      "mase_rank": 57.196,
+      "crps_rank": 58.67
+    },
+    {
+      "model": "RacineCast-1",
+      "organization": "Racine.ai",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.672,
+      "crps": 0.46,
+      "mase_rank": 57.557,
+      "crps_rank": 60.309
+    },
+    {
+      "model": "Simons-297M",
+      "organization": "Abel AI Lab",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.673,
+      "crps": 0.457,
+      "mase_rank": 58.309,
+      "crps_rank": 57.464
+    },
+    {
+      "model": "ChakraTS-OS-10M",
+      "organization": "YHat Labs",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.674,
+      "crps": 0.461,
+      "mase_rank": 58.918,
+      "crps_rank": 57.897
+    },
+    {
+      "model": "FastCastrage",
+      "organization": "sme",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.666,
+      "crps": 0.456,
+      "mase_rank": 59.701,
+      "crps_rank": 60.33
+    },
+    {
+      "model": "TimesFM-3",
+      "organization": "Google Research",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.667,
+      "crps": 0.456,
+      "mase_rank": 59.99,
+      "crps_rank": 57.742
+    },
+    {
+      "model": "ChakraTS-Lab",
+      "organization": "YHat Labs",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.66,
+      "crps": 0.452,
+      "mase_rank": 61.155,
+      "crps_rank": 59.227
+    },
+    {
+      "model": "Toto-2.0-FnF",
+      "organization": "Datadog",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.676,
+      "crps": 0.463,
+      "mase_rank": 62.082,
+      "crps_rank": 64.454
+    },
+    {
+      "model": "Simons-178M",
+      "organization": "Abel AI Lab",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.675,
+      "crps": 0.461,
+      "mase_rank": 63.062,
+      "crps_rank": 62.196
+    },
+    {
+      "model": "Cobra-Agent",
+      "organization": "Dalpha AI",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.678,
+      "crps": 0.462,
+      "mase_rank": 63.103,
+      "crps_rank": 62.794
+    },
+    {
+      "model": "t0-gamma",
+      "organization": "The Forecasting Company",
+      "tags": "pretrained",
+      "test_leakage": "No",
+      "mase": 0.661,
+      "crps": 0.452,
+      "mase_rank": 63.227,
+      "crps_rank": 61.258
+    },
+    {
+      "model": "Chronos-3 (Tiny)",
+      "organization": "Amazon",
+      "tags": "pretrained",
+      "test_leakage": "No",
+      "mase": 0.677,
+      "crps": 0.461,
+      "mase_rank": 64.979,
+      "crps_rank": 60.722
+    },
+    {
+      "model": "EXAONE-Forecast",
+      "organization": "LG AI Research",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.673,
+      "crps": 0.46,
+      "mase_rank": 67.701,
+      "crps_rank": 65.268
+    },
+    {
+      "model": "Timestral-28M",
+      "organization": "Mistral AI",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.678,
+      "crps": 0.461,
+      "mase_rank": 67.948,
+      "crps_rank": 61.866
+    },
+    {
+      "model": "metis-autocast",
+      "organization": "Metis",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.68,
+      "crps": 0.462,
+      "mase_rank": 68.031,
+      "crps_rank": 62.155
+    },
+    {
+      "model": "Toto-2.0-2.5B-FT",
+      "organization": "Datadog",
+      "tags": "fine-tuned",
+      "test_leakage": "No",
+      "mase": 0.679,
+      "crps": 0.463,
+      "mase_rank": 68.474,
+      "crps_rank": 69.124
+    },
+    {
+      "model": "ForecastMate",
+      "organization": "Zhejiang University",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.661,
+      "crps": 0.455,
+      "mase_rank": 68.485,
+      "crps_rank": 67.474
+    },
+    {
+      "model": "Taichu-TimeSeries-Agent",
+      "organization": "zidongtaichu",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.669,
+      "crps": 0.464,
+      "mase_rank": 69.01,
+      "crps_rank": 72.041
+    },
+    {
+      "model": "TSOrchestra",
+      "organization": "Melady Lab @ USC",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.677,
+      "crps": 0.468,
+      "mase_rank": 69.423,
+      "crps_rank": 67.67
+    },
+    {
+      "model": "QiYao-M",
+      "organization": "ECNU & Huawei Technologies Co., Ltd.",
+      "tags": "pretrained",
+      "test_leakage": "No",
+      "mase": 0.671,
+      "crps": 0.461,
+      "mase_rank": 69.526,
+      "crps_rank": 71.66
+    },
+    {
+      "model": "Simons-60M",
+      "organization": "Abel AI Lab",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.681,
+      "crps": 0.465,
+      "mase_rank": 69.68,
+      "crps_rank": 69.021
+    },
+    {
+      "model": "Lingjiang2.0",
+      "organization": "Alibaba Cloud",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.666,
+      "crps": 0.457,
+      "mase_rank": 70.918,
+      "crps_rank": 67.381
+    },
+    {
+      "model": "RAES-Conductance-Ensemble-V",
+      "organization": "SETI",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.671,
+      "crps": 0.464,
+      "mase_rank": 71.0,
+      "crps_rank": 71.289
+    },
+    {
+      "model": "iAmTime",
+      "organization": "Walmart Labs",
+      "tags": "pretrained",
+      "test_leakage": "No",
+      "mase": 0.68,
+      "crps": 0.465,
+      "mase_rank": 71.392,
+      "crps_rank": 67.392
+    },
+    {
+      "model": "DeOSAlphaTimeGPTPredictor-2025",
+      "organization": "vencortex®",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.682,
+      "crps": 0.466,
+      "mase_rank": 72.67,
+      "crps_rank": 70.763
+    },
+    {
+      "model": "Falcon-2.0",
+      "organization": "ant-intl",
+      "tags": "pretrained",
+      "test_leakage": "No",
+      "mase": 0.666,
+      "crps": 0.486,
+      "mase_rank": 72.763,
+      "crps_rank": 91.031
+    },
+    {
+      "model": "TimeRouter",
+      "organization": "UConn & Morgan Stanley",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.675,
+      "crps": 0.47,
+      "mase_rank": 73.402,
+      "crps_rank": 81.619
+    },
+    {
+      "model": "Granite-timeseries-ensemble-r1-probabilistic",
+      "organization": "IBM TSFM",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.683,
+      "crps": 0.471,
+      "mase_rank": 74.278,
+      "crps_rank": 79.608
+    },
+    {
+      "model": "STRIDE (+Chronos-2)",
+      "organization": "Google Cloud AI Research",
+      "tags": "pretrained",
+      "test_leakage": "No",
+      "mase": 0.674,
+      "crps": 0.454,
+      "mase_rank": 75.32,
+      "crps_rank": 66.454
+    },
+    {
+      "model": "Granite-timeseries-ensemble-r1-iqr",
+      "organization": "IBM TSFM",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.684,
+      "crps": 0.471,
+      "mase_rank": 76.309,
+      "crps_rank": 75.072
+    },
+    {
+      "model": "Simons-25M",
+      "organization": "Abel AI Lab",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.686,
+      "crps": 0.468,
+      "mase_rank": 77.062,
+      "crps_rank": 74.546
+    },
+    {
+      "model": "Tafsut-GIFT",
+      "organization": "Tafsut-FM (Huawei Fourier Research Center x EURECOM)",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.669,
+      "crps": 0.461,
+      "mase_rank": 78.247,
+      "crps_rank": 80.856
+    },
+    {
+      "model": "PDM-Femto",
+      "organization": "Flashmind UAE",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.684,
+      "crps": 0.468,
+      "mase_rank": 78.639,
+      "crps_rank": 72.814
+    },
+    {
+      "model": "Granite-PatchTST-FM-r2",
+      "organization": "IBM TSFM & Rensselaer Polytechnic Institute",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.685,
+      "crps": 0.467,
+      "mase_rank": 79.186,
+      "crps_rank": 76.113
+    },
+    {
+      "model": "TimeH2O-v1-tiny",
+      "organization": "H2O.ai",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.687,
+      "crps": 0.468,
+      "mase_rank": 80.392,
+      "crps_rank": 75.433
+    },
+    {
+      "model": "MoiraiAgent",
+      "organization": "Salesforce AI Research",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.689,
+      "crps": 0.476,
+      "mase_rank": 80.856,
+      "crps_rank": 86.309
+    },
+    {
+      "model": "Tabby",
+      "organization": "Huawei Noah's Ark Lab",
+      "tags": "fine-tuned",
+      "test_leakage": "No",
+      "mase": 0.688,
+      "crps": 0.476,
+      "mase_rank": 80.938,
+      "crps_rank": 81.258
+    },
+    {
+      "model": "Credence",
+      "organization": "ContinualIST",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.691,
+      "crps": 0.472,
+      "mase_rank": 82.206,
+      "crps_rank": 78.289
+    },
+    {
+      "model": "STRIDE (+Timer-S1)",
+      "organization": "Google Cloud AI Research",
+      "tags": "pretrained",
+      "test_leakage": "No",
+      "mase": 0.674,
+      "crps": 0.463,
+      "mase_rank": 82.33,
+      "crps_rank": 79.289
+    },
+    {
+      "model": "Morpheus-2.0",
+      "organization": "JP Morgan Chase",
+      "tags": "pretrained",
+      "test_leakage": "No",
+      "mase": 0.646,
+      "crps": 0.455,
+      "mase_rank": 83.34,
+      "crps_rank": 84.897
+    },
+    {
+      "model": "Toto-2.0-2.5B",
+      "organization": "Datadog",
+      "tags": "pretrained",
+      "test_leakage": "No",
+      "mase": 0.696,
+      "crps": 0.476,
+      "mase_rank": 84.052,
+      "crps_rank": 86.351
+    },
+    {
+      "model": "TurkForecast-FM-Chronos2-LoRA-v1",
+      "organization": "TurkForecast (Mert Karatay)",
+      "tags": "fine-tuned",
+      "test_leakage": "No",
+      "mase": 0.658,
+      "crps": 0.423,
+      "mase_rank": 85.402,
+      "crps_rank": 83.66
+    },
+    {
+      "model": "Samay",
+      "organization": "Kairosity",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.698,
+      "crps": 0.477,
+      "mase_rank": 86.103,
+      "crps_rank": 81.763
+    },
+    {
+      "model": "TiRex-2-Pretrained",
+      "organization": "NXAI",
+      "tags": "pretrained",
+      "test_leakage": "No",
+      "mase": 0.678,
+      "crps": 0.467,
+      "mase_rank": 86.608,
+      "crps_rank": 85.144
+    },
+    {
+      "model": "Migas-1.0",
+      "organization": "Synthefy",
+      "tags": "pretrained",
+      "test_leakage": "No",
+      "mase": 0.697,
+      "crps": 0.598,
+      "mase_rank": 87.175,
+      "crps_rank": 160.0
+    },
+    {
+      "model": "ZooCast-Top1",
+      "organization": "",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.692,
+      "crps": 0.482,
+      "mase_rank": 87.505,
+      "crps_rank": 89.856
+    },
+    {
+      "model": "Toto-2.0-1B",
+      "organization": "Datadog",
+      "tags": "pretrained",
+      "test_leakage": "No",
+      "mase": 0.699,
+      "crps": 0.478,
+      "mase_rank": 88.144,
+      "crps_rank": 88.876
+    },
+    {
+      "model": "TimeCopilot",
+      "organization": "",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.705,
+      "crps": 0.483,
+      "mase_rank": 89.485,
+      "crps_rank": 86.742
+    },
+    {
+      "model": "Chronos-2",
+      "organization": "AWS",
+      "tags": "pretrained",
+      "test_leakage": "No",
+      "mase": 0.698,
+      "crps": 0.485,
+      "mase_rank": 89.619,
+      "crps_rank": 91.175
+    },
+    {
+      "model": "Toto-2.0-313m",
+      "organization": "Datadog",
+      "tags": "pretrained",
+      "test_leakage": "No",
+      "mase": 0.703,
+      "crps": 0.481,
+      "mase_rank": 90.062,
+      "crps_rank": 89.588
+    },
+    {
+      "model": "Synapse",
+      "organization": "Google Cloud AI Research",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.699,
+      "crps": 0.479,
+      "mase_rank": 90.351,
+      "crps_rank": 84.031
+    },
+    {
+      "model": "t0-beta",
+      "organization": "The Forecasting Company",
+      "tags": "pretrained",
+      "test_leakage": "No",
+      "mase": 0.687,
+      "crps": 0.474,
+      "mase_rank": 90.629,
+      "crps_rank": 87.227
+    },
+    {
+      "model": "Tabby-Pretrain",
+      "organization": "Huawei Noah's Ark Lab",
+      "tags": "pretrained",
+      "test_leakage": "No",
+      "mase": 0.704,
+      "crps": 0.483,
+      "mase_rank": 93.196,
+      "crps_rank": 85.175
+    },
+    {
+      "model": "Mobius-0.5",
+      "organization": "Central South University",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.697,
+      "crps": 0.477,
+      "mase_rank": 93.928,
+      "crps_rank": 87.32
+    },
+    {
+      "model": "EFG-base",
+      "organization": "LAIR",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.701,
+      "crps": 0.482,
+      "mase_rank": 94.216,
+      "crps_rank": 93.299
+    },
+    {
+      "model": "TimeSSM-10M",
+      "organization": "Yvann Vincent",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.695,
+      "crps": 0.476,
+      "mase_rank": 94.278,
+      "crps_rank": 87.938
+    },
+    {
+      "model": "Zeus",
+      "organization": "GestaltCog Lab @ ICT",
+      "tags": "pretrained",
+      "test_leakage": "No",
+      "mase": 0.693,
+      "crps": 0.48,
+      "mase_rank": 95.505,
+      "crps_rank": 88.186
+    },
+    {
+      "model": "Timestral-5M",
+      "organization": "Mistral AI",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.705,
+      "crps": 0.479,
+      "mase_rank": 96.289,
+      "crps_rank": 86.546
+    },
+    {
+      "model": "Granite-FlowState-r1.1",
+      "organization": "IBM TSFM",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.701,
+      "crps": 0.49,
+      "mase_rank": 96.773,
+      "crps_rank": 100.0
+    },
+    {
+      "model": "tafsut-legacy",
+      "organization": "Tafsut-FM (Huawei GTS x EURECOM)",
+      "tags": "pretrained",
+      "test_leakage": "No",
+      "mase": 0.693,
+      "crps": 0.481,
+      "mase_rank": 97.598,
+      "crps_rank": 97.918
+    },
+    {
+      "model": "Timer-S1",
+      "organization": "Tsinghua & ByteDance",
+      "tags": "pretrained",
+      "test_leakage": "No",
+      "mase": 0.693,
+      "crps": 0.485,
+      "mase_rank": 97.887,
+      "crps_rank": 100.0
+    },
+    {
+      "model": "Falcon-X",
+      "organization": "ant-intl",
+      "tags": "pretrained",
+      "test_leakage": "No",
+      "mase": 0.687,
+      "crps": 0.486,
+      "mase_rank": 98.103,
+      "crps_rank": 100.0
+    },
+    {
+      "model": "TiRex-2-Zeroshot",
+      "organization": "NXAI",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.697,
+      "crps": 0.478,
+      "mase_rank": 98.155,
+      "crps_rank": 90.433
+    },
+    {
+      "model": "FlowState-r1.1",
+      "organization": "IBM TSFM",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.701,
+      "crps": 0.487,
+      "mase_rank": 98.186,
+      "crps_rank": 99.536
+    },
+    {
+      "model": "ValBestSingle-cmtt",
+      "organization": "N/A",
+      "tags": "agentic",
+      "test_leakage": "No",
+      "mase": 0.707,
+      "crps": 0.604,
+      "mase_rank": 98.485,
+      "crps_rank": 160.0
+    },
+    {
+      "model": "PatchTST-FM-r1",
+      "organization": "IBM TSFM & Rensselaer Polytechnic Institute",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.707,
+      "crps": 0.483,
+      "mase_rank": 99.299,
+      "crps_rank": 94.804
+    },
+    {
+      "model": "HART-36M",
+      "organization": "",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.71,
+      "crps": 0.489,
+      "mase_rank": 100.0,
+      "crps_rank": 94.918
+    },
+    {
+      "model": "LongSeer-v1.0",
+      "organization": "LongShine AI Research",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.71,
+      "crps": 0.491,
+      "mase_rank": 100.0,
+      "crps_rank": 110.0
+    },
+    {
+      "model": "PCFM",
+      "organization": "Software Competence Center Hagenberg",
+      "tags": "pretrained",
+      "test_leakage": "No",
+      "mase": 0.709,
+      "crps": 0.481,
+      "mase_rank": 100.0,
+      "crps_rank": 90.825
+    },
+    {
+      "model": "TimesFM-2.5",
+      "organization": "Google Research",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.705,
+      "crps": 0.49,
+      "mase_rank": 100.0,
+      "crps_rank": 100.0
+    },
+    {
+      "model": "Chronos-2-Synth",
+      "organization": "AWS",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.72,
+      "crps": 0.496,
+      "mase_rank": 110.0,
+      "crps_rank": 110.0
+    },
+    {
+      "model": "Granite-PatchTST-FM-r1",
+      "organization": "IBM TSFM & Rensselaer Polytechnic Institute",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.717,
+      "crps": 0.488,
+      "mase_rank": 110.0,
+      "crps_rank": 100.0
+    },
+    {
+      "model": "Reverso",
+      "organization": "MIT",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.711,
+      "crps": 0.61,
+      "mase_rank": 110.0,
+      "crps_rank": 160.0
+    },
+    {
+      "model": "TTM-R3-FT",
+      "organization": "IBM TSFM",
+      "tags": "fine-tuned",
+      "test_leakage": "No",
+      "mase": 0.713,
+      "crps": 0.511,
+      "mase_rank": 110.0,
+      "crps_rank": 120.0
+    },
+    {
+      "model": "Tafsut-Synth",
+      "organization": "Tafsut-FM (Huawei Fourier Research Center x EURECOM)",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.71,
+      "crps": 0.491,
+      "mase_rank": 110.0,
+      "crps_rank": 110.0
+    },
+    {
+      "model": "TiRex",
+      "organization": "NXAI",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.716,
+      "crps": 0.488,
+      "mase_rank": 110.0,
+      "crps_rank": 97.732
+    },
+    {
+      "model": "Toto-2.0-22m",
+      "organization": "Datadog",
+      "tags": "pretrained",
+      "test_leakage": "No",
+      "mase": 0.719,
+      "crps": 0.496,
+      "mase_rank": 110.0,
+      "crps_rank": 100.0
+    },
+    {
+      "model": "VISIT-2.0",
+      "organization": "",
+      "tags": "pretrained",
+      "test_leakage": "No",
+      "mase": 0.714,
+      "crps": 0.5,
+      "mase_rank": 110.0,
+      "crps_rank": 110.0
+    },
+    {
+      "model": "Xihe-max",
+      "organization": "Ant",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.711,
+      "crps": 0.49,
+      "mase_rank": 110.0,
+      "crps_rank": 110.0
+    },
+    {
+      "model": "Xihe-ultra",
+      "organization": "Ant",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.701,
+      "crps": 0.488,
+      "mase_rank": 110.0,
+      "crps_rank": 110.0
+    },
+    {
+      "model": "AugmentedFormer-Plus",
+      "organization": "ImpactiveAI",
+      "tags": "🔷 deep-learning",
+      "test_leakage": "No",
+      "mase": 0.737,
+      "crps": 0.521,
+      "mase_rank": 120.0,
+      "crps_rank": 120.0
+    },
+    {
+      "model": "FlowState-9.1M",
+      "organization": "IBM Research",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.726,
+      "crps": 0.502,
+      "mase_rank": 120.0,
+      "crps_rank": 110.0
+    },
+    {
+      "model": "Kairos_50m",
+      "organization": "ShanghaiTech University",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.742,
+      "crps": 0.548,
+      "mase_rank": 120.0,
+      "crps_rank": 140.0
+    },
+    {
+      "model": "Moirai2",
+      "organization": "Salesforce AI Research",
+      "tags": "pretrained",
+      "test_leakage": "No",
+      "mase": 0.728,
+      "crps": 0.516,
+      "mase_rank": 120.0,
+      "crps_rank": 120.0
+    },
+    {
+      "model": "Reverso-Small",
+      "organization": "MIT",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.726,
+      "crps": 0.626,
+      "mase_rank": 120.0,
+      "crps_rank": 170.0
+    },
+    {
+      "model": "TTM-R3-PT",
+      "organization": "IBM TSFM",
+      "tags": "pretrained",
+      "test_leakage": "No",
+      "mase": 0.724,
+      "crps": 0.52,
+      "mase_rank": 120.0,
+      "crps_rank": 120.0
+    },
+    {
+      "model": "t0-alpha",
+      "organization": "The Forecasting Company",
+      "tags": "pretrained",
+      "test_leakage": "No",
+      "mase": 0.724,
+      "crps": 0.494,
+      "mase_rank": 120.0,
+      "crps_rank": 100.0
+    },
+    {
+      "model": "AugmentedFormer",
+      "organization": "ImpactiveAI",
+      "tags": "🔷 deep-learning",
+      "test_leakage": "No",
+      "mase": 0.751,
+      "crps": 0.525,
+      "mase_rank": 130.0,
+      "crps_rank": 130.0
+    },
+    {
+      "model": "CHARM",
+      "organization": "C3 AI",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.758,
+      "crps": 0.478,
+      "mase_rank": 130.0,
+      "crps_rank": 69.124
+    },
+    {
+      "model": "Kairos_10m",
+      "organization": "ShanghaiTech University",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.753,
+      "crps": 0.554,
+      "mase_rank": 130.0,
+      "crps_rank": 150.0
+    },
+    {
+      "model": "Kairos_23m",
+      "organization": "ShanghaiTech University",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.748,
+      "crps": 0.554,
+      "mase_rank": 130.0,
+      "crps_rank": 140.0
+    },
+    {
+      "model": "TimeSSM-2.5M",
+      "organization": "Yvann Vincent",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.754,
+      "crps": 0.513,
+      "mase_rank": 130.0,
+      "crps_rank": 120.0
+    },
+    {
+      "model": "Toto-2.0-4m",
+      "organization": "Datadog",
+      "tags": "pretrained",
+      "test_leakage": "No",
+      "mase": 0.757,
+      "crps": 0.524,
+      "mase_rank": 130.0,
+      "crps_rank": 120.0
+    },
+    {
+      "model": "Toto_Open_Base_1.0",
+      "organization": "Datadog",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.75,
+      "crps": 0.517,
+      "mase_rank": 130.0,
+      "crps_rank": 120.0
+    },
+    {
+      "model": "Yug",
+      "organization": "Birla AI Labs",
+      "tags": "pretrained",
+      "test_leakage": "No",
+      "mase": 0.744,
+      "crps": 0.529,
+      "mase_rank": 130.0,
+      "crps_rank": 130.0
+    },
+    {
+      "model": "sundial_base_128m",
+      "organization": "Tsinghua University",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.75,
+      "crps": 0.559,
+      "mase_rank": 130.0,
+      "crps_rank": 140.0
+    },
+    {
+      "model": "xLSTM-Mixer",
+      "organization": "AIML Lab @ TU Darmstadt",
+      "tags": "🔷 deep-learning",
+      "test_leakage": "No",
+      "mase": 0.78,
+      "crps": 0.51,
+      "mase_rank": 130.0,
+      "crps_rank": 110.0
+    },
+    {
+      "model": "CleanTS-65M",
+      "organization": "Shandong University",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.798,
+      "crps": 0.543,
+      "mase_rank": 140.0,
+      "crps_rank": 130.0
+    },
+    {
+      "model": "Lingjiang",
+      "organization": "Alibaba Cloud",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 1.005,
+      "crps": 0.621,
+      "mase_rank": 140.0,
+      "crps_rank": 140.0
+    },
+    {
+      "model": "PatchFM",
+      "organization": "LITIS",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.778,
+      "crps": 0.55,
+      "mase_rank": 140.0,
+      "crps_rank": 130.0
+    },
+    {
+      "model": "Reverso-Nano",
+      "organization": "MIT",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.76,
+      "crps": 0.661,
+      "mase_rank": 140.0,
+      "crps_rank": 170.0
+    },
+    {
+      "model": "TabPFN-TS",
+      "organization": "PriorLabs",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.771,
+      "crps": 0.544,
+      "mase_rank": 140.0,
+      "crps_rank": 130.0
+    },
+    {
+      "model": "TempoPFN",
+      "organization": "University of Freiburg",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.788,
+      "crps": 0.533,
+      "mase_rank": 140.0,
+      "crps_rank": 130.0
+    },
+    {
+      "model": "TinyCast",
+      "organization": "RAWS Labs",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.774,
+      "crps": 0.545,
+      "mase_rank": 140.0,
+      "crps_rank": 140.0
+    },
+    {
+      "model": "YingLong_110m",
+      "organization": "Alibaba",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.809,
+      "crps": 0.557,
+      "mase_rank": 140.0,
+      "crps_rank": 130.0
+    },
+    {
+      "model": "YingLong_300m",
+      "organization": "Alibaba",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.798,
+      "crps": 0.548,
+      "mase_rank": 140.0,
+      "crps_rank": 130.0
+    },
+    {
+      "model": "goia-forecast-nano-v0",
+      "organization": "Gredio",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.815,
+      "crps": 0.553,
+      "mase_rank": 140.0,
+      "crps_rank": 130.0
+    },
+    {
+      "model": "recursive-moirai-2",
+      "organization": "Emilio Cantu",
+      "tags": "pretrained",
+      "test_leakage": "No",
+      "mase": 0.771,
+      "crps": 0.534,
+      "mase_rank": 140.0,
+      "crps_rank": 130.0
+    },
+    {
+      "model": "tabSutra_39M_v1.0",
+      "organization": "tabSutra",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.778,
+      "crps": 0.532,
+      "mase_rank": 140.0,
+      "crps_rank": 130.0
+    },
+    {
+      "model": "LiteSpecFormer",
+      "organization": "FlowVortex (Xidian University)",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.871,
+      "crps": 0.621,
+      "mase_rank": 150.0,
+      "crps_rank": 150.0
+    },
+    {
+      "model": "Metamorph1.0",
+      "organization": "SRI International",
+      "tags": "pretrained",
+      "test_leakage": "No",
+      "mase": 0.817,
+      "crps": 0.552,
+      "mase_rank": 150.0,
+      "crps_rank": 140.0
+    },
+    {
+      "model": "Metamorph1.0-4.5M",
+      "organization": "SRI International",
+      "tags": "pretrained",
+      "test_leakage": "No",
+      "mase": 0.776,
+      "crps": 0.555,
+      "mase_rank": 150.0,
+      "crps_rank": 140.0
+    },
+    {
+      "model": "Moirai_base",
+      "organization": "Salesforce AI Research",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.901,
+      "crps": 0.61,
+      "mase_rank": 150.0,
+      "crps_rank": 140.0
+    },
+    {
+      "model": "Moirai_large",
+      "organization": "Salesforce AI Research",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.875,
+      "crps": 0.599,
+      "mase_rank": 150.0,
+      "crps_rank": 140.0
+    },
+    {
+      "model": "Nring-Sampled-0.121pctPerEpoch-30epoch",
+      "organization": "Say Hello 2 Reviewer qGbp",
+      "tags": "🔷 deep-learning",
+      "test_leakage": "No",
+      "mase": 0.814,
+      "crps": 0.701,
+      "mase_rank": 150.0,
+      "crps_rank": 180.0
+    },
+    {
+      "model": "YingLong_50m",
+      "organization": "Alibaba",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.822,
+      "crps": 0.567,
+      "mase_rank": 150.0,
+      "crps_rank": 140.0
+    },
+    {
+      "model": "DLinear-t",
+      "organization": "Big Data CBNU",
+      "tags": "🔷 deep-learning",
+      "test_leakage": "No",
+      "mase": 0.869,
+      "crps": 0.632,
+      "mase_rank": 160.0,
+      "crps_rank": 160.0
+    },
+    {
+      "model": "FLAIR",
+      "organization": "Mellon Inc.",
+      "tags": "🔶 statistical",
+      "test_leakage": "No",
+      "mase": 0.838,
+      "crps": 0.587,
+      "mase_rank": 160.0,
+      "crps_rank": 150.0
+    },
+    {
+      "model": "PatchTST",
+      "organization": "Princeton University",
+      "tags": "🔷 deep-learning",
+      "test_leakage": "No",
+      "mase": 0.849,
+      "crps": 0.587,
+      "mase_rank": 160.0,
+      "crps_rank": 150.0
+    },
+    {
+      "model": "TFT",
+      "organization": "Google Research",
+      "tags": "🔷 deep-learning",
+      "test_leakage": "No",
+      "mase": 0.915,
+      "crps": 0.605,
+      "mase_rank": 160.0,
+      "crps_rank": 150.0
+    },
+    {
+      "model": "YingLong_6m",
+      "organization": "Alibaba",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.88,
+      "crps": 0.609,
+      "mase_rank": 160.0,
+      "crps_rank": 150.0
+    },
+    {
+      "model": "iTransformer",
+      "organization": "Tsinghua University",
+      "tags": "🔷 deep-learning",
+      "test_leakage": "No",
+      "mase": 0.893,
+      "crps": 0.62,
+      "mase_rank": 160.0,
+      "crps_rank": 150.0
+    },
+    {
+      "model": "Auto_Arima",
+      "organization": "",
+      "tags": "🔶 statistical",
+      "test_leakage": "No",
+      "mase": 1.074,
+      "crps": 0.912,
+      "mase_rank": 170.0,
+      "crps_rank": 180.0
+    },
+    {
+      "model": "Auto_ETS",
+      "organization": "",
+      "tags": "🔶 statistical",
+      "test_leakage": "No",
+      "mase": 1.212,
+      "crps": 7.489,
+      "mase_rank": 170.0,
+      "crps_rank": 180.0
+    },
+    {
+      "model": "Auto_Theta",
+      "organization": "",
+      "tags": "🔶 statistical",
+      "test_leakage": "No",
+      "mase": 1.09,
+      "crps": 1.244,
+      "mase_rank": 170.0,
+      "crps_rank": 180.0
+    },
+    {
+      "model": "Crossformer",
+      "organization": "Shanghai Jiao Tong University",
+      "tags": "🔷 deep-learning",
+      "test_leakage": "No",
+      "mase": 2.574,
+      "crps": 1.637,
+      "mase_rank": 170.0,
+      "crps_rank": 160.0
+    },
+    {
+      "model": "FFM",
+      "organization": "IBM Research",
+      "tags": "🔷 deep-learning",
+      "test_leakage": "No",
+      "mase": 1.017,
+      "crps": 0.704,
+      "mase_rank": 170.0,
+      "crps_rank": 160.0
+    },
+    {
+      "model": "Moirai_small",
+      "organization": "Salesforce AI Research",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.946,
+      "crps": 0.65,
+      "mase_rank": 170.0,
+      "crps_rank": 160.0
+    },
+    {
+      "model": "N-BEATS",
+      "organization": "ServiceNow",
+      "tags": "🔷 deep-learning",
+      "test_leakage": "No",
+      "mase": 0.938,
+      "crps": 0.816,
+      "mase_rank": 170.0,
+      "crps_rank": 180.0
+    },
+    {
+      "model": "VisionTS",
+      "organization": "Zhejiang University",
+      "tags": "zero-shot",
+      "test_leakage": "No",
+      "mase": 0.863,
+      "crps": 0.755,
+      "mase_rank": 170.0,
+      "crps_rank": 180.0
+    },
+    {
+      "model": "DLinear",
+      "organization": "The Chinese University of Hong Kong",
+      "tags": "🔷 deep-learning",
+      "test_leakage": "No",
+      "mase": 1.061,
+      "crps": 0.846,
+      "mase_rank": 180.0,
+      "crps_rank": 180.0
+    },
+    {
+      "model": "DeepAR",
+      "organization": "Amazon Research",
+      "tags": "🔷 deep-learning",
+      "test_leakage": "No",
+      "mase": 1.343,
+      "crps": 0.853,
+      "mase_rank": 180.0,
+      "crps_rank": 170.0
+    },
+    {
+      "model": "Naive",
+      "organization": "",
+      "tags": "🔶 statistical",
+      "test_leakage": "No",
+      "mase": 1.27,
+      "crps": 1.591,
+      "mase_rank": 180.0,
+      "crps_rank": 190.0
+    },
+    {
+      "model": "Seasonal_Naive",
+      "organization": "",
+      "tags": "🔶 statistical",
+      "test_leakage": "No",
+      "mase": 1.0,
+      "crps": 1.0,
+      "mase_rank": 180.0,
+      "crps_rank": 180.0
+    },
+    {
+      "model": "TIDE",
+      "organization": "Google Research",
+      "tags": "🔷 deep-learning",
+      "test_leakage": "No",
+      "mase": 1.091,
+      "crps": 0.772,
+      "mase_rank": 180.0,
+      "crps_rank": 170.0
+    },
+    {
+      "model": "VISIT-1.0",
+      "organization": "",
+      "tags": "pretrained",
+      "test_leakage": "No",
+      "mase": 1.27,
+      "crps": 1.591,
+      "mase_rank": 180.0,
+      "crps_rank": 190.0
+    },
+    {
+      "model": "RAES-Conductance-Ensemble",
+      "organization": "California State University Northridge",
+      "tags": "agentic",
+      "test_leakage": "Yes",
+      "mase": 0.663,
+      "crps": 0.456,
+      "mase_rank": 62.402,
+      "crps_rank": 63.515
+    },
+    {
+      "model": "MoiraiAgent-leaking",
+      "organization": "Salesforce AI Research",
+      "tags": "agentic",
+      "test_leakage": "Yes",
+      "mase": 0.679,
+      "crps": 0.472,
+      "mase_rank": 75.196,
+      "crps_rank": 82.742
+    },
+    {
+      "model": "TSOrchestra-test",
+      "organization": "Melady Lab @ USC",
+      "tags": "fine-tuned",
+      "test_leakage": "Yes",
+      "mase": 0.698,
+      "crps": 0.474,
+      "mase_rank": 94.021,
+      "crps_rank": 77.876
+    },
+    {
+      "model": "TEMPO_ENSEMBLE",
+      "organization": "Melady Lab @ USC",
+      "tags": "fine-tuned",
+      "test_leakage": "Yes",
+      "mase": 0.788,
+      "crps": 0.462,
+      "mase_rank": 96.464,
+      "crps_rank": 86.196
+    },
+    {
+      "model": "timesfm_2_0_500m",
+      "organization": "Google Research",
+      "tags": "pretrained",
+      "test_leakage": "Yes",
+      "mase": 0.758,
+      "crps": 0.55,
+      "mase_rank": 120.0,
+      "crps_rank": 130.0
+    },
+    {
+      "model": "TTM-R2-Finetuned",
+      "organization": "IBM Research",
+      "tags": "fine-tuned",
+      "test_leakage": "Yes",
+      "mase": 0.756,
+      "crps": 0.583,
+      "mase_rank": 130.0,
+      "crps_rank": 150.0
+    },
+    {
+      "model": "chronos_bolt_base",
+      "organization": "AWS AI Labs",
+      "tags": "pretrained",
+      "test_leakage": "Yes",
+      "mase": 0.808,
+      "crps": 0.574,
+      "mase_rank": 130.0,
+      "crps_rank": 130.0
+    },
+    {
+      "model": "chronos_bolt_small",
+      "organization": "AWS AI Labs",
+      "tags": "pretrained",
+      "test_leakage": "Yes",
+      "mase": 0.822,
+      "crps": 0.577,
+      "mase_rank": 140.0,
+      "crps_rank": 140.0
+    },
+    {
+      "model": "CalendarResidualLEAR-v2",
+      "organization": "Independent Researcher",
+      "tags": "🔶 statistical",
+      "test_leakage": "Yes",
+      "mase": 0.805,
+      "crps": 0.602,
+      "mase_rank": 150.0,
+      "crps_rank": 160.0
+    },
+    {
+      "model": "Chronos_base",
+      "organization": "AWS AI Labs",
+      "tags": "pretrained",
+      "test_leakage": "Yes",
+      "mase": 0.876,
+      "crps": 0.652,
+      "mase_rank": 150.0,
+      "crps_rank": 160.0
+    },
+    {
+      "model": "Chronos_large",
+      "organization": "AWS AI Labs",
+      "tags": "pretrained",
+      "test_leakage": "Yes",
+      "mase": 0.87,
+      "crps": 0.647,
+      "mase_rank": 150.0,
+      "crps_rank": 160.0
+    },
+    {
+      "model": "Fracast-0",
+      "organization": "ztxtech",
+      "tags": "pretrained",
+      "test_leakage": "Yes",
+      "mase": 0.807,
+      "crps": 0.563,
+      "mase_rank": 150.0,
+      "crps_rank": 140.0
+    },
+    {
+      "model": "TimeTron-v2-33M",
+      "organization": "Corteri Intelligence",
+      "tags": "pretrained",
+      "test_leakage": "Yes",
+      "mase": 0.879,
+      "crps": 0.612,
+      "mase_rank": 150.0,
+      "crps_rank": 150.0
+    },
+    {
+      "model": "Chronos_small",
+      "organization": "AWS AI Labs",
+      "tags": "pretrained",
+      "test_leakage": "Yes",
+      "mase": 0.892,
+      "crps": 0.663,
+      "mase_rank": 160.0,
+      "crps_rank": 160.0
+    },
+    {
+      "model": "Super-Linear",
+      "organization": "Ben-Gurion University of the Negev",
+      "tags": "pretrained",
+      "test_leakage": "Yes",
+      "mase": 0.857,
+      "crps": 0.743,
+      "mase_rank": 160.0,
+      "crps_rank": 180.0
+    },
+    {
+      "model": "TimesFM",
+      "organization": "Google Research",
+      "tags": "pretrained",
+      "test_leakage": "Yes",
+      "mase": 1.077,
+      "crps": 0.68,
+      "mase_rank": 160.0,
+      "crps_rank": 160.0
+    },
+    {
+      "model": "TTM-R2-Pretrained",
+      "organization": "IBM Research",
+      "tags": "pretrained",
+      "test_leakage": "Yes",
+      "mase": 1.02,
+      "crps": 0.873,
+      "mase_rank": 170.0,
+      "crps_rank": 190.0
+    },
+    {
+      "model": "Lag-Llama",
+      "organization": "Morgan Stanley & Service Now",
+      "tags": "pretrained",
+      "test_leakage": "Yes",
+      "mase": 1.228,
+      "crps": 0.88,
+      "mase_rank": 180.0,
+      "crps_rank": 180.0
+    },
+    {
+      "model": "TTM-R1-Pretrained",
+      "organization": "IBM Research",
+      "tags": "pretrained",
+      "test_leakage": "Yes",
+      "mase": 1.079,
+      "crps": 0.891,
+      "mase_rank": 180.0,
+      "crps_rank": 190.0
+    }
+  ]
+}
