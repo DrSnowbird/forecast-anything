@@ -16,6 +16,8 @@ from werkzeug.exceptions import RequestEntityTooLarge
 
 from .benchmarks import BenchmarkQuery, catalog
 from .market_data import SYMBOLS, ResearchError
+from .model_catalog import AVAILABLE_MODELS, default_models_config, save_default_models
+from .openapi import openapi_document
 from .research import ForecastQuery, HistoryQuery, HistoryRange, IndicatorQuery, ResearchService, indicators, json_series
 from .experiments import BacktestQuery, ComparisonQuery, FineTuneQuery, TestRangeQuery
 from .series import SeriesQuery, SeriesSelection
@@ -77,6 +79,11 @@ def series_page(job_id=None, section=None):
 @research.get("/research/time-series/benchmarks/<job_id>")
 def benchmarks_page(job_id=None):
     return render_template("benchmarks.html", kind="series-benchmark", job_id=job_id)
+
+
+@research.get("/research/model-defaults")
+def model_defaults_page():
+    return render_template("model_defaults.html")
 
 
 @research.get("/api/research/benchmarks")
@@ -513,6 +520,42 @@ def plotly_bundle():
 @research.get("/api/research/config")
 def config():
     return jsonify(service().info())
+
+
+@research.get("/api/research/health")
+def health():
+    return jsonify({"status": "ok"})
+
+
+@research.get("/api/research/models/defaults")
+def model_defaults():
+    return jsonify(default_models_config())
+
+
+@research.put("/api/research/models/defaults")
+def save_model_defaults():
+    body = request.get_json(silent=True) or {}
+    models = body.get("default_models")
+    if not isinstance(models, list) or not models:
+        raise ResearchError("default_models must be a non-empty list of model keys.", 400)
+    valid_keys = set(AVAILABLE_MODELS.keys()) | {"timesfm-3.0"}
+    invalid = [key for key in models if key not in valid_keys]
+    if invalid:
+        raise ResearchError(f"Unknown model keys: {', '.join(invalid)}", 400)
+    if len(models) > len(set(models)):
+        raise ResearchError("Duplicate model keys are not allowed.", 400)
+    save_default_models(models)
+    return jsonify(default_models_config())
+
+
+@research.get("/api/research/openapi.json")
+def openapi_json():
+    return jsonify(openapi_document())
+
+
+@research.get("/api/research/docs")
+def api_docs():
+    return render_template("api_docs.html")
 
 
 @research.post("/api/research/series/datasets")

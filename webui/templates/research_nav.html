@@ -4,6 +4,7 @@
     <details data-nav-group="stock" {% if not series_page %}open{% endif %}>
       <summary>Stock Market</summary>
       <a href="/" {% if not kind %}aria-current="page"{% endif %}>Forecast</a>
+      <a href="/research/model-defaults" {% if kind == 'model-defaults' %}aria-current="page"{% endif %}>Default Models</a>
       <a href="/research/finetune" {% if kind == 'finetune' %}aria-current="page"{% endif %}>Fine-tune</a>
       <a href="/research/backtest" {% if kind == 'backtest' %}aria-current="page"{% endif %}>Backtest</a>
     </details>

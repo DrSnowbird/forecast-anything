@@ -15,6 +15,42 @@ Use `make help` to list commands, `make logs` to follow the server log, and `mak
 
 Run `make download-models` to prefetch Kronos-mini, Kronos-small, Kronos-base, both Kronos tokenizers, Google TimesFM 3.0, and Amazon Chronos-3 Base and Small. It caches the revisions used by Forecast and Backtest as well as the Kronos default revisions used by the legacy UI and examples. The command uses the Hugging Face cache shared with the app. Rerunning it reuses cached files, and `HF_HOME` can point both the command and the app to another cache location. Optional runtimes still use their setup commands, and fine-tuned checkpoints are created locally by training.
 
+## Table of contents
+
+- [Google TimesFM and general time series](#google-timesfm-and-general-time-series)
+- [Amazon Chronos for Time Series Forecast and Backtest](#amazon-chronos-for-time-series-forecast-and-backtest)
+- [Public forecasting benchmarks](#public-forecasting-benchmarks)
+  - [TimeRSI FEV-Bench pilot](#timersi-fev-bench-pilot)
+- [Market data and forecasts](#market-data-and-forecasts)
+  - [Model comparisons and experiments](#model-comparisons-and-experiments)
+- [REST API](#rest-api)
+- [MCP clients](#mcp-clients)
+- [Original file-based UI](#original-file-based-ui)
+- [✨ Features](#-features)
+- [🚀 Quick Start](#-quick-start)
+  - [Method 1: Start with Python script](#method-1-start-with-python-script)
+  - [Method 2: Start with Shell script](#method-2-start-with-shell-script)
+  - [Method 3: Start Flask application directly](#method-3-start-flask-application-directly)
+- [📋 Usage Steps](#-usage-steps)
+- [🔧 Prediction Quality Parameters](#-prediction-quality-parameters)
+  - [Temperature (T)](#temperature-t)
+  - [Nucleus Sampling (top_p)](#nucleus-sampling-top_p)
+  - [Sample Count](#sample-count)
+- [📊 Supported Data Formats](#-supported-data-formats)
+  - [Required Columns](#required-columns)
+  - [Optional Columns](#optional-columns)
+- [🤖 Model Support](#-model-support)
+- [🖥️ GPU Acceleration Support](#-gpu-acceleration-support)
+- [⚠️ Notes](#-notes)
+- [🔍 Comparison Analysis](#-comparison-analysis)
+- [🛠️ Technical Architecture](#-technical-architecture)
+- [📝 Troubleshooting](#-troubleshooting)
+  - [Common Issues](#common-issues)
+  - [Log Viewing](#log-viewing)
+- [📄 License](#-license)
+- [🤝 Contributing](#-contributing)
+- [📞 Support](#-support)
+
 ## Google TimesFM and general time series
 
 The optional Google TimesFM 3.0 checkpoint is for local, non-commercial research under its [checkpoint license](https://huggingface.co/google/timesfm-3.0-pytorch/blob/main/LICENSE). Install the runtime and start the service with TimesFM enabled.
@@ -109,9 +145,29 @@ python -m webui.benchmark_timersi --output timersi-ercot.json
 - **Smooth lines:** Enabled by default for price lines, overlays, forecasts, MACD and its signal, and the comparison chart. To draw volume as a curve, choose **Line** under **Volume view**. Clear **Smooth lines** for straight segments between the same data points.
 - **Chart size and zoom:** Every chart has separate **Time +/−** and **Value +/−** controls. **Link time zoom** keeps Price, Volume, MACD, and the comparison chart on the same time window by default. **Auto-fit values** fits each pane to the visible data when the time window changes. Clear it to keep a fixed value scale while navigating time. **Fit** also works as a one-time action. Enable **Link value zoom** to apply the same relative magnification to each visible pane's own value scale. Use **Height** for more vertical space or **Expand charts** to use the full page width. Hover over a plot to mark that timestamp across the visible charts. The layout, heights, and zoom preferences are saved in the browser.
 
+## REST API
+
+The dashboard exposes a local REST API under `http://127.0.0.1:7070/api/research`.
+It accepts only `localhost`/`127.0.0.1` hosts.
+
+- `GET /api/research/health` — readiness probe.
+- `GET /api/research/config` — sources, intervals, models, and provider status.
+- `GET /api/research/openapi.json` — OpenAPI 3.1 description.
+- `GET /api/research/docs` — self-contained HTML API reference.
+
+Forecasts, comparisons, and backtests are asynchronous: `POST /forecasts` and
+`POST /jobs/<kind>` return a run/job ID, and `GET /forecasts/<id>` or
+`GET /jobs/<id>` reports `state` plus the result. See the OpenAPI document and
+the agent skill (`.opencode/skills/kronos/SKILL.md`) for payloads and examples.
+
 ## MCP clients
 
 Keep the dashboard running. The MCP adapter calls its research API, so a replay submitted by a chat client opens the same saved run in the browser.
+
+Tools exposed: `get_config`, `list_models`, `search_symbols`, `get_history`,
+`get_indicators`, `get_history_range`, `check_forecast_availability`,
+`start_forecast`, `list_forecasts`, `get_run`, `start_comparison`,
+`start_backtest`, `list_jobs`, `get_job`, `cancel_job`, and `retry_comparison`.
 
 For OpenCode v2, use a local server in the repository's OpenCode configuration:
 
@@ -139,6 +195,8 @@ Start the loopback Streamable HTTP endpoint with:
 ```
 
 It listens at `http://127.0.0.1:7071/mcp`. Set `KRONOS_MCP_TOKEN` to require a bearer token. If the dashboard uses a different local URL, set `KRONOS_DASHBOARD_URL` in both processes. For ChatGPT staging, configure private connectivity and workspace authorization first. A shared deployment also needs provider approval for data display and redistribution.
+
+Setup guides for Claude (Desktop, Code, apps) and ChatGPT (MCP connectors, Custom GPT Actions, Codex) are in [`docs/chatgpt-claude-setup.md`](../docs/chatgpt-claude-setup.md). A worked all-model TQQQ comparison is in [`docs/tqqq-forecast-walkthrough.md`](../docs/tqqq-forecast-walkthrough.md).
 
 The optional **Research chat** page uses the OpenAI Responses API. Set `OPENAI_API_KEY` and `KRONOS_CHAT_MODEL` to enable it. The local chat agent uses the synthetic dataset, streams job progress, and links to saved replays.
 

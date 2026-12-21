@@ -1,137 +1,289 @@
 ---
 name: kronos
-description: Kronos Foundation Model for financial markets — web UI setup, model loading, and forecasting via the local Flask app.
-version: 1.0.0
+description: Forecast Anything Stock — run local Kronos stock forecasts, model comparisons, and backtests through the Web UI, REST API, or MCP server.
+version: 2.0.0
 license: MIT
 ---
 
-# Kronos Skill
+# Kronos / Forecast Anything Stock Skill
 
-Kronos is a foundation model for financial candlestick (K-line) sequences. This skill helps you run the Kronos Web UI (Flask app on `http://localhost:7070`), manage its Python environment, and interact with its prediction API.
+Use this skill when the user wants to research or forecast US equities with the
+local Forecast Anything Stock WebUI (Kronos + optional Amazon Chronos / TimesFM).
 
-## Project layout
+## Table of contents
+
+- [Architecture](#architecture)
+- [Quick start](#quick-start)
+- [Data sources and rules](#data-sources-and-rules)
+- [REST API](#rest-api)
+  - [Market data](#market-data)
+  - [Forecasts](#forecasts)
+  - [Comparisons, backtests, and jobs](#comparisons-backtests-and-jobs)
+  - [Models](#models)
+  - [curl example](#curl-example)
+- [MCP server](#mcp-server)
+  - [Transports](#transports)
+  - [Tools](#tools)
+  - [OpenCode config](#opencode-config)
+- [Agent workflow](#agent-workflow)
+- [Troubleshooting](#troubleshooting)
+
+## Architecture
 
 ```
-/media/SSD_1TB/git-my/Kronos
-├── Makefile              # make setup_env / up / logs / downs
-├── requirements.txt      # core deps (numpy, pandas, torch, einops, ...)
-├── webui/
-│   ├── app.py            # Flask app (port 7070)
-│   ├── requirements.txt  # flask, plotly, mcp, openai, ...
-│   ├── run.py            # alternative launcher (opens browser)
-│   └── start.sh          # startup shell script
-├── model/                # Kronos model package (Kronos, KronosTokenizer, KronosPredictor)
-├── finetune/             # finetuning pipeline
-├── examples/             # prediction example scripts
-└── data/                 # (optional) CSV/feather K-line data
+Web UI  http://127.0.0.1:7070          Flask dashboard + SQLite research DB
+   |
+REST API  http://127.0.0.1:7070/api/research/*   OpenAPI at /openapi.json
+   |
+MCP server  stdio or http://127.0.0.1:7071/mcp   webui.research_mcp (calls REST)
 ```
 
-## Make commands
+- The **REST API** is the source of truth. It accepts browser requests only when
+  the `Host` header is `localhost` or `127.0.0.1`.
+- The **MCP server** is a thin adapter over the REST API. A forecast started by
+  MCP appears in the same SQLite database and Web UI.
+- The **skill** (this file) tells an agent when and how to use those tools.
 
-Run these from the repo root (`/media/SSD_1TB/git-my/Kronos`):
+## Quick start
 
-| Command | What it does |
-|---------|--------------|
-| `make setup_env` | Creates the `.venv`, upgrades pip/build tooling, and installs `webui/requirements.txt` + `requirements.txt`. Runs once. |
-| `make up` | Starts `webui/app.py` in the background on `http://localhost:7070`. Logs go to `logs/webui.log`; PID to `logs/webui.pid`. Tells you if it's already running. |
-| `make logs` | Tails `logs/webui.log` so you can watch Flask request/output in real time (`Ctrl+C` to exit). |
-| `make downs` | Stops the running Web UI using the stored PID (falls back to `pkill -f webui/app.py`). |
-
-Quick start:
+Run from the repository root:
 
 ```sh
-cd /media/SSD_1TB/git-my/Kronos
-make setup_env   # one-time
-make up          # start web UI at http://localhost:7070
-make logs        # watch logs (optional)
-make downs       # stop when done
+make setup-env     # one-time: Python 3.12 venv + dependencies
+make up            # start dashboard on http://127.0.0.1:7070
+make logs          # follow logs (Ctrl+C to exit)
+make down          # stop dashboard
 ```
 
-Activate the venv manually if needed: `source .venv/bin/activate`
+Container alternative:
 
-## Web UI API
+```sh
+make container-up    # builds and serves http://localhost:7070
+make container-down
+```
 
-The Flask app runs on `http://127.0.0.1:7070` and only allows local (`localhost`/`127.0.0.1`) same-origin requests.
+Keep the dashboard running whenever using the REST API or MCP server.
 
-### Endpoints
+## Data sources and rules
 
-- `GET /` → redirects to `/legacy` (original file-based UI, `templates/index.html`)
-- `GET /api/available-models` → list of loadable models + `model_available` flag
-- `GET /api/model-status` → whether the Kronos model is available/loaded
-- `POST /api/load-model` → load a model. Body: `{ "model_key": "kronos-small", "device": "cpu" }`
-- `POST /api/load-data` → load a K-line data file. Body: `{ "file_path": "/path/to/data.csv" }`
-- `GET /api/data-files` → list available data files from the `data/` directory
-- `POST /api/predict` → run a forecast. Body:
+| Source | Meaning |
+| --- | --- |
+| `demo` | Synthetic prices, AAPL and other tickers, 2023-01-03 to 2025-12-31. No credentials. |
+| `alpaca` | Real SIP minute bars via Alpaca credentials; delayed 16 minutes. Requires `.secrets` or `APCA_API_KEY_ID` / `APCA_API_SECRET_KEY`. |
+| `csv` | Uploaded CSV (`timestamp` or `date`, `open`, `high`, `low`, `close`, `volume`). Requires `dataset_id` from `POST /uploads`. |
+
+Important constraints:
+
+- Stock forecasts require at least **32 input bars** (`MIN_FORECAST_INPUT_BARS`).
+  If fewer are available, call `check_forecast_availability` or the REST
+  `/forecasts/availability` endpoint and report the suggested cutoff.
+- `lookback` cannot exceed the model context length:
+  - `kronos-mini`: 2048
+  - `kronos-small`, `kronos-base`, `chronos-3-base`, `chronos-3-small`: 512
+  - `timesfm-3.0`: 2048 (requires `FORECAST_ANYTHING_TIMESFM=1` and optional deps)
+  - `tuned-<32 hex>`: fine-tuned model context (usually the base model's limit)
+- `mode: "replay"` requires `cutoff`; `mode: "latest"` must omit `cutoff`.
+- Demo history ends `2025-12-31`; a later replay cutoff returns an error.
+- `sample_count` is 1-20. Values above 1 request Monte Carlo samples and return
+  `p10`/`p90` bands per forecast point (Kronos only).
+- `adjustment` is `split` (default) or `raw`. CSV is always `raw`.
+- Every answer must state the **data source** and the **cutoff** used. Demo
+  prices are synthetic and not investment advice.
+- Never present a forecast as guaranteed; include the signal and score when
+  available.
+
+## REST API
+
+Base URL: `http://127.0.0.1:7070/api/research`
+
+- `GET /health` — lightweight readiness check.
+- `GET /config` — sources, intervals, models, defaults, Alpaca/TimesFM status.
+- `GET /openapi.json` — OpenAPI 3.1 document.
+- `GET /docs` — self-contained HTML API reference.
+
+### Market data
+
+- `GET /symbols?q=aapl` — search supported demo symbols.
+- `GET /history?symbol=AAPL&source=demo&interval=1d&start=2025-09-01&end=2025-09-30`
+  — bars, stats, indicators, events. Optional `adjustment`, `dataset_id`,
+  `total_intervals`, `include_indicator_warmup`.
+- `GET /history-range?interval=1d&end=2025-09-30&source=demo&total_intervals=100`
+  — suggested earliest start date.
+- `POST /indicators` — compute MACD/Bollinger for supplied closes.
+- `POST /uploads` — multipart CSV upload (`file`, `symbol`, `interval`), max 5 MB.
+
+### Forecasts
+
+- `POST /forecasts` — queue a run (HTTP 202). Body:
   ```json
   {
-    "file_path": "...",
+    "symbol": "AAPL",
+    "source": "demo",
+    "interval": "1d",
+    "mode": "replay",
+    "cutoff": "2025-09-30",
     "lookback": 400,
-    "pred_len": 120,
-    "temperature": 1.0,
-    "top_p": 0.9,
-    "sample_count": 1,
-    "start_date": "2024-01-01"   // optional custom window
+    "horizon": 5,
+    "model_key": "kronos-mini",
+    "sample_count": 1
   }
   ```
+- `POST /forecasts/availability` — same body shape; returns
+  `available_bars`, `minimum_bars`, `suggested_cutoff`.
+- `GET /forecasts/{run_id}` — poll until `state` is `completed` or `failed`.
+  Result fields include `cutoff`, `model`, `model_revision`, `history`,
+  `forecast[]` (`timestamp`, `close`, `baseline`, `actual`, `error`, optional
+  `p10`/`p90`), `signal` (`side`, `predicted_return`, thresholds), and `score`
+  (`model_mae`, `baseline_mae`, `comparable_bars`).
+- `GET /forecasts` — 12 most recent runs.
+- `GET /forecasts/{run_id}/predictions.csv?include_history=1` — CSV export.
+- `GET /forecasts/{run_id}/summary.csv|summary.json|settings.json` — exports.
 
-### Example: load model + predict with curl
+### Comparisons, backtests, and jobs
+
+- `POST /jobs/comparison` — body is a forecast request plus `model_keys` (2-6).
+- `POST /jobs/backtest` — body: `symbol`, `source`, `interval`, `model_keys`,
+  `start`, `end`, optional `lookback` (default 64), `horizon` (5), `stride` (5),
+  `adjustment`, `dataset_id`, thresholds, and `strategy`
+  (`fee_bps`, `slippage_bps`, `capital`, `threshold_bps`).
+- `POST /jobs/finetune` — fine-tune a Kronos checkpoint.
+- `GET /jobs?kind=comparison|backtest|finetune` — recent jobs.
+- `GET /jobs/{job_id}` — poll `state`, `progress`, and `result`.
+  - Comparison `result.models[]` each has `key`, `state`, and `result`.
+  - Backtest `result.models[]` each has `metrics[]`, `signal_summary`,
+    `predictions[]`, `signals[]`, and optional `strategy`.
+- `POST /jobs/{job_id}/cancel` — cancel queued/running job.
+- `POST /jobs/{job_id}/retry` — retry failed models in a comparison.
+- Exports: `/jobs/{job_id}/predictions.csv`, `summary.csv`, `summary.json`,
+  `settings.json`, `signal-summary.csv`, `report.json`.
+
+### Models
+
+- `GET /models` — fine-tuned model registry.
+- `GET /models/{model_key}`, `PATCH /models/{model_key}` (`{"published": true}`),
+  `DELETE /models/{model_key}`.
+
+### curl example
 
 ```sh
-# 1. Start the server
-make up
+curl -s http://127.0.0.1:7070/api/research/config
 
-# 2. See available models
-curl -s http://localhost:7070/api/available-models
+curl -s -X POST http://127.0.0.1:7070/api/research/forecasts \
+  -H 'Content-Type: application/json' \
+  -d '{"symbol":"AAPL","source":"demo","interval":"1d","mode":"replay",
+       "cutoff":"2025-09-30","lookback":400,"horizon":5,"model_key":"kronos-mini"}'
 
-# 3. Load a model (cpu)
-curl -s -X POST http://localhost:7070/api/load-model \
-  -H "Content-Type: application/json" \
-  -d '{"model_key":"kronos-small","device":"cpu"}'
-
-# 4. Run a prediction on a data file
-curl -s -X POST http://localhost:7070/api/predict \
-  -H "Content-Type: application/json" \
-  -d '{"file_path":"./data/XSHG_5min_600977.csv","lookback":400,"pred_len":120}'
+curl -s http://127.0.0.1:7070/api/research/forecasts/<run_id>
 ```
 
-Prediction results are saved to `webui/prediction_results/prediction_<timestamp>.json`.
+## MCP server
 
-## Programmatic usage (Python)
+Module: `webui.research_mcp`. Requires the dashboard to be running.
 
-Activate the venv, then:
+### Transports
 
-```python
-import sys, os
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from model import Kronos, KronosTokenizer, KronosPredictor
+Local stdio (recommended for desktop clients):
 
-tokenizer = KronosTokenizer.from_pretrained("NeoQuasar/Kronos-Tokenizer-base")
-model = Kronos.from_pretrained("NeoQuasar/Kronos-small")
-predictor = KronosPredictor(model, tokenizer, max_context=512, device="cpu")
-
-pred_df = predictor.predict(df=x_df, x_timestamp=x_ts, y_timestamp=y_ts,
-                            pred_len=120, T=1.0, top_p=0.9, sample_count=1)
+```sh
+./.venv/bin/python -m webui.research_mcp
 ```
 
-## Finetuning
+Loopback Streamable HTTP:
 
-The `finetune/` directory contains a Qlib-based pipeline:
-1. `finetune/config.py` — set paths (`qlib_data_path`, `dataset_path`, `save_path`, …)
-2. `finetune/qlib_data_preprocess.py` — prepare train/val/test pickles
-3. `finetune/train_tokenizer.py` — `torchrun --standalone --nproc_per_node=N finetune/train_tokenizer.py`
-4. `finetune/train_predictor.py` — same for the predictor
-5. `finetune/qlib_test.py --device cuda:0` — backtest
+```sh
+KRONOS_MCP_TOKEN='replace-with-a-long-random-token' \
+  ./.venv/bin/python -m webui.research_mcp --transport streamable-http
+```
 
-See the README "Finetuning on Your Own Data" section for details.
+- URL: `http://127.0.0.1:7071/mcp`
+- Set `KRONOS_DASHBOARD_URL` if the dashboard is not on port 7070.
+- Always set `KRONOS_MCP_TOKEN` before exposing the HTTP endpoint through a
+  tunnel or proxy; it requires `Authorization: Bearer <token>`.
+- The server refuses to bind a non-loopback `--host`.
+
+### Tools
+
+| Tool | Purpose |
+| --- | --- |
+| `get_config` | Dashboard defaults, sources, models, provider status. |
+| `list_models` | Built-in/published models and full fine-tuned registry. |
+| `search_symbols(query)` | Search supported demo tickers. |
+| `get_history(symbol, start, end, ...)` | Coverage, stats, 5 latest bars. |
+| `get_indicators(symbol, start, end, ...)` | Latest MACD, Bollinger, volume. |
+| `get_history_range(interval, end, ...)` | Suggested start date for a bar budget. |
+| `check_forecast_availability(...)` | Available bars and suggested cutoff. |
+| `start_forecast(...)` | Queue a forecast (supports `sample_count`, thresholds). |
+| `list_forecasts()` | Recent forecast runs. |
+| `get_run(run_id)` | Poll a forecast run; omits bulky history. |
+| `start_comparison(symbol, model_keys, ...)` | Queue a 2-6 model comparison. |
+| `start_backtest(symbol, model_keys, start, end, ...)` | Queue a walk-forward backtest. |
+| `list_jobs(kind?)` | Recent jobs. |
+| `get_job(job_id, include_predictions?)` | Poll a job; predictions omitted by default. |
+| `cancel_job(job_id)` | Cancel a queued/running job. |
+| `retry_comparison(job_id)` | Retry failed models in a comparison. |
+
+### OpenCode config
+
+```json
+{
+  "mcp": {
+    "servers": {
+      "kronos": {
+        "type": "local",
+        "command": ["./.venv/bin/python", "-m", "webui.research_mcp"],
+        "protocol": "legacy",
+        "codemode": false
+      }
+    }
+  }
+}
+```
+
+Claude and ChatGPT setup instructions are in
+[`docs/chatgpt-claude-setup.md`](../../../docs/chatgpt-claude-setup.md).
+
+## Agent workflow
+
+1. Confirm the dashboard is running (`GET /health` or `get_config`).
+2. Resolve the request:
+   - Unknown ticker → `search_symbols`.
+   - Short or missing history → `check_forecast_availability` and report
+     `suggested_cutoff` instead of guessing.
+   - Comparison → `start_comparison`; walk-forward evaluation → `start_backtest`.
+3. Queue the run/job, then poll `get_run` / `get_job` with a short delay until
+   `state` is terminal. Do not loop tightly.
+4. Report:
+   - source label (`Demo · synthetic prices`, `Alpaca · SIP · delayed`, or
+     `Uploaded CSV`), effective cutoff, model name/revision;
+   - final predicted close, predicted return, and signal (`Buy`/`Sell`/`Hold`);
+   - for replays/backtests, MAE vs the last-value baseline and sample size;
+   - for Monte Carlo, p10/p90 range;
+   - any failed models in a comparison.
+5. Include the dashboard link (`chart_url`) when returning a saved run.
+
+Reproducible demo recipe:
+
+```text
+AAPL, source=demo, interval=1d, mode=replay, cutoff=2025-09-30,
+lookback=400, horizon=5, model_key=kronos-mini
+```
+
+For a complete all-model TQQQ comparison with Alpaca data, prompts, and real
+results, see
+[`docs/tqqq-forecast-walkthrough.md`](../../../docs/tqqq-forecast-walkthrough.md).
 
 ## Troubleshooting
 
-- **`make setup_env` fails on `metadata-generation-failed` / pandas**: the project's requirement files had a yanked `pandas==2.2.2` and a duplicate `pandas` entry; these were relaxed to `pandas>=2.2.2` and deduplicated. Re-run `make setup_env`.
-- **`python3 -m venv` fails with "ensurepip is not available"**: install the venv package, e.g. `sudo apt-get install python3.12-venv`, then re-run.
-- **Port 7070 already in use**: another process is holding the port. Stop it or run `make downs` then `make up`.
-- **Model not available**: the `model/` package must be importable (run from repo root so `sys.path` resolves it). If missing, the UI falls back to simulated data.
-
-## Notes
-
-- The app is bound to `127.0.0.1` only (localhost). To expose it beyond this machine, change `host="127.0.0.1"` → `host="0.0.0.0"` in `webui/app.py` and adjust the `require_local_browser` middleware, plus open/tunnel port 7070.
-- `.venv` and `logs/` are already in `.gitignore` and won't be committed.
+- **403 "available on the local machine"** — the REST API was called with a
+  non-localhost `Host` header. Use `http://127.0.0.1:7070` or
+  `http://localhost:7070`, or run MCP locally and tunnel the MCP endpoint.
+- **400 validation error** — check dates, `mode`/`cutoff` pairing, model context
+  length, and CSV `dataset_id`.
+- **"Found N of M input bars"** — not enough history. Use a later cutoff,
+  shorter interval, `allow_short_lookback`, or another source.
+- **MCP cannot reach API** — start the dashboard (`make up`) or set
+  `KRONOS_DASHBOARD_URL`.
+- **Chronos/TimesFM unavailable** — install optional runtimes:
+  `make setup-chronos` / `make setup-timesfm` (see `webui/README.md`).
+- **First forecast is slow** — checkpoints download from Hugging Face on first
+  use and are cached locally.

@@ -7,8 +7,11 @@ PORT ?= 7070
 BENCHMARK_VENV ?= env/benchmarks
 FEV_VENV ?= env/benchmark-fev
 CHRONOS_VENV ?= env/chronos
+IMAGE ?= kronos-webui
+CONTAINER ?= kronos-webui
+DATA_VOLUME ?= kronos-webui-data
 
-.PHONY: help setup-env setup-timesfm setup-chronos setup-benchmarks download-models up logs down
+.PHONY: help setup-env setup-timesfm setup-chronos setup-benchmarks download-models up logs down container-base container-build container-up container-down
 
 ifneq ($(strip $(REQUESTS_CA_BUNDLE)),)
 # uv uses SSL_CERT_FILE for a custom CA bundle.
@@ -21,10 +24,14 @@ help:
 		'make setup-chronos  Install the optional Amazon Chronos environment' \
 		'make setup-benchmarks  Install the optional public benchmark environment' \
 		'make download-models  Cache all public model checkpoints and tokenizers' \
-		'make up         Start the Forecast Anything WebUI in the background (installs TimesFM if needed)' \
-		'make logs       Follow the WebUI log (Ctrl+C to stop following)' \
-		'make down       Stop the WebUI started by make up' \
-		'make help       Show these commands' \
+		'make up           Start the WebUI container on http://localhost:7070' \
+		'make container-up Start the WebUI container on http://localhost:7070' \
+		'make local-up     Start the WebUI locally (non-container)' \
+		'make local-down   Stop the locally running WebUI instance' \
+		'make down         Stop the WebUI container' \
+		'make logs         Follow the WebUI container logs (Ctrl+C to exit)' \
+		'make build        Build the WebUI container image from the small base image' \
+		'make help         Show these commands' \
 		'' 'Default environment: .venv. Override with VENV or PYTHON.' 'Optional: make up PORT=7071'
 
 setup-env:
@@ -61,7 +68,23 @@ setup-benchmarks:
 	@if [ ! -f "$(FEV_VENV)/pyvenv.cfg" ]; then "$(UV)" venv --python "$(BENCHMARK_VENV)/bin/python" "$(FEV_VENV)"; fi
 	@"$(UV)" pip install --python "$(FEV_VENV)/bin/python" 'datasets==5.2.0' 'fev @ git+https://github.com/autogluon/fev.git@34611b2eca06541dd823888093f68e354ef1ced1'
 
-up:
+up: container-up
+	@printf '%s\n' "Forecast Anything WebUI container is running at http://localhost:$(PORT)"
+
+down:
+	@docker stop $(CONTAINER) >/dev/null 2>&1 || true
+	@docker rm $(CONTAINER) >/dev/null 2>&1 || true
+
+build: container-build
+	@echo 'Container image built: $(IMAGE):latest'
+
+logs:
+	@docker logs -f $(CONTAINER)
+
+# --- Local (non-container) operation ------------------------------------------
+# Runs the WebUI directly in the local Python environment.
+# Use this if you do not want to use Docker.
+local-up:
 	@if ! "$(PYTHON)" -c "import timesfm3" 2>/dev/null; then \
 		echo "🔧 Installing TimesFM dependencies (timesfm[torch]==3.0.2)..."; \
 		command -v "$(UV)" >/dev/null 2>&1 || { printf '%s\n' 'Install uv first: https://docs.astral.sh/uv/getting-started/installation/' >&2; exit 1; }; \
@@ -69,8 +92,41 @@ up:
 	fi
 	FORECAST_ANYTHING_TIMESFM=1 FORECAST_ANYTHING_TIMESFM_BACKEND=torch "$(PYTHON)" -m webui.manage up "$(PORT)"
 
-logs:
-	@"$(PYTHON)" -m webui.manage logs "$(PORT)"
+local-down:
+	-pkill -f "webui.manage up $(PORT)" || true
 
-down:
-	@"$(PYTHON)" -m webui.manage down "$(PORT)"
+# --- Containers -------------------------------------------------------------
+# The image uses python:3.12-slim-bookworm (the smallest official base that
+# can run CPU PyTorch) and installs CPU-only torch wheels.
+container-base:
+	docker build --target base -t $(IMAGE)-base:latest .
+
+container-build:
+	docker build --target runtime -t $(IMAGE):latest .
+
+container-up: container-build
+	-docker stop $(CONTAINER) >/dev/null 2>&1 || true
+	-docker kill $(CONTAINER) >/dev/null 2>&1 || true
+	-sleep 1
+	-docker rm $(CONTAINER) >/dev/null 2>&1 || true
+	@if [ -f .secrets ]; then \
+		docker run --rm -d --name $(CONTAINER) \
+			-p 127.0.0.1:$(PORT):$(PORT) \
+			-e KRONOS_PORT=$(PORT) \
+			-e KRONOS_DASHBOARD_URL=http://127.0.0.1:$(PORT) \
+			-v $$(pwd)/.secrets:/app/.secrets:ro \
+			-v $(DATA_VOLUME):/data \
+			$(IMAGE):latest; \
+	else \
+		docker run --rm -d --name $(CONTAINER) \
+			-p 127.0.0.1:$(PORT):$(PORT) \
+			-e KRONOS_PORT=$(PORT) \
+			-e KRONOS_DASHBOARD_URL=http://127.0.0.1:$(PORT) \
+			-v $(DATA_VOLUME):/data \
+			$(IMAGE):latest; \
+	fi
+	@printf '%s\n' "Forecast Anything WebUI container is running at http://localhost:$(PORT)"
+
+container-down:
+	-docker stop $(CONTAINER)
+

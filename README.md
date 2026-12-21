@@ -50,6 +50,27 @@
 
 </div>
 
+## Table of contents
+
+- [📰 News](#-news)
+- [📜 Introduction](#-introduction)
+- [✨ Live Demo](#-live-demo)
+- [📦 Model Zoo](#-model-zoo)
+- [🚀 Getting Started](#-getting-started)
+  - [Installation](#installation)
+  - [Container](#container)
+  - [Agent skill, MCP, and REST API](#agent-skill-mcp-and-rest-api)
+  - [📈 Making Forecasts](#-making-forecasts)
+- [🔧 Finetuning on Your Own Data (A-Share Market Example)](#-finetuning-on-your-own-data-a-share-market-example)
+  - [Prerequisites](#prerequisites)
+  - [Step 1: Configure Your Experiment](#step-1-configure-your-experiment)
+  - [Step 2: Prepare the Dataset](#step-2-prepare-the-dataset)
+  - [Step 3: Run the Finetuning](#step-3-run-the-finetuning)
+  - [Step 4: Evaluate with Backtesting](#step-4-evaluate-with-backtesting)
+  - [💡 From Demo to Production: Important Considerations](#-from-demo-to-production-important-considerations)
+- [📖 Citation](#-citation)
+- [📜 License](#-license)
+
 ## 📰 News
 *   🚩 **[2025.11.10]** Kronos has been accpeted by AAAI 2026.
 *   🚩 **[2025.08.17]** We have released the scripts for fine-tuning! Check them out to adapt Kronos to your own tasks.
@@ -92,6 +113,29 @@ We release a family of pre-trained models with varying capacities to suit differ
 ```shell
 pip install -r requirements.txt
 ```
+
+### Container
+
+The Forecast Anything WebUI can run in a small, unprivileged container:
+
+```shell
+make container-up      # builds and serves http://localhost:7070
+make container-down
+```
+
+See [`docs/container.md`](docs/container.md) for base-image details, persistence,
+and optional TimesFM/Chronos runtimes.
+
+### Agent skill, MCP, and REST API
+
+The stock forecast UI is also available to agents through the local REST API
+(`/api/research/*`, OpenAPI at `/api/research/openapi.json` and docs at
+`/api/research/docs`) and the MCP server (`python -m webui.research_mcp`).
+The agent skill lives at [`.opencode/skills/kronos/SKILL.md`](.opencode/skills/kronos/SKILL.md).
+Claude and ChatGPT setup instructions are in
+[`docs/chatgpt-claude-setup.md`](docs/chatgpt-claude-setup.md). A step-by-step all-model
+TQQQ comparison walkthrough is in
+[`docs/tqqq-forecast-walkthrough.md`](docs/tqqq-forecast-walkthrough.md).
 
 ### 📈 Making Forecasts
 

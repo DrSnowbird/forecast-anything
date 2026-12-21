@@ -1,0 +1,23 @@
+services:
+  webui:
+    build:
+      context: .
+      target: runtime
+    image: kronos-webui:latest
+    container_name: kronos-webui
+    # Publish on host loopback only: the app rejects non-localhost hosts.
+    ports:
+      - "127.0.0.1:${PORT:-7070}:7070"
+    volumes:
+      # Research SQLite database + Hugging Face model cache.
+      - kronos-data:/data
+    environment:
+      KRONOS_PORT: "7070"
+      # Uncomment to enable TimesFM (requires an image built with
+      # --build-arg INSTALL_TIMESFM=1).
+      # FORECAST_ANYTHING_TIMESFM: "1"
+      # FORECAST_ANYTHING_TIMESFM_BACKEND: "torch"
+    restart: unless-stopped
+
+volumes:
+  kronos-data:

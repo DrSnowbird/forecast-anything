@@ -25,7 +25,7 @@ REPLAY = {
 
 
 class FixtureForecaster:
-    def __call__(self, history, timestamps, model_key):
+    def __call__(self, history, timestamps, model_key, sample_count=1):
         model_offset = list(AVAILABLE_MODELS).index(model_key)
         return history.close.iloc[-1] + model_offset + np.arange(len(timestamps)) / 10
 
@@ -200,7 +200,7 @@ def test_forecast_uses_sparse_csv_history_and_reports_a_true_shortfall(service):
         assert settings["input_rows"] == 393 and settings["allow_short_lookback"] is True
 
         comparison = client.post("/api/research/jobs/comparison", json=payload | {
-            "model_keys": ["kronos-mini", "kronos-base"],
+            "model_keys": ["kronos-small", "kronos-base"],
         })
         assert comparison.status_code == 202
         result = wait_for_experiment(service, comparison.json["id"])
@@ -317,14 +317,26 @@ def test_alpaca_history_rejects_oversized_queries_before_download(service, monke
         assert "8,000 regular-session bars" in result.json["error"]
 
 
+def test_rest_api_metadata_and_docs(service):
+    with app.test_client() as client:
+        assert client.get("/api/research/health").json == {"status": "ok"}
+        spec = client.get("/api/research/openapi.json").json
+        assert spec["openapi"] == "3.1.0"
+        assert "/api/research/forecasts" in spec["paths"]
+        assert "/api/research/jobs/comparison" in spec["paths"]
+        assert "ForecastRequest" in spec["components"]["schemas"]
+        docs = client.get("/api/research/docs")
+        assert docs.status_code == 200 and b"Forecast Anything Stock API" in docs.data
+
+
 def test_dashboard_history_and_saved_run(service):
     with app.test_client() as client:
         assert b"Forecast Anything" in client.get("/").data
         assert client.get("/assets/plotly.min.js").status_code == 200
         assert client.get("/api/research/config").json["default_source"] == "demo"
         settings = client.get("/api/research/config").json
-        assert settings["default_model"] == "kronos-mini"
-        assert settings["models"]["kronos-mini"]["context_length"] == 2048
+        assert settings["default_model"] == "timesfm-3.0"
+        assert settings["models"]["kronos-small"]["context_length"] == 512
         result = client.get("/api/research/history", query_string={
             "source": "demo", "symbol": "aapl", "interval": "1h",
             "start": "2025-11-27", "end": "2025-11-28", "include_indicator_warmup": "true",
@@ -416,7 +428,7 @@ def test_model_selection_controls_context_checkpoint_and_saved_identity(service)
             "model_key": "kronos-base", "lookback": 600,
         }).status_code == 400
         queued_mini = client.post("/api/research/forecasts", json=REPLAY | {
-            "model_key": "kronos-mini", "lookback": 600,
+            "model_key": "kronos-small", "lookback": 400,
         }).json
         queued_base = client.post("/api/research/forecasts", json=REPLAY | {"model_key": "kronos-base"}).json
         assert queued_mini["id"] != queued_base["id"]
@@ -427,8 +439,8 @@ def test_model_selection_controls_context_checkpoint_and_saved_identity(service)
                 break
             time.sleep(.025)
         assert mini["state"] == base["state"] == "completed"
-        assert len(mini["result"]["history"]) == 600
-        assert mini["result"]["tokenizer"] == "NeoQuasar/Kronos-Tokenizer-2k"
+        assert len(mini["result"]["history"]) == 400
+        assert mini["result"]["tokenizer"] == "NeoQuasar/Kronos-Tokenizer-base"
         assert base["result"]["model_revision"] == AVAILABLE_MODELS["kronos-base"]["model_revision"]
         assert mini["result"]["forecast"][0]["close"] != base["result"]["forecast"][0]["close"]
 
@@ -625,7 +637,7 @@ def test_stock_replay_settings_export_cutoff_adjustment(service):
 
         manual = "2025-09-25"
         response = client.post("/api/research/jobs/comparison", json=REPLAY | {
-            "model_keys": ["kronos-mini", "kronos-base"],
+            "model_keys": ["kronos-small", "kronos-base"],
             "cutoff_adjustment": {"original_cutoff": manual, "automatic": False},
         })
         assert response.status_code == 202, response.json
@@ -643,16 +655,16 @@ def test_forecast_comparison_retries_failed_model_on_same_inputs(service, monkey
     completed_inputs = []
     original = service.forecaster
 
-    def first_pass(history, stamps, key):
+    def first_pass(history, stamps, key, sample_count=1):
         if key == "kronos-base":
             raise RuntimeError("Fixture checkpoint is unavailable")
         completed_inputs.append((tuple(history.index), tuple(stamps)))
-        return original(history, stamps, key)
+        return original(history, stamps, key, sample_count=sample_count)
 
     monkeypatch.setattr(service, "forecaster", first_pass)
     with app.test_client() as client:
         response = client.post("/api/research/jobs/comparison", json=REPLAY | {
-            "model_key": "kronos-mini", "model_keys": ["kronos-mini", "kronos-base"],
+            "model_key": "kronos-small", "model_keys": ["kronos-small", "kronos-base"],
         })
         assert response.status_code == 202, response.json
         job_id = response.json["id"]
@@ -661,10 +673,11 @@ def test_forecast_comparison_retries_failed_model_on_same_inputs(service, monkey
         export_url = f"/api/research/jobs/{job_id}/predictions.csv"
         partial = client.get(export_url)
         rows = list(csv.DictReader(io.StringIO(partial.get_data(as_text=True))))
-        assert len(rows) == 5 and {row["model"] for row in rows} == {"kronos-mini"}
+        assert len(rows) == 5 and {row["model"] for row in rows} == {"kronos-small"}
         monkeypatch.setattr(service, "forecast_inputs", lambda _: pytest.fail("Retry fetched new forecast inputs"))
-        monkeypatch.setattr(service, "forecaster", lambda history, stamps, key: (
-            completed_inputs.append((tuple(history.index), tuple(stamps))) or original(history, stamps, key)
+        monkeypatch.setattr(service, "forecaster", lambda history, stamps, key, sample_count=1: (
+            completed_inputs.append((tuple(history.index), tuple(stamps)))
+            or original(history, stamps, key, sample_count=sample_count)
         ))
         assert client.post(f"/api/research/jobs/{job_id}/retry").status_code == 202
         second = wait_for_experiment(service, job_id)
@@ -674,7 +687,7 @@ def test_forecast_comparison_retries_failed_model_on_same_inputs(service, monkey
         assert two["result"]["score"]["comparable_bars"] == 5
         exported = client.get(export_url)
         rows = list(csv.DictReader(io.StringIO(exported.get_data(as_text=True))))
-        assert len(rows) == 10 and {row["model"] for row in rows} == {"kronos-mini", "kronos-base"}
+        assert len(rows) == 10 and {row["model"] for row in rows} == {"kronos-small", "kronos-base"}
         combined = client.get(export_url + "?include_history=1")
         rows = list(csv.DictReader(io.StringIO(combined.get_data(as_text=True))))
         history = [row for row in rows if row["row_type"] == "historical"]
@@ -684,7 +697,7 @@ def test_forecast_comparison_retries_failed_model_on_same_inputs(service, monkey
         assert side_by_side.status_code == 200
         rows = list(csv.DictReader(io.StringIO(side_by_side.get_data(as_text=True))))
         assert len({row["timestamp"] for row in rows}) == len(rows) == len(history) + 5
-        assert rows[0]["row_type"] == "historical" and rows[0]["forecast_kronos-mini"] == ""
+        assert rows[0]["row_type"] == "historical" and rows[0]["forecast_kronos-small"] == ""
         assert rows[-1]["row_type"] == "forecast"
         for entry in (one, two):
             model = entry["key"]
@@ -700,10 +713,10 @@ def test_forecast_comparison_retries_failed_model_on_same_inputs(service, monkey
         assert summary.status_code == 200
         rows = list(csv.DictReader(io.StringIO(summary.get_data(as_text=True))))
         assert [(row["model"], row["scored_rows"]) for row in rows] == [
-            ("kronos-mini", "5"), ("kronos-base", "5"), ("last-value-baseline", "5"),
+            ("kronos-small", "5"), ("kronos-base", "5"), ("last-value-baseline", "5"),
         ]
         table_rows = client.get(f"/api/research/jobs/{job_id}/summary.json").json
-        assert [row["model"] for row in table_rows] == ["kronos-mini", "kronos-base", "last-value-baseline"]
+        assert [row["model"] for row in table_rows] == ["kronos-small", "kronos-base", "last-value-baseline"]
         assert [row["rmse"] for row in table_rows] == [float(row["rmse"]) for row in rows]
         settings = client.get(f"/api/research/jobs/{job_id}/settings.json").json
         assert [(model["key"], model["revision"]) for model in settings["models"]] == [
@@ -715,7 +728,7 @@ def test_forecast_comparison_retries_failed_model_on_same_inputs(service, monkey
 def test_walk_forward_backtest_saves_predicted_and_executed_prices(service, monkeypatch):
     seen = []
 
-    def forecast(history, stamps, key):
+    def forecast(history, stamps, key, sample_count=1):
         seen.append((history.index[-1], stamps[0], len(history)))
         return np.full(len(stamps), history.close.iloc[-1] * 1.02)
 
@@ -723,7 +736,7 @@ def test_walk_forward_backtest_saves_predicted_and_executed_prices(service, monk
     with app.test_client() as client:
         response = client.post("/api/research/jobs/backtest", json={
             "source": "demo", "symbol": "AAPL", "interval": "1d", "start": "2025-10-01", "end": "2025-10-10",
-            "lookback": 32, "horizon": 2, "stride": 1, "model_keys": ["kronos-mini"],
+            "lookback": 32, "horizon": 2, "stride": 1, "model_keys": ["kronos-small"],
             "strategy": {"fee_bps": 10, "slippage_bps": 5},
         })
         assert response.status_code == 202, response.json
@@ -742,9 +755,9 @@ def test_walk_forward_backtest_saves_predicted_and_executed_prices(service, monk
 
 
 def test_stock_replay_and_backtest_share_signals_and_sell_exits_on_next_open(service, monkeypatch):
-    def forecast(history, stamps, model):
+    def forecast(history, stamps, model, sample_count=1):
         day = history.index[-1].day
-        move = ({1: .02, 2: -.03}.get(day, .005) if model == "kronos-mini" else -.03)
+        move = ({1: .02, 2: -.03}.get(day, .005) if model == "kronos-small" else -.03)
         points = np.full(len(stamps), history.close.iloc[-1] * .9)
         points[-1] = history.close.iloc[-1] * (1 + move)
         return points
@@ -752,12 +765,12 @@ def test_stock_replay_and_backtest_share_signals_and_sell_exits_on_next_open(ser
     monkeypatch.setattr(service, "forecaster", forecast)
     options = {"source": "demo", "symbol": "AAPL", "interval": "1d", "lookback": 32, "horizon": 3,
                "buy_threshold_bps": 150, "sell_threshold_bps": 250}
-    replay = service.forecast(ForecastQuery(**options, model_key="kronos-mini", cutoff=date(2025, 10, 1)))
-    latest = service.forecast(ForecastQuery(**options, model_key="kronos-mini", mode="latest", as_of=replay["cutoff"]))
+    replay = service.forecast(ForecastQuery(**options, model_key="kronos-small", cutoff=date(2025, 10, 1)))
+    latest = service.forecast(ForecastQuery(**options, model_key="kronos-small", mode="latest", as_of=replay["cutoff"]))
     assert latest["signal"] == replay["signal"]
     with app.test_client() as client:
         comparison = client.post("/api/research/jobs/comparison", json=options | {
-            "mode": "replay", "cutoff": "2025-10-01", "model_keys": ["kronos-mini", "kronos-base"],
+            "mode": "replay", "cutoff": "2025-10-01", "model_keys": ["kronos-small", "kronos-base"],
         })
         assert comparison.status_code == 202, comparison.json
         compared = wait_for_experiment(service, comparison.json["id"])
@@ -765,7 +778,7 @@ def test_stock_replay_and_backtest_share_signals_and_sell_exits_on_next_open(ser
         assert [model["result"]["signal"]["side"] for model in compared["result"]["models"]] == ["Buy", "Sell"]
         url = f"/api/research/jobs/{compared['id']}/predictions.csv?layout=wide"
         wide_rows = list(csv.DictReader(io.StringIO(client.get(url).get_data(as_text=True))))
-        for model, side, predicted_return in (("kronos-mini", "Buy", 2), ("kronos-base", "Sell", -3)):
+        for model, side, predicted_return in (("kronos-small", "Buy", 2), ("kronos-base", "Sell", -3)):
             assert all(row[f"signal_{model}"] == "" for row in wide_rows[:-1])
             terminal = wide_rows[-1]
             assert terminal[f"signal_{model}"] == side
@@ -776,7 +789,7 @@ def test_stock_replay_and_backtest_share_signals_and_sell_exits_on_next_open(ser
         assert (settings["buy_threshold_bps"], settings["sell_threshold_bps"]) == (150, 250)
 
         submitted = client.post("/api/research/jobs/backtest", json=options | {
-            "start": "2025-10-01", "end": "2025-10-10", "stride": 1, "model_keys": ["kronos-mini", "kronos-base"],
+            "start": "2025-10-01", "end": "2025-10-10", "stride": 1, "model_keys": ["kronos-small", "kronos-base"],
             "strategy": {"fee_bps": 10, "slippage_bps": 5},
         })
         assert submitted.status_code == 202, submitted.json
@@ -827,13 +840,13 @@ def test_finetune_registers_checkpoint_and_queues_held_out_backtest(service, mon
 
     def train(query, base, training_bars, validation_bars, destination, progress):
         assert training_bars.index[-1] < validation_bars.index[0]
-        assert base["name"] == "Kronos-mini"
+        assert base["name"] == "Kronos-small"
         destination.mkdir(parents=True)
         progress("Fixture", 1, 1, {"losses": [{"epoch": 1, "train": 1.0, "validation": 1.1}]})
         return [{"epoch": 1, "train": 1.0, "validation": 1.1}], "cpu"
 
     monkeypatch.setattr(training, "train_predictor", train)
-    monkeypatch.setattr(service, "forecaster", lambda history, stamps, key: np.repeat(history.close.iloc[-1], len(stamps)))
+    monkeypatch.setattr(service, "forecaster", lambda history, stamps, key, sample_count=1: np.repeat(history.close.iloc[-1], len(stamps)))
     with app.test_client() as client:
         query = {
             "source": "demo", "symbol": "AAPL", "name": "Daily test", "interval": "1d",
@@ -849,10 +862,10 @@ def test_finetune_registers_checkpoint_and_queues_held_out_backtest(service, mon
         model_key = job["result"]["model_key"]
         assert model_key not in service.info()["models"]
         assert client.patch(f"/api/research/models/{model_key}", json={"published": True}).status_code == 200
-        assert service.info()["models"][model_key]["name"] == "Kronos-mini · AAPL 1d · Daily test"
+        assert service.info()["models"][model_key]["name"] == "Kronos-small · AAPL 1d · Daily test"
         backtest = wait_for_experiment(service, job["result"]["backtest_id"])
         assert backtest["state"] == "completed", backtest
-        assert backtest["request"]["model_keys"] == [model_key, "kronos-mini"]
+        assert backtest["request"]["model_keys"] == [model_key, "kronos-small"]
         assert client.post("/api/research/forecasts", json=REPLAY | {"model_key": model_key}).status_code == 202
         assert client.post("/api/research/forecasts", json=REPLAY | {
             "model_key": model_key, "cutoff": "2025-06-01",
@@ -892,8 +905,8 @@ def test_delete_tuned_model_removes_checkpoint_and_keeps_run_history(service, mo
 
     key = "tuned-" + "1" * 32
     model = {
-        **AVAILABLE_MODELS["kronos-mini"], "model_id": key, "model_revision": "1" * 32,
-        "name": "Fixture tuned mini", "base_model": "kronos-mini", "interval": "1d",
+        **AVAILABLE_MODELS["kronos-small"], "model_id": key, "model_revision": "1" * 32,
+        "name": "Fixture tuned mini", "base_model": "kronos-small", "interval": "1d",
         "symbol": "AAPL", "validation_end": "2025-05-30",
     }
     checkpoint = service.root / "checkpoints" / key
@@ -903,7 +916,7 @@ def test_delete_tuned_model_removes_checkpoint_and_keeps_run_history(service, mo
         db.execute("INSERT INTO tuned_models VALUES (?, ?)", (key, json.dumps(model)))
     release = threading.Event()
 
-    def predict(history, stamps, model_key):
+    def predict(history, stamps, model_key, sample_count=1):
         assert release.wait(5)
         return np.repeat(history.close.iloc[-1], len(stamps))
 
@@ -948,7 +961,7 @@ def test_timesfm_stock_comparison_and_series_replay(service, monkeypatch):
     with app.test_client() as client:
         assert client.get("/api/research/config").json["models"]["timesfm-3.0"]["description"] == "Close only"
         job = client.post("/api/research/jobs/comparison", json=REPLAY | {
-            "model_keys": ["kronos-mini", "timesfm-3.0"], "lookback": 32,
+            "model_keys": ["kronos-small", "timesfm-3.0"], "lookback": 32,
         })
         result = wait_for_experiment(service, job.json["id"])["result"]["models"]
         left, right = (item["result"] for item in result)
@@ -962,7 +975,7 @@ def test_timesfm_stock_comparison_and_series_replay(service, monkeypatch):
         assert len({row["timestamp"] for row in rows}) == len(rows) == len(right["history"]) + len(right["forecast"])
         for interval in ("p10", "p90"):
             assert rows[0][f"{interval}_timesfm-3.0"] == ""
-            assert rows[-1][f"{interval}_kronos-mini"] == ""
+            assert rows[-1][f"{interval}_kronos-small"] == ""
             assert float(rows[-1][f"{interval}_timesfm-3.0"]) == right["forecast"][-1][interval]
 
         data = pd.DataFrame({
@@ -1227,7 +1240,7 @@ def test_stock_finetune_registry_publication_controls_both_workflows(service, mo
         return [{"epoch": 1, "train": .25, "validation": .3}], "cpu"
 
     monkeypatch.setattr(training, "train_predictor", fit)
-    monkeypatch.setattr(service, "forecaster", lambda history, stamps, key: np.repeat(history.close.iloc[-1], len(stamps)))
+    monkeypatch.setattr(service, "forecaster", lambda history, stamps, key, sample_count=1: np.repeat(history.close.iloc[-1], len(stamps)))
     bars = service.market.bars("demo", "AAPL", "1d", date(2024, 1, 1), date(2025, 12, 31))
     filename = "AAPL_1d_2024-01-01_2025-12-31.csv"
     with app.test_client() as client:
@@ -1249,13 +1262,13 @@ def test_stock_finetune_registry_publication_controls_both_workflows(service, mo
         assert child["state"] == "completed", child
         url = f"/api/research/models/{key}"
         summary = client.get(url).json
-        assert summary["name"] == "Kronos-mini · AAPL · Run 1"
+        assert summary["name"] == "Kronos-small · AAPL · Run 1"
         assert summary["dataset_name"] == filename and summary["source_path"].endswith(filename)
         assert summary["created_at"] and not summary["published"]
-        assert summary["base_model"]["key"] == "kronos-mini"
+        assert summary["base_model"]["key"] == "kronos-small"
         assert key not in client.get("/api/research/config").json["models"]
         forecast = settings | {"mode": "replay", "cutoff": "2025-09-30", "model_key": key}
-        comparison = settings | {"start": "2025-09-01", "end": "2025-09-30", "model_keys": [key, "kronos-mini"]}
+        comparison = settings | {"start": "2025-09-01", "end": "2025-09-30", "model_keys": [key, "kronos-small"]}
         assert client.post("/api/research/forecasts", json=forecast).status_code == 409
         assert client.post("/api/research/jobs/backtest", json=comparison).status_code == 409
         assert client.patch(url, json={"published": True}).json["published"]

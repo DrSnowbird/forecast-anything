@@ -23,7 +23,10 @@ from .market_data import (
     ALPACA_HISTORY_START, ALPACA_PAGE_LIMIT, DEMO_END, DEMO_START, INTERVALS, NY, PRICE_COLUMNS, MarketData, ResearchError,
     bar_records, bar_windows, completed_session_bar_counts, context_start, parse_symbol, schedule,
 )
-from .model_catalog import AVAILABLE_MODELS, CHRONOS_MODELS, DEFAULT_MODEL, WEB_DEFAULT_MODEL
+from .model_catalog import (
+    AVAILABLE_MODELS, CHRONOS_MODELS, DEFAULT_MODEL, WEB_DEFAULT_MODEL,
+    default_models_config,
+)
 from .series_models import dataset_short_name
 from .timesfm import TIMESFM_KEY, TIMESFM_MODEL, TimesFMForecaster
 
@@ -446,6 +449,7 @@ class ResearchService:
         models = {**AVAILABLE_MODELS, **tuned}
         if not timesfm_status:
             models[TIMESFM_KEY] = self.resolve_model(TIMESFM_KEY)
+        defaults = default_models_config()
         return {
             "sources": SOURCE_LABELS, "alpaca_ready": self.market.alpaca_ready,
             "alpaca_error": self.market.credential_error,
@@ -453,7 +457,11 @@ class ResearchService:
             "alpaca_history_start": ALPACA_HISTORY_START.isoformat(),
             "demo_end": DEMO_END.isoformat(), "today": self.market.now().tz_convert(NY).date().isoformat(),
             "intervals": list(INTERVALS),
-            "default_model": WEB_DEFAULT_MODEL, "models": models, "timesfm_status": timesfm_status,
+            "default_model": WEB_DEFAULT_MODEL, "default_models": defaults["default_models"],
+            "gpu_available": defaults["gpu_available"],
+            "recommended_default_models": defaults["recommended_default_models"],
+            "default_model_configs": defaults["models"],
+            "models": models, "timesfm_status": timesfm_status,
         }
 
     @staticmethod
@@ -580,6 +588,8 @@ class ResearchService:
         for name in ("buy_threshold_bps", "sell_threshold_bps"):
             if getattr(query, name) == DEFAULT_SIGNAL_THRESHOLD_BPS:
                 omitted.add(name)
+        if query.sample_count == 1:
+            omitted.add("sample_count")
         serialized = query.model_dump_json(exclude=omitted)
         # Preserve existing run IDs when the request uses the original defaults.
         identity = query.model_dump_json(exclude=omitted | {"model_key"}) if query.model_key == DEFAULT_MODEL else serialized

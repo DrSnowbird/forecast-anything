@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forecast Anything Stock API</title>
+  <style>
+    :root { color-scheme: light dark; --bg: #f8fafc; --panel: #fff; --text: #0f172a; --muted: #64748b; --line: #e2e8f0; --accent: #4f46e5; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #0b1220; --panel: #111a2e; --text: #e2e8f0; --muted: #94a3b8; --line: #1e293b; --accent: #818cf8; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    header { padding: 28px 24px 16px; max-width: 1100px; margin: 0 auto; }
+    h1 { margin: 0 0 4px; font-size: 1.6rem; }
+    .meta { color: var(--muted); font-size: .9rem; margin: 0 0 8px; }
+    .description { margin: 0; color: var(--muted); }
+    main { max-width: 1100px; margin: 0 auto; padding: 0 24px 48px; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 24px; }
+    nav a { color: var(--accent); text-decoration: none; font-size: .85rem; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; }
+    section { margin-bottom: 28px; }
+    section > h2 { font-size: 1.1rem; margin: 0 0 10px; }
+    details { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; margin-bottom: 8px; overflow: hidden; }
+    summary { cursor: pointer; padding: 10px 14px; display: flex; align-items: center; gap: 10px; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    .method { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .75rem; font-weight: 700; text-transform: uppercase; border-radius: 4px; padding: 2px 6px; min-width: 54px; text-align: center; background: var(--line); }
+    .method.get { color: #0369a1; }
+    .method.post { color: #15803d; }
+    .method.patch { color: #b45309; }
+    .method.delete { color: #b91c1c; }
+    .path { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .85rem; }
+    .summary { color: var(--muted); font-size: .85rem; margin-left: auto; text-align: right; }
+    .body { padding: 0 14px 14px; border-top: 1px solid var(--line); font-size: .88rem; }
+    .body p { margin: 10px 0; }
+    .body h4 { margin: 12px 0 4px; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; font-size: .78rem; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .82rem; }
+    .tag { font-size: .75rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; }
+    .error { color: #b91c1c; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="title">Forecast Anything Stock API</h1>
+    <p class="meta"><span id="version"></span> · <a href="/api/research/openapi.json">OpenAPI JSON</a></p>
+    <p class="description" id="description"></p>
+  </header>
+  <main>
+    <nav id="tags"></nav>
+    <div id="content">Loading API description…</div>
+  </main>
+  <script>
+    const methodClass = method => method.toLowerCase();
+    const el = (tag, className, text) => {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    };
+
+    function schemaName(schema) {
+      if (!schema) return "";
+      if (schema.$ref) return schema.$ref.split("/").pop();
+      if (schema.allOf) return schema.allOf.map(schemaName).join(" + ");
+      return schema.type || "object";
+    }
+
+    function renderOperation(method, path, op) {
+      const details = el("details");
+      const summary = el("summary");
+      summary.append(el("span", "method " + methodClass(method), method), el("span", "path", path));
+      if (op.summary) summary.append(el("span", "summary", op.summary));
+      details.append(summary);
+
+      const body = el("div", "body");
+      if (op.description) body.append(el("p", "", op.description));
+
+      const parameters = op.parameters || [];
+      if (parameters.length) {
+        body.append(el("h4", "", "Parameters"));
+        const table = el("table");
+        const head = el("tr");
+        for (const label of ["Name", "In", "Type", "Required", "Description"]) head.append(el("th", "", label));
+        table.append(head);
+        for (const param of parameters) {
+          const row = el("tr");
+          row.append(
+            el("td", "", ""), el("td", "", param.in), el("td", "", schemaName(param.schema)),
+            el("td", "", param.required ? "yes" : "no"), el("td", "", param.description || "")
+          );
+          row.firstChild.append(el("code", "", param.name));
+          table.append(row);
+        }
+        body.append(table);
+      }
+
+      const jsonBody = op.requestBody?.content?.["application/json"]?.schema;
+      const formBody = op.requestBody?.content?.["multipart/form-data"]?.schema;
+      if (jsonBody || formBody) {
+        body.append(el("h4", "", "Request body"));
+        body.append(el("p", "", (formBody ? "multipart/form-data" : "application/json") + " · " + schemaName(jsonBody || formBody)));
+      }
+
+      const responses = op.responses || {};
+      if (Object.keys(responses).length) {
+        body.append(el("h4", "", "Responses"));
+        const table = el("table");
+        for (const [status, response] of Object.entries(responses)) {
+          const row = el("tr");
+          row.append(el("td", "", ""), el("td", "", response.description || ""));
+          row.firstChild.append(el("code", status === "200" || status === "201" || status === "202" ? status : "", status));
+          if (Number(status) >= 400) row.firstChild.className = "error";
+          table.append(row);
+        }
+        body.append(table);
+      }
+
+      details.append(body);
+      return details;
+    }
+
+    fetch("/api/research/openapi.json")
+      .then(response => {
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        return response.json();
+      })
+      .then(spec => {
+        document.getElementById("title").textContent = spec.info?.title || "API";
+        document.getElementById("version").textContent = "v" + (spec.info?.version || "");
+        document.getElementById("description").textContent = spec.info?.description || "";
+
+        const groups = new Map();
+        for (const [path, operations] of Object.entries(spec.paths || {})) {
+          for (const [method, op] of Object.entries(operations)) {
+            if (!op || typeof op !== "object") continue;
+            const tag = (op.tags && op.tags[0]) || "Other";
+            if (!groups.has(tag)) groups.set(tag, []);
+            groups.get(tag).push({method, path, op});
+          }
+        }
+
+        const content = document.getElementById("content");
+        content.replaceChildren();
+        const nav = document.getElementById("tags");
+        nav.replaceChildren();
+        for (const [tag, operations] of groups) {
+          const anchor = "tag-" + tag.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+          const link = el("a", "", tag + " (" + operations.length + ")");
+          link.href = "#" + anchor;
+          nav.append(link);
+
+          const section = el("section");
+          section.id = anchor;
+          section.append(el("h2", "", tag));
+          for (const {method, path, op} of operations) section.append(renderOperation(method, path, op));
+          content.append(section);
+        }
+      })
+      .catch(error => {
+        document.getElementById("content").textContent = "Could not load the OpenAPI document: " + error.message;
+      });
+  </script>
+</body>
+</html>

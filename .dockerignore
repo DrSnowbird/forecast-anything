@@ -1,0 +1,49 @@
+# Keep the build context small and reproducible.
+
+# Version control / editors
+.git
+.gitignore
+.gitattributes
+.idea
+.vscode
+.opencode
+
+# Local Python environments and caches
+.venv
+env
+venv
+**/__pycache__
+**/*.py[cod]
+.pytest_cache
+.mypy_cache
+.ruff_cache
+
+# Runtime state, databases and logs
+.webui-run
+.research
+webui/.research
+logs
+outputs
+*.log
+
+# Secrets and local credentials
+.secrets
+api-secret
+.env
+
+# Large sample / finetune data and figures
+finetune
+finetune_csv
+examples
+figures
+
+# Not needed inside the runtime image
+tests
+docs
+Makefile
+Makefile (1)
+Makefile (2)
+README.md
+compose.yaml
+Dockerfile
+.dockerignore

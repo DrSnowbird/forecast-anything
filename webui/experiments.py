@@ -79,7 +79,7 @@ class BacktestQuery(DataSelection, ModelSelection):
 class FineTuneQuery(DataSelection):
     name: str = Field(default="", max_length=70)
     source_path: str | None = Field(default=None, max_length=1024)
-    model_key: ModelKey = "kronos-mini"
+    model_key: ModelKey = "kronos-small"
     start: date
     train_end: date
     validation_end: date

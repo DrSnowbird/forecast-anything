@@ -1,0 +1,208 @@
+{% from "chart_box.html" import chart_box %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Default Models — Forecast Anything</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='research.css') }}">
+</head>
+<body>
+  {% include "research_header.html" %}
+  <div class="research-shell">
+  {% include "research_nav.html" %}
+  <main id="research-workspace" class="workspace">
+    <section class="market-header" aria-labelledby="heading">
+      <div><h1 id="heading">Default Models</h1><p id="coverage" aria-live="polite">Choose which models are used by default for forecasts and model comparison.</p></div>
+    </section>
+
+    <section class="surface query" style="padding: 16px;">
+      <div style="flex: 1; min-width: 0;">
+        <h2 style="margin: 0 0 8px; font-size: 18px;">Hardware detection</h2>
+        <dl class="statistics" style="margin: 0;">
+          <div>
+            <dt>GPU detected</dt>
+            <dd id="gpu-status" style="color: var(--muted);">Checking…</dd>
+          </div>
+          <div>
+            <dt>Configuration file</dt>
+            <dd id="config-path" style="color: var(--muted);">models/models-config.yaml</dd>
+          </div>
+          <div>
+            <dt>Current defaults</dt>
+            <dd id="current-count" style="color: var(--muted);">—</dd>
+          </div>
+        </dl>
+        <p id="gpu-note" class="model-context" style="margin-top: 8px;"></p>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 24px;">
+        <button id="btn-reset" type="button" class="secondary">Reset to recommended</button>
+        <button id="btn-save" type="button" class="primary">Save defaults</button>
+        <span id="save-status" class="model-context" style="margin-left: 8px;"></span>
+      </div>
+    </section>
+
+    <section class="surface" style="padding: 16px; margin-top: 12px;">
+      <h2 style="margin: 0 0 10px; font-size: 18px;">Select default models</h2>
+      <p class="model-context" style="margin: 0 0 10px;">Pick one or more models. These are pre-selected when opening the forecast page and used for "Compare all models."</p>
+      <div id="model-list" class="model-options" role="group" aria-label="Default models"></div>
+    </section>
+
+    <section class="surface" style="padding: 16px; margin-top: 12px;">
+      <h2 style="margin: 0 0 10px; font-size: 18px;">Available models</h2>
+      <table class="result-table">
+        <thead>
+          <tr>
+            <th scope="col" style="width: 30%">Model</th>
+            <th scope="col" style="width: 20%">Provider</th>
+            <th scope="col" style="width: 16%">Context</th>
+            <th scope="col" style="width: 12%">Params</th>
+            <th scope="col">Description</th>
+            <th scope="col" style="width: 14%">GPU default</th>
+            <th scope="col" style="width: 14%">CPU default</th>
+          </tr>
+        </thead>
+        <tbody id="available-models-body"></tbody>
+      </table>
+    </section>
+  </main>
+  </div>
+  <script>
+  "use strict";
+
+  const byId = id => document.getElementById(id);
+  const api = async (path, options = {}) => {
+    const response = await fetch("/api/research/" + path, {
+      headers: {"Content-Type": "application/json", ...options.headers},
+      ...options,
+    });
+    const body = await response.json();
+    if (!response.ok) throw new Error(body.error || "Request failed.");
+    return body;
+  };
+
+  let config;
+  let allModels = {};
+  let currentDefaults = [];
+  let recommendedDefaults = [];
+  let gpuAvailable = false;
+
+  async function load() {
+    config = await api("config");
+    const defaults = await api("models/defaults");
+    currentDefaults = defaults.default_models || [];
+    recommendedDefaults = defaults.recommended_default_models || [];
+    gpuAvailable = defaults.gpu_available === true;
+    allModels = {...config.models, ...defaults.default_model_configs};
+
+    byId("gpu-status").textContent = gpuAvailable ? "Yes (NVIDIA GPU detected)" : "No (CPU only)";
+    byId("gpu-status").style.color = gpuAvailable ? "var(--up)" : "var(--muted)";
+    byId("current-count").textContent = currentDefaults.length + " model" + (currentDefaults.length === 1 ? "" : "s");
+    byId("gpu-note").textContent = gpuAvailable
+      ? "GPU detected: large Chronos and Kronos checkpoints are recommended."
+      : "No GPU detected: smaller Kronos and Chronos checkpoints are recommended.";
+    byId("btn-reset").textContent = gpuAvailable ? "Reset to GPU defaults" : "Reset to CPU defaults";
+
+    renderModelList();
+    renderAvailableModels();
+  }
+
+  function renderModelList() {
+    const container = byId("model-list");
+    container.replaceChildren();
+    const ordered = [...recommendedDefaults, ...currentDefaults.filter(k => !recommendedDefaults.includes(k))];
+    for (const key of ordered) {
+      const model = allModels[key] || {name: key, provider: "—", params: "—", context_length: "—", description: ""};
+      const checked = currentDefaults.includes(key);
+      const label = document.createElement("label");
+      label.className = "checkbox";
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.value = key;
+      input.checked = checked;
+      input.dataset.key = key;
+      label.append(input, " " + (model.name || key));
+      const ctx = document.createElement("span");
+      ctx.className = "model-context";
+      ctx.textContent = ` · ${model.provider} · ${model.context_length ?? "—"} bars · ${model.params ?? "—"} params`;
+      label.append(ctx);
+      container.append(label);
+      input.addEventListener("change", () => {
+        updateSaveButton();
+      });
+    }
+    updateSaveButton();
+  }
+
+  function renderAvailableModels() {
+    const tbody = byId("available-models-body");
+    tbody.replaceChildren();
+    const keys = Object.keys(allModels).sort((a, b) => {
+      const pa = allModels[a].params || "";
+      const pb = allModels[b].params || "";
+      return pb.localeCompare(pa);
+    });
+    for (const key of keys) {
+      const model = allModels[key];
+      const row = document.createElement("tr");
+      const gpuDefault = (gpuAvailable ? recommendedDefaults : CPU_DEFAULT_MODELS).includes(key);
+      const cpuDefault = (!gpuAvailable ? recommendedDefaults : CPU_DEFAULT_MODELS).includes(key);
+      row.innerHTML = `
+        <td><code>${key}</code><br><span class="model-context">${model.name || ""}</span></td>
+        <td>${model.provider || "—"}</td>
+        <td>${model.context_length ?? "—"}</td>
+        <td>${model.params ?? "—"}</td>
+        <td>${model.description || ""}</td>
+        <td>${gpuDefault ? "Yes" : ""}</td>
+        <td>${cpuDefault ? "Yes" : ""}</td>
+      `;
+      tbody.append(row);
+    }
+  }
+
+  function updateSaveButton() {
+    const inputs = byId("model-list").querySelectorAll("input:checked");
+    const selected = [...inputs].map(i => i.value);
+    const same = selected.length === currentDefaults.length
+      && selected.every(k => currentDefaults.includes(k));
+    byId("btn-save").disabled = same;
+    byId("btn-save").textContent = same ? "Defaults saved" : "Save defaults";
+    byId("save-status").textContent = "";
+  }
+
+  byId("btn-save").addEventListener("click", async () => {
+    const inputs = byId("model-list").querySelectorAll("input:checked");
+    const selected = [...inputs].map(i => i.value);
+    if (!selected.length) {
+      byId("save-status").textContent = "Choose at least one model.";
+      byId("save-status").style.color = "var(--down)";
+      return;
+    }
+    try {
+      const result = await api("models/defaults", {
+        method: "PUT",
+        body: JSON.stringify({default_models: selected}),
+      });
+      currentDefaults = result.default_models || [];
+      byId("save-status").textContent = "Saved to models/models-config.yaml.";
+      byId("save-status").style.color = "var(--up)";
+      renderModelList();
+      byId("current-count").textContent = currentDefaults.length + " model" + (currentDefaults.length === 1 ? "" : "s");
+    } catch (error) {
+      byId("save-status").textContent = error.message;
+      byId("save-status").style.color = "var(--down)";
+    }
+  });
+
+  byId("btn-reset").addEventListener("click", () => {
+    const inputs = byId("model-list").querySelectorAll("input");
+    for (const input of inputs) {
+      input.checked = recommendedDefaults.includes(input.value);
+    }
+    updateSaveButton();
+  });
+
+  load();
+  </script>
+</body>
+</html>

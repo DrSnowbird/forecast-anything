@@ -1045,12 +1045,12 @@ function renderComparison(value) {
     const minVal = Math.min(...values);
     const maxVal = Math.max(...values);
     const pad = (maxVal - minVal) * 0.15 || Math.abs(maxVal) * 0.1 || 1;
-    const barColor = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#4f46e5";
+    const barColors = ["#4f46e5", "#10b981", "#f59e0b", "#ef4444", "#8b5cf6", "#06b6d4", "#ec4899", "#84cc16"];
     Plotly.newPlot(barGraph, [{
       type: "bar",
       x: labels,
       y: values,
-      marker: { color: barColor },
+      marker: { color: barColors.slice(0, labels.length) },
       hovertemplate: "%{x}<br>Close: $%{y:.2f}<extra></extra>",
       text: values.map(v => v.toFixed(2)),
       textposition: "outside",
@@ -1065,12 +1065,27 @@ function renderComparison(value) {
       hovertemplate: "Mean: $%{y:.2f}<extra></extra>",
       showlegend: false,
     }], {
-      margin: { t: 8, b: 40, l: 40, r: 20 },
+      margin: { t: 8, b: 50, l: 45, r: 110 },
       yaxis: { title: "Close", range: [Math.max(0, minVal - pad), maxVal + pad], tickformat: "$,.2f" },
       xaxis: { tickangle: -30, automargin: true },
       showlegend: false,
       hovermode: "closest",
       dragselect: false,
+      annotations: [{
+        x: 1,
+        xref: "paper",
+        y: mean,
+        yref: "y",
+        text: `Mean: $${mean.toFixed(2)}`,
+        showarrow: false,
+        xanchor: "left",
+        xshift: 8,
+        font: { color: "#ef4444", size: 11, family: "monospace" },
+        bgcolor: "rgba(255,255,255,0.85)",
+        bordercolor: "#ef4444",
+        borderwidth: 1,
+        borderpad: 3,
+      }],
     }, { responsive: true });
   } else {
     barPanel.hidden = true;
@@ -1333,6 +1348,7 @@ function syncModel() {
       : model.provider === "timesfm" ? " · Close only" : "");
   byId("model-comparison").querySelector("summary").textContent =
     keys.length > 1 ? `Compare models (${keys.length})` : "Compare models";
+  updateAllModelsCheckbox();
   scheduleForecastAvailability();
 }
 
@@ -1341,7 +1357,28 @@ function forecastModels() {
     ...[...byId("additional-models").querySelectorAll("input:checked")].map(input => input.value)];
 }
 
-byId("additional-models").addEventListener("change", syncModel);
+byId("additional-models").addEventListener("change", () => {
+  updateAllModelsCheckbox();
+  syncModel();
+});
+
+byId("compare-all-models").addEventListener("change", event => {
+  toggleAllModels(event.target.checked);
+  syncModel();
+});
+
+function toggleAllModels(checked) {
+  const inputs = byId("additional-models").querySelectorAll("input");
+  for (const input of inputs) {
+    if (!input.disabled) input.checked = checked;
+  }
+}
+
+function updateAllModelsCheckbox() {
+  const inputs = byId("additional-models").querySelectorAll("input:not(:disabled)");
+  const allChecked = inputs.length > 0 && [...inputs].every(input => input.checked);
+  byId("compare-all-models").checked = allChecked;
+}
 
 field(forecastForm, "model_key").addEventListener("change", event => {
   if (!config) return;
@@ -1492,6 +1529,7 @@ async function initialize() {
       label.append(input, model.name);
       byId("additional-models").append(label);
     }
+    updateAllModelsCheckbox();
     selector.replaceChildren(...groups.filter(group => group.children.length));
     const preferredModel = new URLSearchParams(location.search).get("model") || readPreference("model", config.default_model);
     selector.value = Object.hasOwn(config.models, preferredModel) ? preferredModel : config.default_model;

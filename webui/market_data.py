@@ -190,6 +190,11 @@ class MarketData:
                     symbol TEXT, day TEXT, adjustment TEXT, fetched REAL, bars TEXT,
                     PRIMARY KEY (symbol, day, adjustment)
                 );
+                CREATE TABLE IF NOT EXISTS daily_bars_cache (
+                    symbol TEXT, interval TEXT, adjustment TEXT, date TEXT,
+                    bars TEXT, fetched REAL,
+                    PRIMARY KEY (symbol, interval, adjustment, date)
+                );
                 CREATE TABLE IF NOT EXISTS uploads (
                     id TEXT PRIMARY KEY, symbol TEXT, interval TEXT, bars TEXT
                 );
@@ -207,6 +212,38 @@ class MarketData:
 
     def alpaca_cutoff(self):
         return self.now() - pd.Timedelta(16, unit="min")
+
+    # ------------------------------------------------------------------
+    # Daily-bars cache: stores already-aggregated interval bars per date
+    # so repeated requests for the same range avoid re-downloading and
+    # re-aggregating from the external vendor.
+    # ------------------------------------------------------------------
+    def _cached_daily_bars(self, symbol, interval, adjustment, dates):
+        """Return {date_iso: [bar_records, ...]} for dates already in cache."""
+        if not dates:
+            return {}
+        first, last = dates[0].isoformat(), dates[-1].isoformat()
+        with closing(self.connect()) as db:
+            rows = db.execute(
+                """SELECT date, bars FROM daily_bars_cache
+                   WHERE symbol=? AND interval=? AND adjustment=?
+                     AND date BETWEEN ? AND ?
+                     AND fetched > ?""",
+                (symbol, interval, adjustment, first, last,
+                 time.time() - self.CACHE_SECONDS),
+            ).fetchall()
+        return {date_str: json.loads(payload) for date_str, payload in rows}
+
+    def _store_daily_bars(self, symbol, interval, adjustment, date_str, bars_records):
+        """Persist aggregated interval bars for a single date."""
+        with closing(self.connect()) as db, db:
+            db.execute(
+                """INSERT OR REPLACE INTO daily_bars_cache
+                   (symbol, interval, adjustment, date, bars, fetched)
+                   VALUES (?, ?, ?, ?, ?, ?)""",
+                (symbol, interval, adjustment, date_str,
+                 json.dumps(bars_records), time.time()),
+            )
 
     def store_csv(self, content, symbol, interval, filename=None):
         symbol = parse_symbol(symbol)
@@ -298,8 +335,31 @@ class MarketData:
         sessions = schedule(start, end)
         if sessions.empty:
             return empty_bars()
-        minutes = self.alpaca_minutes(symbol, sessions, adjustment, limit)
-        return self.aggregate_minutes(minutes, sessions, interval, limit)
+
+        # --- Daily-bars cache: return cached interval bars, download only missing dates ---
+        session_dates = [s.date() for s in sessions.index]
+        cached = self._cached_daily_bars(symbol, interval, adjustment, session_dates)
+        missing_dates = [d for d in session_dates if d.isoformat() not in cached]
+
+        if missing_dates:
+            # Download 1-minute data only for missing trading days, in batches.
+            missing_sessions = sessions[sessions.index.map(lambda ts: ts.date() in missing_dates)]
+            minutes = self.alpaca_minutes(symbol, missing_sessions, adjustment, limit)
+            if minutes:
+                aggregated = self.aggregate_minutes(minutes, missing_sessions, interval, limit)
+                for date_str, group in aggregated.groupby(aggregated.index.tz_convert(NY).date):
+                    self._store_daily_bars(
+                        symbol, interval, adjustment, date_str.isoformat(),
+                        bar_records(group),
+                    )
+        # Re-read cache to include newly stored entries (simpler than merging manually)
+        cached = self._cached_daily_bars(symbol, interval, adjustment, session_dates)
+
+        # Merge all cached daily bars into one frame, ordered by timestamp.
+        all_records = []
+        for date_str in sorted(cached):
+            all_records.extend(cached[date_str])
+        return frame_from_records(all_records)
 
     def alpaca_minutes(self, symbol, sessions, adjustment, limit):
         first, last = sessions.index[0].date().isoformat(), sessions.index[-1].date().isoformat()
