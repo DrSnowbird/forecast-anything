@@ -469,7 +469,11 @@ class Experiments:
                 self.progress(key, "Backtesting " + model["name"], model_index * len(windows) + number, total)
                 history = frame.iloc[index - query.lookback + 1:index + 1]
                 base = float(history.close.iloc[-1])
-                projected, lower, upper = self.research.predict_distribution(history, targets, model_key)
+                dist = self.research.predict_distribution(history, targets, model_key)
+                if len(dist) == 4:
+                    projected, _volume, lower, upper = dist
+                else:
+                    projected, lower, upper = dist
                 cutoff = history.index[-1].isoformat()
                 for lead, (stamp, forecast) in enumerate(zip(targets, projected, strict=True), 1):
                     actual = closes.get(stamp)

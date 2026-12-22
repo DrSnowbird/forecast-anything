@@ -574,6 +574,35 @@ function draw() {
             showlegend: false, hoverinfo: "skip"}));
       }
     });
+    // Volume forecast on volume chart
+    if (volume && volumeTraces.length) {
+      const volInk = inks[0];
+      const volPoints = points.map(point => point.volume ?? null);
+      if (byId("volume-view").value === "line") {
+        volumeTraces.push(line("Forecast Volume", dates, volPoints, "forecast",
+          {line: {color: volInk, width: 2, dash: "dot"}}));
+      } else {
+        volumeTraces.push({
+          type: "bar", name: "Forecast Volume", x: dates, y: volPoints,
+          marker: {color: hexToRgba(volInk, 0.35)}, opacity: 0.5,
+          hovertemplate: "%{y:,.0f} shares<extra>Forecast Volume</extra>",
+        });
+      }
+    }
+    // MACD forecast on MACD chart
+    if (macd && macdTraces.length) {
+      const macdInk = inks[0];
+      macdTraces.push(line("Forecast MACD", dates, points.map(point => point.macd ?? null), "forecast",
+        {line: {color: macdInk, width: 2, dash: "dot"}}));
+      macdTraces.push(line("Forecast Signal", dates, points.map(point => point.macd_signal ?? null), "forecast",
+        {line: {color: hexToRgba(macdInk, 0.6), width: 2, dash: "dot"}}));
+      macdTraces.push({
+        type: "bar", name: "Forecast MACD Histogram", x: dates,
+        y: points.map(point => point.macd_histogram ?? null),
+        marker: {color: hexToRgba(macdInk, 0.3)}, opacity: 0.4,
+        hovertemplate: "%{y:.4f}<extra>Forecast MACD Histogram</extra>",
+      });
+    }
     traces.push(line("Last-close baseline", path, path.map(() => baseline), "muted",
         {line: {color: color("muted"), width: 1, dash: "dot"}}),
     );
@@ -853,10 +882,20 @@ function updateForecastSignal() {
   byId("forecast-signal-picker").hidden = signals.length < 2;
   byId("forecast-signals").hidden = !signals.length;
   const selected = selectedForecastSignal();
-  if (!selected) return;
+  if (!selected) {
+    byId("forecast-signal-badge").hidden = true;
+    return;
+  }
   const {name, signal} = selected;
-  byId("forecast-signal-status").textContent =
-    `${signal.side} · ${name} · ${signalPercent.format(signal.predicted_return)} over ${signal.horizon} ${signal.horizon === 1 ? "bar" : "bars"}`;
+  const side = signal.side.toLowerCase();
+  const badge = byId("forecast-signal-badge");
+  badge.className = `signal-badge ${side}`;
+  badge.hidden = false;
+  badge.innerHTML = `
+    <span class="signal-icon">${side === "buy" ? "▲" : side === "sell" ? "▼" : "◆"}</span>
+    <span class="signal-text">${signal.side}</span>
+    <span class="signal-detail">${name} · ${signalPercent.format(signal.predicted_return)} over ${signal.horizon} ${signal.horizon === 1 ? "bar" : "bars"}</span>
+  `;
 }
 
 byId("forecast-signal-model").addEventListener("change", () => {

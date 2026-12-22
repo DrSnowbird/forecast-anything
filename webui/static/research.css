@@ -158,6 +158,34 @@ dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
 .scores { display: flex; flex-wrap: wrap; gap: 7px 16px; margin-bottom: 10px; }
 .scores div { display: flex; justify-content: space-between; gap: 6px; border-bottom: 1px solid var(--line); padding-bottom: 5px; }
 #forecast-scoring { margin: 8px 0; }
+
+#forecast-signal-badge {
+  margin: 12px 0;
+  padding: 14px 16px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 2px solid;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+}
+#forecast-signal-badge .signal-text {
+  font-size: 20px;
+  letter-spacing: 0.5px;
+}
+#forecast-signal-badge .signal-detail {
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0.9;
+}
+#forecast-signal-badge.buy { background: #e6f7ee; border-color: #00cc96; color: #00875a; }
+#forecast-signal-badge.sell { background: #fdeeee; border-color: #ef553b; color: #c0392b; }
+#forecast-signal-badge.hold { background: #fdf3e7; border-color: #ffa15a; color: #b36b00; }
+#forecast-signal-badge .signal-icon {
+  font-size: 24px;
+}
 #show-forecast-chart {
   border-color: #6cd88b; background: #6cd88b; color: var(--bg); font-weight: 650;
 }

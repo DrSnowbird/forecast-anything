@@ -263,7 +263,7 @@ class KronosForecaster:
             y_timestamp=pd.Series(timestamps.tz_convert(NY)),
             pred_len=len(timestamps), top_k=1, sample_count=1, verbose=False,
         )
-        return output.close.to_numpy(), None, None
+        return output.close.to_numpy(), output.volume.to_numpy(), None, None
 
 
 class ChronosForecaster:
@@ -790,32 +790,68 @@ class ResearchService:
 
     def predict_distribution(self, history, timestamps, key, sample_count=1):
         if key == TIMESFM_KEY:
-            return self.timesfm(history.close.to_numpy(), len(timestamps))
+            median, p10, p90 = self.timesfm(history.close.to_numpy(), len(timestamps))
+            return median, None, p10, p90
         if key in CHRONOS_MODELS:
             medians, p10s, p90s = self.chronos_forecaster(history, timestamps, key)
-            return medians, p10s, p90s
+            return medians, None, p10s, p90s
         result = self.forecaster(history[PRICE_COLUMNS + ["volume"]], timestamps, key, sample_count=sample_count)
-        if isinstance(result, tuple) and len(result) == 3:
+        if isinstance(result, tuple) and len(result) == 4:
+            projected, volume, lower, upper = result
+        elif isinstance(result, tuple) and len(result) == 3:
             projected, lower, upper = result
+            volume = None
         else:
             projected = np.asarray(result, dtype=float)
+            volume = None
             lower = upper = None
         if projected.shape != (len(timestamps),) or not np.isfinite(projected).all():
             raise ResearchError("The model returned an invalid forecast.", 502)
-        return projected, lower, upper
+        return projected, volume, lower, upper
 
     def forecast_result(self, query, history, timestamps, actual_values, requested_cutoff):
         cutoff = history.index[-1]
         selected = self.validate_model(query.model_key, query.interval, query.lookback)
         if selected.get("validation_last_bar") and cutoff < pd.Timestamp(selected["validation_last_bar"]):
             raise ResearchError("Choose a forecast cutoff after the fine-tuned model's validation period.")
-        projected, lower, upper = self.predict_distribution(history, timestamps, query.model_key, sample_count=query.sample_count)
+        projected, projected_volume, lower, upper = self.predict_distribution(
+            history, timestamps, query.model_key, sample_count=query.sample_count,
+        )
         baseline = float(history.close.iloc[-1])
+        last_volume = float(history.volume.iloc[-1]) if "volume" in history.columns else 0.0
+
+        # Compute MACD from combined historical + forecasted close prices.
+        # MACD needs warmup history; use last 100 closes + forecasted closes.
+        hist_closes = history.close.tail(max(50, 26 * 4))
+        forecast_closes = pd.Series(projected, index=timestamps)
+        all_closes = pd.concat([hist_closes, forecast_closes])
+        macd_result = indicators(all_closes, IndicatorSettings())
+        macd_series = macd_result["macd"]
+        signal_series = macd_result["signal"]
+        hist_series = macd_result["histogram"]
+        # Slice only the forecast portion (last len(timestamps) values)
+        n_hist = len(hist_closes)
+        forecast_macd = macd_series.iloc[n_hist:].to_numpy()
+        forecast_signal = signal_series.iloc[n_hist:].to_numpy()
+        forecast_hist = hist_series.iloc[n_hist:].to_numpy()
+        # Replace NaN (from MACD warmup) with None for JSON serialization
+        forecast_macd = [None if v != v else float(v) for v in forecast_macd]
+        forecast_signal = [None if v != v else float(v) for v in forecast_signal]
+        forecast_hist = [None if v != v else float(v) for v in forecast_hist]
+
         forecast = []
-        for stamp, close, observed in zip(timestamps, projected, actual_values, strict=True):
+        for i, (stamp, close, observed) in enumerate(zip(timestamps, projected, actual_values, strict=True)):
+            vol = None
+            if projected_volume is not None and i < len(projected_volume) and projected_volume[i] == projected_volume[i]:
+                vol = float(projected_volume[i])
+            if vol is None or vol != vol:
+                vol = last_volume
             forecast.append({
-                "timestamp": stamp.isoformat(), "close": float(close), "baseline": baseline,
+                "timestamp": stamp.isoformat(), "close": float(close), "volume": vol, "baseline": baseline,
                 "actual": observed, "error": float(close - observed) if observed is not None else None,
+                "macd": forecast_macd[i] if i < len(forecast_macd) else None,
+                "macd_signal": forecast_signal[i] if i < len(forecast_signal) else None,
+                "macd_histogram": forecast_hist[i] if i < len(forecast_hist) else None,
             })
         if lower is not None:
             for point, p10, p90 in zip(forecast, lower, upper, strict=True):
